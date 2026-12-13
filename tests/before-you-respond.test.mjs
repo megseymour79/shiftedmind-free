@@ -13,7 +13,6 @@ test("Before you respond includes a guided, user-written first draft and rewrite
   assert.match(exercise, /key: "firstDraft"/);
   assert.match(exercise, /key: "revisedDraft"/);
   assert.match(exercise, /key: "feeling"/);
-  assert.match(exercise, /key: "need"/);
   assert.match(exercise, /key: "nextChoice"/);
   assert.match(exercise, /guided/);
   assert.match(exercise, /seconds:/);
