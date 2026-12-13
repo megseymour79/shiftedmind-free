@@ -26,13 +26,8 @@ function stored() {
 
 /* ---------------- the one-time motion note ----------------
 
-   The streaks are the default for everyone, whatever the phone asks for,
-   because inheriting an operating-system setting silently made the app look
-   broken for anyone who had never touched it. That trade only feels fair if
-   turning it off is offered in plain sight, on the page they are already on,
-   rather than buried behind a gear icon. So the first time the app opens with
-   motion on, one quiet line says what is moving and offers to calm it. It
-   never appears again, whichever answer is given. */
+   Full motion is an explicit choice. A first visit starts calm, and the person
+   can turn motion on in Settings whenever they want it. */
 
 const HKEY = "shiftedmind.motionHint";
 
@@ -106,18 +101,11 @@ function mountMotionHint() {
   );
 }
 
-/* Respect the device's accessibility preference unless the person has
-   explicitly chosen a setting inside ShiftedMind. An explicit app choice wins:
-   "full" remains full, and "reduced" remains reduced across every room. */
+/* An explicit in-app choice persists. Without one, reduced motion is the
+   safe default for every first visit, regardless of the phone's animation
+   preference. */
 export function motionValue() {
-  const preference = stored();
-  if (preference === "reduced") return "reduced";
-  if (preference === "full") return "full";
-  try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
-  } catch {
-    return "full";
-  }
+  return stored() === "full" ? "full" : "reduced";
 }
 
 export function applyMotion(value) {
