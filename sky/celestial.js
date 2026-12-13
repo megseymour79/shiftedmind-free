@@ -20,7 +20,11 @@ const PALETTE = [
 ];
 
 function calm() {
-  if (document.documentElement.dataset.motion === "reduced") return true;
+  /* An explicit in-app choice always wins over the operating-system setting.
+     Without an app choice, the UI writes the system preference to data-motion. */
+  const preference = document.documentElement.dataset.motion;
+  if (preference === "reduced") return true;
+  if (preference === "full") return false;
   try {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch {
