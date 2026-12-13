@@ -47,12 +47,11 @@ if (typeof history !== "undefined" && "scrollRestoration" in history) {
 const NAV = [
   ["/dashboard", "Home", "Home", '<path d="M4 11.2L12 4.5l8 6.7"/><path d="M6.2 10.4v8.9h11.6v-8.9"/>'],
   ["/studio", "Studio", "Studio", '<path d="M12 6.4c2 2.4 2.9 4.8 2.9 6.8 0 2-1.2 3.6-2.9 4.4-1.7-.8-2.9-2.4-2.9-4.4 0-2 .9-4.4 2.9-6.8z"/><path d="M12 17.6c-2.9 0-5.3-1.2-6.5-3.2 1.6-.8 3.3-.8 4.5 0"/><path d="M12 17.6c2.9 0 5.3-1.2 6.5-3.2-1.6-.8-3.3-.8-4.5 0"/><path d="M5.4 19.4c2 1.2 4.2 1.8 6.6 1.8s4.6-.6 6.6-1.8"/>'],
-  ["/zodiac", "Zodiac", "Zodiac", '<path d="M8.2 4v16M15.8 4v16"/><path d="M8.2 9.2c2.2-2.7 5.4-2.7 7.6 0M8.2 14.8c2.2 2.7 5.4 2.7 7.6 0"/>'],
+  ["/reset", "Reset", "Reset", '<path d="M12 3.2l2.4 6.4 6.4 2.4-6.4 2.4L12 20.8l-2.4-6.4L3.2 12l6.4-2.4z"/>'],
   ["/connect", "Connect", "Connect", '<path d="M4.2 5.6h9a2 2 0 012 2v4.2a2 2 0 01-2 2H8.4l-3.2 2.6v-2.6H4.2a2 2 0 01-2-2V7.6a2 2 0 012-2z"/><path d="M17.4 9.4h2.4a2 2 0 012 2v3.6a2 2 0 01-2 2h-.6v2.4l-2.9-2.4h-2.9"/>'],
   ["/explore", "Explore", "Explore", '<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/>'],
   ["/journal", "Journal", "Journal", '<path d="M12 6.6C10 5.2 7.6 4.6 5 4.6v13.2c2.6 0 5 .6 7 2 2-1.4 4.4-2 7-2V4.6c-2.6 0-5 .6-7 2z"/><path d="M12 6.6v13.2"/>'],
-  ["/reset", "Reset", "Reset", '<path d="M12 3.2l2.4 6.4 6.4 2.4-6.4 2.4L12 20.8l-2.4-6.4L3.2 12l6.4-2.4z"/>'],
-];
+ ];
 
 /* Which destination each room belongs to. Nothing was deleted to make this
    list: the old rooms keep their addresses, they just stop competing for the

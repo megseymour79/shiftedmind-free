@@ -27,6 +27,12 @@
   <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    .filter-more { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+    .filter-more > summary { display: flex; align-items: center; justify-content: space-between; gap: .8rem; cursor: pointer; list-style: none; }
+    .filter-more > summary::-webkit-details-marker { display: none; }
+    .filter-more[open] > summary { margin-bottom: .8rem; }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,14 +64,20 @@
         <span class="eyebrow" style="margin:0">View</span>
         <div class="chips" data-views></div>
       </div>
-      <div class="filter-row">
-        <span class="eyebrow" style="margin:0">Kind</span>
-        <div class="chips" data-cats></div>
-      </div>
-      <div class="filter-row">
-        <span class="eyebrow" style="margin:0">How long</span>
-        <div class="chips" data-durations></div>
-      </div>
+      <details class="filter-more">
+        <summary class="filter-row">
+          <span class="eyebrow" style="margin:0">More filters · kind and time</span>
+          <span class="small">Show</span>
+        </summary>
+        <div class="filter-row">
+          <span class="eyebrow" style="margin:0">Kind</span>
+          <div class="chips" data-cats></div>
+        </div>
+        <div class="filter-row">
+          <span class="eyebrow" style="margin:0">How long</span>
+          <div class="chips" data-durations></div>
+        </div>
+      </details>
     </section>
 
     <section class="detail card" data-detail-wrap hidden>
