@@ -541,7 +541,7 @@ function mountTabbar(current) {
     /* Five places in the bar, as in the picture: Home, Reset, Studio, Connect
        and More. More opens the menu, where every other room still has its own
        address, so nothing moved out of reach. */
-    const barItems = ["/dashboard", "/reset", "/studio", "/connect"]
+    const barItems = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"]
       .map((href) => NAV.find(([h]) => h === href))
       .filter(Boolean);
     bar.innerHTML =
@@ -555,13 +555,10 @@ function mountTabbar(current) {
       </a>`
         )
         .join("") +
-      `<button class="tab-more" type="button" data-more-bar aria-label="More rooms" aria-haspopup="dialog" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="7" cy="7" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="7" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>
-        <span class="full">More</span>
-      </button>`;
+      ""
     document.body.appendChild(bar);
   }
-  const inBar = ["/dashboard", "/reset", "/studio", "/connect"].includes(current);
+  const inBar = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"].includes(current);
   bar.querySelectorAll("a").forEach((a) => {
     if (a.getAttribute("href") === current) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -574,21 +571,7 @@ function mountTabbar(current) {
     });
   });
 
-  /* The fifth tab is a door, not a page: it opens the same menu as the header,
-     so Zodiac, Explore and Journal are one tap from anywhere. */
-  const more = bar.querySelector("[data-more-bar]");
-  if (more) {
-    more.classList.toggle("is-current", !inBar);
-    more.setAttribute("aria-expanded", "false");
-    if (more.dataset.bound !== "1") {
-      more.dataset.bound = "1";
-      more.addEventListener("click", () => {
-        document.querySelector(".menu-btn")?.click();
-        more.setAttribute("aria-expanded", "true");
-        setTimeout(() => more.setAttribute("aria-expanded", "false"), 400);
-      });
-    }
-  }
+  /* Other destinations remain available from the header menu. */
 }
 
 export function mountFooter() {
