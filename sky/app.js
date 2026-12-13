@@ -415,35 +415,24 @@ export function mountChrome(active) {
    screen readers behave as they always did. */
 
 const DRAWER_GROUPS = [
-  ["Start", [
+  ["Start here", [
     ["/dashboard", "Home"],
-    ["/studio", "Calm Studio"],
+    ["/reset", "I need a reset"],
+    ["/studio", "Choose a practice"],
+    ["/connect", "Work on a conversation"],
+    ["/journal", "My journal"],
+  ]],
+  ["Explore and understand", [
+    ["/explore", "Explore all topics"],
+    ["/assessments", "Self-reflections"],
+    ["/signature", "Writing worksheets"],
     ["/zodiac", "Communication Zodiac"],
-    ["/connect", "Connect"],
-    ["/explore", "Explore"],
-    ["/journal", "Journal"],
-    ["/signature", "Your path"],
+    ["/method", "How ShiftedMind works"],
   ]],
-  ["Practise", [
-    ["/reset", "Reset"],
-    ["/three-minute-reset", "Three-minute reset"],
-    ["/breathe", "Breathe"],
+  ["More", [
     ["/outlook", "This week's outlook"],
-    ["/assessments", "Assessments"],
     ["/tone-lab", "Tone lab"],
-  ]],
-  ["Understand", [
-    ["/explore/thoughts", "Thoughts"],
-    ["/explore/self-awareness", "Self-awareness"],
-    ["/explore/emotions", "Emotions"],
-    ["/explore/perspective", "Perspective"],
-    ["/connect/words", "Words for hard moments"],
-    ["/connect/practise", "Practise a conversation"],
-    ["/connect/reflect", "Reflect on a conversation"],
-    ["/method", "The method"],
-  ]],
-  ["Elsewhere", [
-    ["/community", "Community (examples)"],
+    ["/community", "Community examples"],
     ["/messages", "Notes"],
     ["/privacy", "Privacy"],
     ["/terms", "Terms"],
