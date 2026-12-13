@@ -4943,6 +4943,17 @@ html.drawer-open { overflow: hidden; }
 
 /* ---------- reduced motion ---------- */
 
+/* Calm is the first-paint default too: this applies before app.js has time to
+   read the saved preference. A saved, explicit full-motion choice opts back in. */
+html:not([data-motion="full"]) *,
+html:not([data-motion="full"]) *::before,
+html:not([data-motion="full"]) *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+
 html[data-motion="reduced"] *,
 html[data-motion="reduced"] *::before,
 html[data-motion="reduced"] *::after {

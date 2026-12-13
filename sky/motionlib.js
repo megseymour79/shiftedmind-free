@@ -118,35 +118,94 @@ const glow = (ctx, x, y, r, c, a) => {
 
 const DRAW = {
   release(ctx, w, h, s) {
+    /* A luminous spiral loosens into open space. This is deliberately a
+       celestial, illustrated form—not the sparse cluster of loose dots that
+       previously sat in this exercise. Its layered filaments echo the
+       nebulae, orbital paths and glowing ribbons in the practice-picture set. */
     const C = readPalette();
     const cx = w * 0.5;
-    const cy = h * 0.48;
+    const cy = h * 0.5;
     const unit = Math.min(w, h);
-    const cycle = (s.t % 8) / 8;
-    const gather = 1 - Math.min(1, cycle * 2.2);
-    const drift = Math.max(0, (cycle - 0.18 + s.p * 0.32) / 0.82);
-    const fade = 1 - drift * 0.88;
+    const progress = clamp(s.p, 0, 1);
+    const breath = 1 + Math.sin(s.t * 0.42) * 0.035;
+    const radius = unit * (0.24 + progress * 0.19) * breath;
+    const rotation = s.t * 0.075 + progress * 0.42;
+    const fade = 1 - progress * 0.34;
+
+    ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    glow(ctx, cx, cy, unit * (0.13 + gather * 0.08), C.violet, (0.12 + gather * 0.2) * s.i);
-    for (let k = 0; k < 34; k += 1) {
-      const a = k * 2.399963;
-      const spread = unit * (0.035 + hash(k + 8) * 0.12 + drift * (0.2 + hash(k + 80) * 0.34));
-      const x = cx + Math.cos(a + drift * (hash(k + 18) - 0.5)) * spread;
-      const y = cy + Math.sin(a) * spread * 0.62 - drift * unit * (0.04 + hash(k + 90) * 0.1);
-      const alpha = (0.18 + hash(k + 120) * 0.68) * fade * s.i;
-      ctx.fillStyle = tint(k % 4 === 0 ? C.teal : C.violet, alpha);
+    glow(ctx, cx, cy, radius * 0.82, C.violet, 0.2 * s.i * fade);
+    glow(ctx, cx + Math.cos(rotation) * radius * 0.48,
+      cy + Math.sin(rotation) * radius * 0.28,
+      radius * 0.38, C.teal, 0.12 * s.i);
+
+    /* Three curved filaments make one layered, hand-drawn spiral. */
+    for (let strand = 0; strand < 3; strand += 1) {
+      const offset = strand * 0.11;
+      const r = radius * (1 - strand * 0.17);
+      const alpha = (0.52 - strand * 0.11) * s.i * fade;
+      const startX = cx - r * (0.76 - offset);
+      const startY = cy + r * (0.18 + offset);
+      const endX = cx + r * (0.9 - offset);
+      const endY = cy - r * (0.08 + offset);
+      const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+      gradient.addColorStop(0, tint(C.teal, alpha * 0.12));
+      gradient.addColorStop(0.48, tint(strand === 1 ? C.violet : C.amber, alpha));
+      gradient.addColorStop(1, tint(C.amber, alpha * 0.2));
       ctx.beginPath();
-      ctx.arc(x, y, 1.2 + hash(k + 44) * (2.1 + gather * 1.3), 0, TAU);
-      ctx.fill();
-    }
-    if (cycle < 0.22) {
-      ctx.strokeStyle = tint(C.amber, (0.3 + 0.4 * (1 - cycle / 0.22)) * s.i);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(cx, cy, unit * (0.06 + cycle * 0.35), 0, TAU);
+      ctx.moveTo(startX, startY);
+      ctx.bezierCurveTo(
+        cx - r * (1.02 - offset), cy - r * (0.82 - offset),
+        cx + r * (1.12 - offset), cy - r * (0.98 - offset),
+        cx + r * (0.82 - offset), cy + r * (0.16 + offset)
+      );
+      ctx.bezierCurveTo(
+        cx + r * (0.56 - offset), cy + r * (0.9 - offset),
+        cx - r * (0.54 - offset), cy + r * (0.76 - offset),
+        cx - r * (0.34 - offset), cy + r * (0.12 + offset)
+      );
+      ctx.bezierCurveTo(
+        cx - r * (0.15 - offset), cy - r * (0.5 - offset),
+        cx + r * (0.55 - offset), cy - r * (0.48 - offset),
+        cx + r * (0.48 - offset), cy + r * (0.02 + offset)
+      );
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = Math.max(1, unit * (0.012 - strand * 0.002));
+      ctx.lineCap = "round";
+      ctx.shadowColor = tint(strand === 1 ? C.violet : C.amber, 0.7);
+      ctx.shadowBlur = unit * (0.055 - strand * 0.008);
       ctx.stroke();
     }
-    ctx.globalCompositeOperation = "source-over";
+
+    /* A fine outer orbit and a bright core give the scene the luminous,
+       dimensional finish used by the other celestial practice illustrations. */
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = tint(C.teal, 0.3 * s.i * fade);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, radius * 0.94, radius * 0.52, rotation * 0.35, 0, TAU);
+    ctx.stroke();
+    glow(ctx, cx + radius * 0.1, cy - radius * 0.05,
+      unit * 0.12, C.amber, 0.58 * s.i);
+    ctx.fillStyle = tint(C.ink, 0.9 * s.i);
+    ctx.beginPath();
+    ctx.arc(cx + radius * 0.1, cy - radius * 0.05, Math.max(1.8, unit * 0.018), 0, TAU);
+    ctx.fill();
+
+    /* A small four-point glint travels along the uncoiling end of the spiral. */
+    const headX = cx + Math.cos(rotation + 1.3) * radius * (0.78 + progress * 0.16);
+    const headY = cy + Math.sin(rotation + 1.3) * radius * 0.42;
+    const glint = unit * 0.045;
+    ctx.strokeStyle = tint(C.amber, 0.86 * s.i * fade);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(headX - glint, headY);
+    ctx.lineTo(headX + glint, headY);
+    ctx.moveTo(headX, headY - glint);
+    ctx.lineTo(headX, headY + glint);
+    ctx.stroke();
+    glow(ctx, headX, headY, glint * 2.8, C.amber, 0.42 * s.i * fade);
+    ctx.restore();
   },
 
   bloom(ctx, w, h, s) {

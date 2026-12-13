@@ -157,13 +157,34 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
   assert.match(resetPage, /data-motion-scene="release"/);
   assert.match(resetPage, /data-motion-scene="wave"/);
   assert.match(resetPage, /data-motion-controls="off"/);
-  assert.match(app, /motionlib\.js\?v=20261213Tresetvisuals/);
-  assert.match(resetPage, /motionlib\.js\?v=20261213Tresetvisuals/);
+  assert.match(app, /motionlib\.js\?v=20261213Tspiralrelease/);
+  assert.match(resetPage, /motionlib\.js\?v=20261213Tspiralrelease/);
   assert.match(scenes, /release\(ctx, w, h, s\)/);
-  assert.match(scenes, /cycle - 0\.18 \+ s\.p \* 0\.32/);
+  assert.match(scenes, /const progress = clamp\(s\.p, 0, 1\)/);
   assert.match(scenes, /wave\(ctx, w, h, s\)/);
   assert.match(reset, /breathScene\?\.setLevel\(.*\)/);
   assert.match(reset, /breathScene\?\.setLevel\(phase === 0 \? 1 : 0\)/);
   assert.doesNotMatch(resetPage, /data-motion-scene="bloom"/);
   assert.doesNotMatch(resetPage, /data-motion-scene="pathway"/);
+});
+
+
+test("first launch starts in reduced motion before any canvas or scene mounts", async () => {
+  const ui = await read("../sky/ui.js");
+  assert.match(ui, /return stored\(\) === "full" \? "full" : "reduced";/);
+  assert.match(app, /applyInitialMotionPreference\(\)[\s\S]*?mountCelestial\(\)[\s\S]*?mountScenes\(\)/);
+  assert.match(ui, /Starts on by default[\s\S]*Turn it off to enable the animated sky, practice illustrations and page transitions/);
+  assert.ok(css.includes('html:not([data-motion="full"]) *'));
+  assert.match(css, /animation: none !important;/);
+  assert.match(css, /transition: none !important;/);
+});
+
+test("the rejected release dot-cluster illustration is replaced by a luminous spiral motion scene", async () => {
+  const scenes = await read("../sky/motionlib.js");
+  const release = scenes.slice(scenes.indexOf("  release(ctx, w, h, s) {"), scenes.indexOf("  bloom(ctx, w, h, s) {"));
+  assert.match(release, /spiral/i);
+  assert.match(release, /bezierCurveTo/);
+  assert.match(release, /C\.amber/);
+  assert.match(release, /C\.teal/);
+  assert.doesNotMatch(release, /for \(let k = 0; k < 34/);
 });

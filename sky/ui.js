@@ -26,13 +26,8 @@ function stored() {
 
 /* ---------------- the one-time motion note ----------------
 
-   The streaks are the default for everyone, whatever the phone asks for,
-   because inheriting an operating-system setting silently made the app look
-   broken for anyone who had never touched it. That trade only feels fair if
-   turning it off is offered in plain sight, on the page they are already on,
-   rather than buried behind a gear icon. So the first time the app opens with
-   motion on, one quiet line says what is moving and offers to calm it. It
-   never appears again, whichever answer is given. */
+   Full motion is an explicit choice. A first visit starts calm, and the person
+   can turn motion on in Settings whenever they want it. */
 
 const HKEY = "shiftedmind.motionHint";
 
@@ -42,6 +37,7 @@ function syncMotionChips() {
   const reduced = motionValue() === "reduced";
   document.querySelectorAll("[data-motion]").forEach((el) => {
     el.setAttribute("aria-pressed", String(reduced));
+    el.setAttribute("aria-label", reduced ? "Turn off reduced motion" : "Turn on reduced motion");
   });
   document.querySelectorAll("[data-motion-label]").forEach((el) => {
     el.textContent = reduced ? "On" : "Off";
@@ -106,18 +102,11 @@ function mountMotionHint() {
   );
 }
 
-/* Respect the device's accessibility preference unless the person has
-   explicitly chosen a setting inside ShiftedMind. An explicit app choice wins:
-   "full" remains full, and "reduced" remains reduced across every room. */
+/* An explicit in-app choice persists. Without one, reduced motion is the
+   safe default for every first visit, regardless of the phone's animation
+   preference. */
 export function motionValue() {
-  const preference = stored();
-  if (preference === "reduced") return "reduced";
-  if (preference === "full") return "full";
-  try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
-  } catch {
-    return "full";
-  }
+  return stored() === "full" ? "full" : "reduced";
 }
 
 export function applyMotion(value) {
@@ -462,16 +451,8 @@ function calmArrival() {
 
 export function mountUi() {
   if (document.querySelector(".ui-tools")) return;
-  const systemMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  if (systemMotion) {
-    const syncSystemPreference = () => {
-      if (stored() !== null) return;
-      applyMotion(systemMotion.matches ? "reduced" : "full");
-      syncMotionChips();
-    };
-    if (systemMotion.addEventListener) systemMotion.addEventListener("change", syncSystemPreference);
-    else if (systemMotion.addListener) systemMotion.addListener(syncSystemPreference);
-  }
+  /* app.js sets the preference synchronously before any canvas mounts. This
+     second application keeps dynamically mounted controls in sync. */
   applyMotion(motionValue());
   mountTapStars();
   mountDive();
@@ -556,7 +537,7 @@ export function mountUi() {
       <div class="settings-row">
         <div>
           <b>Reduce motion</b>
-          <small>Keeps taps still and softens the change between pages. When off, the sky plays in full.</small>
+          <small>Starts on by default. Turn it off to enable the animated sky, practice illustrations and page transitions.</small>
         </div>
         <button class="chip" type="button" data-motion aria-pressed="false"><span data-motion-label>Off</span></button>
       </div>
