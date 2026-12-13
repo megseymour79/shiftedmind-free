@@ -375,7 +375,7 @@ export function mountChrome(active) {
       </span>
     </a>
     <div class="top-tools">
-      <button class="icon-btn" type="button" data-search-open aria-label="Search rooms and tools">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search rooms and tools" aria-expanded="false" aria-controls="appDrawer">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
       </button>
     </div>
