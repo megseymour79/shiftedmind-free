@@ -886,8 +886,12 @@ export function mountSheet({ onSave }) {
   const err = sheet.querySelector("[data-sheet-err]");
   const saveBtn = sheet.querySelector("[data-sheet-save]");
   let moment = "";
+  let returnFocus = null;
 
   function open(prefill = "") {
+    if (sheet.dataset.open !== "true") {
+      returnFocus = document.activeElement;
+    }
     text.value = prefill;
     moment = "";
     count.textContent = `${text.value.length}/160`;
@@ -898,7 +902,13 @@ export function mountSheet({ onSave }) {
   }
 
   function close() {
+    if (sheet.dataset.open !== "true") return;
     sheet.dataset.open = "false";
+    const target = returnFocus;
+    returnFocus = null;
+    if (target && target !== document.body && target.isConnected && typeof target.focus === "function") {
+      requestAnimationFrame(() => target.focus());
+    }
   }
 
   sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
@@ -906,7 +916,26 @@ export function mountSheet({ onSave }) {
     if (!panel.contains(e.target)) close();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && sheet.dataset.open === "true") close();
+    if (sheet.dataset.open !== "true") return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = [...panel.querySelectorAll(
+      "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])",
+    )].filter((el) => !el.hidden && el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   /* Ready-made wishes live in the sheet; they fill the field, they don't post it. */
