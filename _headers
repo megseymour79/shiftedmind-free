@@ -23,7 +23,7 @@
 
 /sky/*
   ! Cache-Control
-  Cache-Control: public, max-age=600, stale-while-revalidate=3600
+  Cache-Control: no-cache, must-revalidate
 
 /
   Cache-Control: public, max-age=300, stale-while-revalidate=600
