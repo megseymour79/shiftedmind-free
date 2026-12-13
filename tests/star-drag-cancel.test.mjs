@@ -9,7 +9,7 @@ test("cancelled star drags restore the saved position without committing", () =>
   assert.match(sky, /btn\.addEventListener\("pointercancel"/);
   assert.match(sky, /dragging = false/);
   assert.match(sky, /moved = false/);
-  assert.match(sky, /btn\.style\.left = `${star\.x}%`/);
-  assert.match(sky, /btn\.style\.top = `${star\.y}%`/);
+  assert.ok(sky.includes("btn.style.left = `${star.x}%`"));
+  assert.ok(sky.includes("btn.style.top = `${star.y}%`"));
   assert.match(sky, /btn\.addEventListener\("pointerup"/);
 });
