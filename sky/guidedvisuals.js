@@ -84,9 +84,10 @@ function glowOrb(ctx, x, y, rad, core, mid) {
 
 /* A press shows itself at once: a warm glow under the finger and two rings that
    travel out and fade. Nothing else is painted, so the film stays uncovered. */
-function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate) {
+function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate, mode) {
   ctx.clearRect(0, 0, w, h);
   const R = Math.min(w, h) / 2;
+  paintPurpose(ctx, w, h, mode, clock, animate);
   ctx.globalCompositeOperation = "lighter";
 
   if (ptr.down) {
@@ -123,6 +124,94 @@ function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate) {
 
   ctx.globalCompositeOperation = "source-over";
   ctx.globalAlpha = 1;
+}
+
+/* A self-contained animated illustration is always painted over the film.
+   This is the reliable visual layer on iPhone: even when Safari declines to
+   autoplay an MP4, the exercise still has motion that explains its purpose. */
+function paintPurpose(ctx, w, h, mode, time, animate) {
+  const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.34;
+  const t = animate ? time : 0;
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const stroke = (color, width, draw) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    draw();
+    ctx.stroke();
+  };
+  const glow = (x, y, radius, color) => {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "rgba(20,35,100,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  if (mode === "pattern") {
+    // A tight, repetitive loop gradually opens into a clear outward path.
+    const phase = (t * 0.22) % 1;
+    const open = animate ? 0.22 + 0.78 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)) : 0.22;
+    stroke("rgba(255,195,116,.72)", 3, () => {
+      for (let i = 0; i <= 220; i++) {
+        const p = i / 220, a = p * Math.PI * 5.5 + t * 0.25;
+        const rr = r * (0.18 + p * (0.38 + open * 0.72));
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.82;
+        if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+    });
+    const x = cx + Math.cos(t * 0.7) * r * 0.72;
+    const y = cy + Math.sin(t * 0.7) * r * 0.58;
+    glow(x, y, r * 0.24, "rgba(255,226,166,.34)");
+  } else if (mode === "reset") {
+    // A steady expanding ripple: pause, orient, settle.
+    for (let i = 0; i < 4; i++) {
+      const p = animate ? (t * 0.16 + i / 4) % 1 : 0.45 + i * 0.08;
+      stroke(`rgba(126,220,255,${0.46 * (1-p)})`, 2.2, () => {
+        ctx.arc(cx, cy, r * (0.28 + p * 0.9), 0, Math.PI * 2);
+      });
+    }
+    glow(cx, cy, r * 0.6, "rgba(80,160,255,.18)");
+  } else if (mode === "observatory") {
+    // Thoughts are separate lights passing through a wide, calm orbit.
+    for (let i = 0; i < 9; i++) {
+      const a = i * Math.PI * 2 / 9 + t * 0.18;
+      const x = cx + Math.cos(a) * r * (0.55 + 0.08 * Math.sin(t + i));
+      const y = cy + Math.sin(a) * r * 0.55;
+      glow(x, y, r * 0.14, "rgba(255,207,132,.24)");
+      ctx.fillStyle = "rgba(255,231,184,.85)";
+      ctx.beginPath(); ctx.arc(x, y, 2.5 + (animate ? 1.2 * Math.sin(t*1.7+i) : 0), 0, Math.PI*2); ctx.fill();
+    }
+    stroke("rgba(138,202,255,.42)", 1.6, () => ctx.ellipse(cx, cy, r*0.9, r*0.58, -0.35, 0, Math.PI*2));
+    glow(cx, cy, r*0.28, "rgba(110,160,255,.2)");
+  } else if (mode === "atmosphere") {
+    // A feeling is allowed to swell and soften without being pushed away.
+    for (let i = 0; i < 5; i++) {
+      const p = t * 0.24 + i * 1.25;
+      const rr = r * (0.48 + (animate ? 0.13 * Math.sin(p) : 0));
+      const x = cx + Math.cos(p * 0.7) * r * 0.24;
+      const y = cy + Math.sin(p * 0.9) * r * 0.2;
+      glow(x, y, rr, "rgba(236,139,190,.11)");
+      stroke("rgba(255,190,160,.3)", 1.5, () => ctx.ellipse(x, y, rr, rr*0.64, p*0.12, 0, Math.PI*2));
+    }
+  } else if (mode === "conversation") {
+    // Two distinct signals move toward a shared point, then hold space.
+    const pulse = animate ? 0.5 + 0.5 * Math.sin(t * 1.2) : 0.5;
+    const left = cx - r * (0.42 + pulse * 0.08), right = cx + r * (0.42 + pulse * 0.08);
+    stroke("rgba(118,220,255,.78)", 3, () => { ctx.moveTo(left, cy-r*.24); ctx.quadraticCurveTo(cx-r*.2,cy-r*.55,cx,cy); });
+    stroke("rgba(255,202,128,.78)", 3, () => { ctx.moveTo(right, cy+r*.24); ctx.quadraticCurveTo(cx+r*.2,cy+r*.55,cx,cy); });
+    glow(left,cy-r*.24,r*.22,"rgba(100,210,255,.3)");
+    glow(right,cy+r*.24,r*.22,"rgba(255,190,110,.3)");
+    glow(cx,cy,r*(0.2+pulse*.08),"rgba(255,237,190,.22)");
+  }
+  ctx.restore();
 }
 
 /* ---------------- mounting and touch ---------------- */
@@ -245,7 +334,7 @@ export function mountInteractive(orb) {
     return Boolean(motionQuery && motionQuery.matches);
   };
 
-  const paintStill = () => paintTouch(ctx, w, h, ripples, ptr, 0, 0, false);
+  const paintStill = () => paintTouch(ctx, w, h, ripples, ptr, 0, 0, false, orb.querySelector('canvas[data-gv]')?.dataset.gv || 'pattern');
   const tick = (now) => {
     raf = 0;
     if (document.hidden || reducedMotion()) {
@@ -254,7 +343,7 @@ export function mountInteractive(orb) {
     }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, true);
+    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, true, canvas.dataset.gv || 'pattern');
     raf = requestAnimationFrame(tick);
   };
   const stopFrame = () => {
