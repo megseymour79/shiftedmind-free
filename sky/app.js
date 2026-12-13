@@ -317,7 +317,17 @@ export function mountChrome(active) {
      the browser's own jump, which comes after this. */
   if (!mountChrome.topped) {
     mountChrome.topped = true;
-    if (!location.hash) window.scrollTo(0, 0);
+    /* Reassert the initial position after layout. On mobile, late fonts and
+       fixed chrome can otherwise leave a new room at a restored mid-page
+       offset. Hash destinations remain intact. */
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        });
+      });
+    }
   }
   const state = load();
   const current = navActive(active);
