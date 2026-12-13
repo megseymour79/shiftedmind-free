@@ -171,9 +171,9 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
 
 test("first launch starts in reduced motion before any canvas or scene mounts", async () => {
   const ui = await read("../sky/ui.js");
-  assert.match(ui, /if \(preference === "full"\) return "full";[\s\S]*return "reduced";/);
+  assert.match(ui, /return stored\(\) === "full" \? "full" : "reduced";/);
   assert.match(app, /applyInitialMotionPreference\(\)[\s\S]*?mountCelestial\(\)[\s\S]*?mountScenes\(\)/);
-  assert.match(ui, /Starts on by default[\s\S]*Turn off to enable moving illustrations/);
+  assert.match(ui, /Starts on by default[\s\S]*Turn it off to enable the animated sky, practice illustrations and page transitions/);
 });
 
 test("the rejected release dot-cluster illustration is replaced by a luminous spiral motion scene", async () => {
