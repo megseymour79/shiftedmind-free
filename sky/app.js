@@ -327,10 +327,40 @@ function refreshShellStylesheet() {
   if (!link.href.endsWith(target)) link.href = target;
 }
 
+/* ---------------- page-to-page movement ----------------
+   A short, consistent transition for ordinary same-site navigation. We keep
+   native navigation and browser history intact; only delay a normal link by
+   the duration of the outgoing fade. Hash jumps, downloads, external links,
+   modified clicks and new-tab links are left alone. */
+let pageTransitionsInstalled = false;
+function installPageTransitions() {
+  if (pageTransitionsInstalled || typeof document === "undefined") return;
+  pageTransitionsInstalled = true;
+  const reduce = () => document.documentElement.dataset.motion === "reduced";
+  document.body.classList.add("sm-page-enter");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.classList.remove("sm-page-enter");
+  }));
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reduce()) return;
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (!link || link.target || link.hasAttribute("download") || link.dataset.noTransition !== undefined) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch { return; }
+    if (url.origin !== location.origin || url.pathname === location.pathname && url.search === location.search) return;
+    if (url.hash && url.pathname === location.pathname) return;
+    event.preventDefault();
+    document.body.classList.remove("sm-page-enter");
+    document.body.classList.add("sm-page-leave");
+    window.setTimeout(() => { location.assign(url.href); }, 190);
+  }, true);
+}
+
 export function mountChrome(active) {
   /* Force the shared control-contrast repair to load even from an installed
      home-screen copy that still references an older stylesheet URL. */
   refreshShellStylesheet();
+  installPageTransitions();
   /* The first chrome mount of a page puts the page at its top. A hash waits for
      the browser's own jump, which comes after this. */
   if (!mountChrome.topped) {
