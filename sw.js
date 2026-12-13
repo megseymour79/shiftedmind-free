@@ -101,21 +101,19 @@ async function networkFirstCode(request) {
   }
 }
 
-async function cacheFirst(request, event) {
-  const cache = await caches.open(CACHE);
-  const hit = await cache.match(request, { ignoreSearch: true });
-  const refresh = fetch(request)
-    .then(async (response) => {
+function refreshAsset(request) {
+  return caches.open(CACHE)
+    .then((cache) => fetch(request).then(async (response) => {
       if (response && response.ok) await cache.put(request, response.clone());
       return response;
-    })
+    }))
     .catch(() => null);
-  /* Keep the background refresh alive after returning a cached asset. */
-  event.waitUntil(refresh);
-  if (hit) {
-    refresh;
-    return hit;
-  }
+}
+
+async function cacheFirst(request, refresh) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(request, { ignoreSearch: true });
+  if (hit) return hit;
   const fresh = await refresh;
   if (fresh) return fresh;
   return new Response("", { status: 504 });
@@ -140,6 +138,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (/\.(svg|png|jpe?g|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(cacheFirst(request, event));
+    /* Register the lifetime extension synchronously, before any awaited work. */
+    const refresh = refreshAsset(request);
+    event.waitUntil(refresh);
+    event.respondWith(cacheFirst(request, refresh));
   }
 });
