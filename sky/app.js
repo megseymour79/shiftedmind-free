@@ -7,6 +7,20 @@ import { mountCelestial } from "./celestial.js?v=20261213Tmotionfix";
 
 export const KEY = "shiftedmind.free.v2";
 
+/* Establish the calm default before the sky canvas or practice illustrations
+   are mounted. A previously saved, explicit full-motion choice is respected. */
+export function applyInitialMotionPreference() {
+  let preference = null;
+  try {
+    preference = localStorage.getItem("shiftedmind.motion");
+  } catch {
+    /* Private browsing or storage restrictions must not block the app. */
+  }
+  document.documentElement.dataset.motion = preference === "full" ? "full" : "reduced";
+}
+
+applyInitialMotionPreference();
+
 /* ---------------- opening with no connection ----------------
 
    Every page imports this module, so registering the offline copy here covers
