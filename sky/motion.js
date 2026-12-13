@@ -19,7 +19,7 @@
    Each stage is a <g class="pv-stage" data-at="i" data-label="…">, so the
    studio can switch stages from the same index that drives the step list. */
 
-import { BREATHS, EXERCISES } from "./content.js?v=20261212T185707";
+import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
 import { mountScene } from "./motionlib.js?v=20261212T185707";
 import { skyArt } from "./sky.js?v=20261212T185707";
 import {
