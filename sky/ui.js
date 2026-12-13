@@ -462,6 +462,16 @@ function calmArrival() {
 
 export function mountUi() {
   if (document.querySelector(".ui-tools")) return;
+  const systemMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (systemMotion) {
+    const syncSystemPreference = () => {
+      if (stored() !== null) return;
+      applyMotion(systemMotion.matches ? "reduced" : "full");
+      syncMotionChips();
+    };
+    if (systemMotion.addEventListener) systemMotion.addEventListener("change", syncSystemPreference);
+    else if (systemMotion.addListener) systemMotion.addListener(syncSystemPreference);
+  }
   applyMotion(motionValue());
   mountTapStars();
   mountDive();
