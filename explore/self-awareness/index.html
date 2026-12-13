@@ -127,7 +127,6 @@
   }
   back.addEventListener("click",()=>{if(index>0){index-=1;draft.step=index;render();}});
   next.addEventListener("click",()=>{
-    if(draft.completedAt && index>=steps.length){window.location.href="/journal";return;}
     if(index===0){index=1;draft.step=index;render();return;}
     if(index<steps.length){
       const field=document.getElementById("sa-answer");

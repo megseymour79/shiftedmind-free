@@ -322,7 +322,7 @@ function applyDelete(src) {
 const RESTORABLE = [
   "profile", "stars", "focused", "kept", "social", "favorites", "reflections",
   "practices", "results", "interests", "sign", "persp", "dialogue", "unsent",
-  "room", "weeklyIntent", "plan", "checkins", "assessmentHistory",
+  "room", "weeklyIntent", "plan", "checkins", "assessmentHistory", "worksheets",
 ];
 
 function countEntries(state) {
