@@ -6146,3 +6146,53 @@ html[data-motion="reduced"] body.sm-page-leave {
     animation: none !important;
   }
 }
+
+
+/* Studio and guided-practice control contrast.
+   iOS Safari can repaint native button text after author styles, and several
+   practice controls use .chip/.btn--quiet rather than the shared .btn class.
+   Set both color and WebKit text fill explicitly; selected chips remain gold. */
+button.chip,
+a.chip {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink);
+  background-color: rgba(159, 198, 255, 0.16);
+  border-color: rgba(210, 220, 255, 0.42);
+}
+button.chip[aria-pressed="true"],
+a.chip[aria-current="true"] {
+  color: var(--gold-pale) !important;
+  -webkit-text-fill-color: var(--gold-pale);
+  background-color: rgba(246, 205, 130, 0.2);
+  border-color: rgba(255, 226, 171, 0.72);
+}
+button.chip:disabled,
+a.chip[aria-disabled="true"] {
+  color: var(--ink-soft) !important;
+  -webkit-text-fill-color: var(--ink-soft);
+  background-color: rgba(159, 198, 255, 0.1);
+  border-color: rgba(210, 220, 255, 0.3);
+  opacity: 1;
+}
+button.btn--quiet {
+  color: var(--ink-soft) !important;
+  -webkit-text-fill-color: var(--ink-soft);
+}
+button.btn--quiet:hover,
+button.btn--quiet:focus-visible {
+  color: var(--gold-pale) !important;
+  -webkit-text-fill-color: var(--gold-pale);
+}
+button.btn--ghost {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink);
+  background: rgba(159, 198, 255, 0.2);
+  border-color: rgba(210, 220, 255, 0.48);
+}
+button.btn--ghost:disabled {
+  color: var(--ink-soft) !important;
+  -webkit-text-fill-color: var(--ink-soft);
+  opacity: 1;
+}
