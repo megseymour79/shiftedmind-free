@@ -120,13 +120,14 @@
       field.addEventListener("input",()=>{draft.answers[index-1]=field.value;persist();});
     } else {
       const answers=steps.map((s,i)=>({title:s.title,text:draft.answers[i]||""}));
-      content.innerHTML = '<p class="eyebrow">A moment to gather what you noticed</p><h2 class="display h2">Your reflection</h2><p class="sa-prompt">Read back what you wrote. You can go back to change an answer, or save this reflection to your Journal.</p><div class="sa-review">'+answers.map((a,i)=>'<article class="sa-answer"><h3>'+saf eText(a.title)+'</h3><p>'+(a.text?safeText(a.text):'<span class="sa-note">Skipped</span>')+'</p></article>'.replace("saf eText","safeText")).join("")+'</div><p class="sa-note" style="margin-top:1rem">You do not need to reach a final conclusion. A small observation is enough.</p>';
+      content.innerHTML = '<p class="eyebrow">A moment to gather what you noticed</p><h2 class="display h2">Your reflection</h2><p class="sa-prompt">Read back what you wrote. You can go back to change an answer, or save this reflection to your Journal.</p><div class="sa-review">'+answers.map((a,i)=>'<article class="sa-answer"><h3>'+safeText(a.title)+'</h3><p>'+(a.text?safeText(a.text):'<span class="sa-note">Skipped</span>')+'</p></article>').join("")+'</div><p class="sa-note" style="margin-top:1rem">You do not need to reach a final conclusion. A small observation is enough.</p>';
       next.textContent = draft.completedAt ? "Update Journal entry" : "Save to Journal";
     }
     persist();
   }
   back.addEventListener("click",()=>{if(index>0){index-=1;draft.step=index;render();}});
   next.addEventListener("click",()=>{
+    if(draft.completedAt && index>=steps.length){window.location.href="/journal";return;}
     if(index===0){index=1;draft.step=index;render();return;}
     if(index<steps.length){
       const field=document.getElementById("sa-answer");
@@ -145,7 +146,6 @@
     sky.save(state);
     status.textContent="Saved to your Journal on this device.";
     next.textContent="Open Journal";
-    next.onclick=()=>{window.location.href="/journal";};
     back.disabled=false;
   });
   render();
