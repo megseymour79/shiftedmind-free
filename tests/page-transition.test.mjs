@@ -1,0 +1,19 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
+const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
+
+test("internal page navigation has a real enter and leave transition", () => {
+  assert.match(app, /installPageTransitions\(\)/);
+  assert.match(app, /sm-page-leave/);
+  assert.match(app, /sm-page-enter/);
+  assert.match(css, /@keyframes smPageEnter/);
+  assert.match(css, /@keyframes smPageLeave/);
+});
+
+test("page transitions respect the app's reduced-motion setting", () => {
+  assert.match(css, /html\[data-motion="reduced"\] body\.sm-page-enter/);
+  assert.match(css, /html\[data-motion="reduced"\] body\.sm-page-leave/);
+});
