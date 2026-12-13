@@ -243,7 +243,7 @@ export function mountCelestial() {
       comet: true,
       len: 240 + Math.random() * 130,
     });
-    nextComet = now + 24000 + Math.random() * 24000;
+    nextComet = now + 12000 + Math.random() * 8000;
   }
 
   function drawShot(s, now, g) {
