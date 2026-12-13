@@ -110,3 +110,11 @@ test("paced breathing instructions agree with their timed phases", async () => {
   assert.match(fourSevenEight, /Hold gently for seven/);
   assert.doesNotMatch(fourSevenEight, /shortened to five/);
 });
+
+
+test("closing or replacing a guided practice disconnects its film observer", async () => {
+  const motion = await read("../sky/motion.js");
+  assert.match(motion, /let filmObserver = null/);
+  assert.match(motion, /filmObserver = new IntersectionObserver/);
+  assert.match(motion, /export function releaseGuide\(\) \{[\s\S]*?filmObserver\.disconnect\(\)[\s\S]*?filmObserver = null/);
+});

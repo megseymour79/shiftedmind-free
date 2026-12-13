@@ -954,6 +954,10 @@ export function releaseGuide() {
   }
   stopInteractive();
   stopFilmWatchdog();
+  if (filmObserver) {
+    filmObserver.disconnect();
+    filmObserver = null;
+  }
 }
 
 export function setGuideLevel(orb, fill) {
@@ -993,6 +997,7 @@ function playFilm(video) {
    page. A running film costs nothing, so the timer leaves as soon as every
    film moves, and the card closing stops it. */
 let filmWatchdog = 0;
+let filmObserver = null;
 function watchFilms() {
   if (filmWatchdog) return;
   filmWatchdog = setInterval(() => {
@@ -1030,10 +1035,12 @@ function keepFilmAlive(video) {
     video.addEventListener(type, go)
   );
   if (typeof IntersectionObserver !== "undefined") {
-    new IntersectionObserver(
+    if (filmObserver) filmObserver.disconnect();
+    filmObserver = new IntersectionObserver(
       (entries) => entries.forEach((entry) => { if (entry.isIntersecting) go(); }),
       { threshold: 0.06 }
-    ).observe(video);
+    );
+    filmObserver.observe(video);
   }
 }
 
