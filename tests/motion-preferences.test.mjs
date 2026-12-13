@@ -82,3 +82,10 @@ test("Communication Zodiac is a persistent destination in the bottom navigation"
   assert.match(app, /const barItems = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
   assert.match(app, /const inBar = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
 });
+
+
+test("fresh page entry reasserts top scroll after layout without overriding hash links", () => {
+  assert.match(app, /history\.scrollRestoration = "manual"/);
+  assert.match(app, /requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => \{/);
+  assert.match(app, /if \(!location\.hash\) window\.scrollTo\(\{ top: 0, left: 0, behavior: "instant" \}\)/);
+});
