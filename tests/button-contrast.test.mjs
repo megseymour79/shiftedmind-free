@@ -14,6 +14,6 @@ test("interactive controls retain a visible keyboard focus indicator", () => {
 
 test("every page mount requests the repaired stylesheet under a fresh URL", async () => {
   const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
-  assert.match(app, /SHELL_STYLE_VERSION = "20261213Tcontrastfix"/);
+  assert.match(app, /SHELL_STYLE_VERSION = "20261213Treducedmotion"/);
   assert.match(app, /refreshShellStylesheet\(\);/);
 });
