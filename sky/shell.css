@@ -6066,7 +6066,7 @@ main .checkin-card .state[aria-pressed="true"] b { color: #fff3df; }
 
 /* iOS Safari can apply native button text painting after the cascade. Keep
    secondary actions in Settings legible on the dark glass surface. */
-.settings-actions .btn--ghost {
+.settings-row .btn--ghost {
   -webkit-appearance: none;
   appearance: none;
   color: #fbf8f1;
@@ -6074,6 +6074,6 @@ main .checkin-card .state[aria-pressed="true"] b { color: #fff3df; }
   background: rgba(159, 198, 255, 0.2);
   border-color: rgba(210, 220, 255, 0.48);
 }
-.settings-actions .btn--ghost:hover {
+.settings-row .btn--ghost:hover {
   background: rgba(159, 198, 255, 0.28);
 }
