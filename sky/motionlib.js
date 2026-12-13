@@ -34,6 +34,7 @@
    it sits on rather than carrying its own palette. */
 
 const CAPTIONS = {
+  release: "A held burden breaks into light and drifts away, leaving open space.",
   bloom: "A warm centre of light swells and releases slow rings.",
   constellation: "A constellation of points joins up, one path at a time.",
   clouds: "Layers of soft light drift across a dark sky.",
@@ -47,6 +48,7 @@ const CAPTIONS = {
 };
 
 const DEFAULTS = {
+  release: "violet",
   bloom: "amber",
   constellation: "violet",
   clouds: "azure",
@@ -115,6 +117,38 @@ const glow = (ctx, x, y, r, c, a) => {
    background alone: the page's sky is already there. */
 
 const DRAW = {
+  release(ctx, w, h, s) {
+    const C = readPalette();
+    const cx = w * 0.5;
+    const cy = h * 0.48;
+    const unit = Math.min(w, h);
+    const cycle = (s.t % 8) / 8;
+    const gather = 1 - Math.min(1, cycle * 2.2);
+    const drift = Math.max(0, (cycle - 0.18 + s.p * 0.32) / 0.82);
+    const fade = 1 - drift * 0.88;
+    ctx.globalCompositeOperation = "lighter";
+    glow(ctx, cx, cy, unit * (0.13 + gather * 0.08), C.violet, (0.12 + gather * 0.2) * s.i);
+    for (let k = 0; k < 34; k += 1) {
+      const a = k * 2.399963;
+      const spread = unit * (0.035 + hash(k + 8) * 0.12 + drift * (0.2 + hash(k + 80) * 0.34));
+      const x = cx + Math.cos(a + drift * (hash(k + 18) - 0.5)) * spread;
+      const y = cy + Math.sin(a) * spread * 0.62 - drift * unit * (0.04 + hash(k + 90) * 0.1);
+      const alpha = (0.18 + hash(k + 120) * 0.68) * fade * s.i;
+      ctx.fillStyle = tint(k % 4 === 0 ? C.teal : C.violet, alpha);
+      ctx.beginPath();
+      ctx.arc(x, y, 1.2 + hash(k + 44) * (2.1 + gather * 1.3), 0, TAU);
+      ctx.fill();
+    }
+    if (cycle < 0.22) {
+      ctx.strokeStyle = tint(C.amber, (0.3 + 0.4 * (1 - cycle / 0.22)) * s.i);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, unit * (0.06 + cycle * 0.35), 0, TAU);
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  },
+
   bloom(ctx, w, h, s) {
     const C = readPalette();
     const cx = w / 2;
