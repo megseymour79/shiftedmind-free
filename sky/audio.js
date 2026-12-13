@@ -930,6 +930,29 @@ function armFirstTouch() {
 export function resumeIfPlaying() {
   if (playingScene) return false;
   const p = prefs();
+
+  /* A full page navigation reloads this module and clears JavaScript timers.
+     Re-arm the saved deadline before waiting for the next user gesture, so
+     changing pages cannot silently cancel a sleep timer. */
+  const savedSleepUntil = Number(p.sleepUntil) || 0;
+  if (savedSleepUntil) {
+    const remaining = savedSleepUntil - Date.now();
+    if (remaining > 0) {
+      sleepUntil = savedSleepUntil;
+      sleepMinutes = Math.ceil(remaining / 60000);
+      armSleep(remaining);
+    } else {
+      sleepUntil = 0;
+      sleepMinutes = 0;
+      savePrefs({ ...p, playing: false, sleepUntil: 0 });
+      paint();
+      return false;
+    }
+  } else {
+    sleepUntil = 0;
+    sleepMinutes = 0;
+  }
+
   if (!p.playing || !p.enabled) return false;
 
   /* A page load has had no gesture yet, and iOS will not let one start a
