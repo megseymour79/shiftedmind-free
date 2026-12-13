@@ -136,3 +136,15 @@ test("weekly Zodiac module remains the same across both dates in a New Year week
   assert.equal(lastDay.week.label, firstDay.week.label);
   assert.match(lastDay.week.label, /2026.*2027/);
 });
+
+
+test("guided practice touch visuals defer to explicit motion choice and stop frames when hidden or reduced", async () => {
+  const guided = await read("../sky/guidedvisuals.js");
+  assert.match(guided, /if \(preference === "reduced"\) return true/);
+  assert.match(guided, /if \(preference === "full"\) return false/);
+  assert.match(guided, /document\.hidden \|\| reducedMotion\(\)/);
+  assert.match(guided, /const stopFrame = \(\) =>/);
+  assert.match(guided, /document\.addEventListener\("visibilitychange", onVisibility\)/);
+  assert.match(guided, /motionObserver\.disconnect\(\)/);
+  assert.match(guided, /cancelAnimationFrame\(raf\)/);
+});
