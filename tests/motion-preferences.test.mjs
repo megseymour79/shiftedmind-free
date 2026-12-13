@@ -167,3 +167,21 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
   assert.doesNotMatch(resetPage, /data-motion-scene="bloom"/);
   assert.doesNotMatch(resetPage, /data-motion-scene="pathway"/);
 });
+
+
+test("first launch starts in reduced motion before any canvas or scene mounts", async () => {
+  const ui = await read("../sky/ui.js");
+  assert.match(ui, /if \(preference === "full"\) return "full";[\s\S]*return "reduced";/);
+  assert.match(app, /applyInitialMotionPreference\(\)[\s\S]*?mountCelestial\(\)[\s\S]*?mountScenes\(\)/);
+  assert.match(ui, /Starts on by default[\s\S]*Turn off to enable moving illustrations/);
+});
+
+test("the rejected release dot-cluster illustration is replaced by a luminous spiral motion scene", async () => {
+  const scenes = await read("../sky/motionlib.js");
+  const release = scenes.slice(scenes.indexOf("  release(ctx, w, h, s) {"), scenes.indexOf("  bloom(ctx, w, h, s) {"));
+  assert.match(release, /spiral/i);
+  assert.match(release, /bezierCurveTo/);
+  assert.match(release, /C\.amber/);
+  assert.match(release, /C\.teal/);
+  assert.doesNotMatch(release, /for \(let k = 0; k < 34/);
+});
