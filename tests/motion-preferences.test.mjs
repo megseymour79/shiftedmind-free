@@ -148,3 +148,19 @@ test("guided practice touch visuals defer to explicit motion choice and stop fra
   assert.match(guided, /motionObserver\.disconnect\(\)/);
   assert.match(guided, /cancelAnimationFrame\(raf\)/);
 });
+
+
+test("three-minute reset uses purposeful release and breath-synced visuals without generic pause controls", async () => {
+  const resetPage = await read("../three-minute-reset/index.html");
+  const reset = await read("../sky/reset.js");
+  const scenes = await read("../sky/motionlib.js");
+  assert.match(resetPage, /data-motion-scene="release"/);
+  assert.match(resetPage, /data-motion-scene="wave"/);
+  assert.match(resetPage, /data-motion-controls="off"/);
+  assert.match(scenes, /release\(ctx, w, h, s\)/);
+  assert.match(scenes, /wave\(ctx, w, h, s\)/);
+  assert.match(reset, /breathScene\.setLevel\(.*\)/);
+  assert.match(reset, /breathScene\.setLevel\(phase === 0 \? 1 : 0\)/);
+  assert.doesNotMatch(resetPage, /data-motion-scene="bloom"/);
+  assert.doesNotMatch(resetPage, /data-motion-scene="pathway"/);
+});
