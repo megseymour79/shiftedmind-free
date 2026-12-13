@@ -1,8 +1,8 @@
 /* The art of communication: what to say, how it lands, and why. */
 
-import { UNDERSTAND, CONVERSATIONS, STUDIO_INTENTS, PHRASES } from "./library.js?v=20261212T185707";
-import { analyze, variants, MODES } from "./tone.js?v=20261212T185707";
-import * as sky from "./app.js?v=20261212T185707";
+import { UNDERSTAND, CONVERSATIONS, STUDIO_INTENTS, PHRASES } from "./library.js?v=20261213Tfixall";
+import { analyze, variants, MODES } from "./tone.js?v=20261213Tfixall";
+import * as sky from "./app.js?v=20261213Tfixall";
 
 const esc = sky.escapeHtml;
 let mode = "softer";
