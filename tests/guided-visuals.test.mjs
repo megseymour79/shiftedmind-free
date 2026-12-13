@@ -27,3 +27,8 @@ test("interactive visual hints explain the optional effect instead of implying p
     assert.match(source, new RegExp(`"${id}"\\s*:\\s*\\{[\\s\\S]*?hint:`), `${id} has a clear hint`);
   }
 });
+
+
+test("the studio imports the updated guided visual hint module with a fresh cache key", () => {
+  assert.match(motion, /guidedvisuals\.js\?v=20261213Ttouchguidance/);
+});
