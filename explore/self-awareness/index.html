@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Who Are You When No One Is Watching? — ShiftedMind</title>
+  <meta name="description" content="An optional, private reflection on the difference between your public and private self." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+  <style>
+    .sa-wrap{max-width:760px;margin:0 auto}
+    .sa-progress{height:4px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin:1.2rem 0 .65rem}
+    .sa-progress>span{display:block;height:100%;background:var(--amber);transition:width .25s ease}
+    .sa-meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-mute);font-size:.82rem}
+    .sa-panel{margin-top:1.2rem;padding:clamp(1.1rem,4vw,1.7rem)}
+    .sa-panel h2{margin:.35rem 0 .75rem}
+    .sa-prompt{color:var(--ink-soft);line-height:1.65;margin:.2rem 0 1rem}
+    .sa-field{display:block;width:100%;min-height:150px;resize:vertical;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:14px;background:rgba(255,255,255,.035);color:var(--ink);font:inherit;line-height:1.6;padding:.9rem}
+    .sa-field:focus{outline:2px solid var(--amber);outline-offset:2px}
+    .sa-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem;margin-top:1.2rem}
+    .sa-actions .btn{min-width:112px}
+    .sa-note{font-size:.83rem;color:var(--ink-mute);line-height:1.55}
+    .sa-review{display:grid;gap:.8rem}
+    .sa-answer{padding:1rem;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:14px;background:rgba(255,255,255,.025)}
+    .sa-answer h3{font-size:1rem;margin:0 0 .4rem}
+    .sa-answer p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink-soft);line-height:1.55}
+    .sa-status{min-height:1.3em;color:var(--ink-mute);font-size:.8rem}
+    @media(prefers-reduced-motion:reduce){.sa-progress>span{transition:none}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="top" data-top></header>
+  <main id="main" tabindex="-1" class="sa-wrap">
+    <header class="section-head room-head">
+      <a class="room-back" href="/explore">← Explore</a>
+      <p class="eyebrow">Explore / Self-awareness</p>
+      <h1 class="display">Who Are You When No One Is Watching?</h1>
+      <p class="sub">A private reflection on the parts of you that appear when expectations, roles and other people's opinions fall quiet.</p>
+    </header>
+    <section class="card sa-panel" aria-live="polite">
+      <div class="sa-meta"><span id="sa-step-label">Introduction</span><span id="sa-count">0 of 8</span></div>
+      <div class="sa-progress" role="progressbar" aria-label="Exercise progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="sa-progress"><span id="sa-bar" style="width:0%"></span></div>
+      <div id="sa-content">
+        <p class="eyebrow">A note before you begin</p>
+        <h2 class="display h2">There is no version you have to prove.</h2>
+        <p class="sa-prompt">This exercise is an invitation to notice what feels natural when you are not performing a role or meeting an expectation. There are no right answers. You can skip any question, pause at any time, and return to your writing later.</p>
+        <p class="sa-note">Your responses are saved only in this browser on this device. They are not sent to a server.</p>
+      </div>
+      <div class="sa-actions">
+        <button class="btn btn-quiet" id="sa-back" type="button" disabled>Back</button>
+        <span class="sa-status" id="sa-status" role="status">Your progress saves automatically.</span>
+        <button class="btn" id="sa-next" type="button">Begin</button>
+      </div>
+    </section>
+    <p class="sa-note" style="margin:1rem .2rem">Reflection is optional. If a prompt feels uncomfortable or brings up something you do not want to explore alone, skip it and choose what feels supportive.</p>
+  </main>
+  <footer class="foot" data-foot></footer>
+</div>
+<script type="module">
+  import * as sky from "/sky/app.js";
+  sky.mountChrome("/explore/self-awareness");
+  sky.mountFooter();
+
+  const KEY = "who-are-you-when-no-one-is-watching";
+  const steps = [
+    {title:"First instincts",prompt:"When you have time completely to yourself, with no one expecting anything from you, what do you naturally find yourself doing? What draws your attention?",hint:"Notice what you choose without needing to explain or justify it."},
+    {title:"A day with no expectations",prompt:"Imagine a day with no obligations, deadlines or expectations from anyone else. How would you spend it? What would you make room for?",hint:"There is no need to make the day productive or impressive."},
+    {title:"Private rituals",prompt:"What small habits, interests, routines or ways of being belong mostly to the private version of you?",hint:"Think about the ordinary details that may not be visible to other people."},
+    {title:"Public and private",prompt:"What parts of yourself do you tend to show other people? What parts do you keep more private? What influences that difference?",hint:"You can describe the difference without judging either side."},
+    {title:"What it may reveal",prompt:"What might your private choices reveal about your needs, values, interests or strengths?",hint:"Look for themes, not a fixed definition of who you are."},
+    {title:"A harder question",prompt:"Is there a part of yourself that feels difficult to let other people see? What makes it feel difficult?",hint:"This question is optional. You can skip it or write only what feels safe to name."},
+    {title:"Making room for more of you",prompt:"What could change in your everyday life or relationships to make a little more room for the parts of yourself that matter to you?",hint:"Consider one small, realistic adjustment rather than a complete life change."},
+    {title:"One thing this week",prompt:"What is one small action you can take this week that gives space to something you value about yourself?",hint:"Make it specific and achievable. You can change your commitment later."}
+  ];
+
+  let state = sky.load();
+  state.worksheets = state.worksheets && typeof state.worksheets === "object" ? state.worksheets : {};
+  let draft = state.worksheets[KEY] || {answers:{},step:0,completedAt:null};
+  let index = Math.min(steps.length, Math.max(0, Number(draft.step)||0));
+  const content = document.getElementById("sa-content");
+  const back = document.getElementById("sa-back");
+  const next = document.getElementById("sa-next");
+  const status = document.getElementById("sa-status");
+  const bar = document.getElementById("sa-bar");
+  const progress = document.getElementById("sa-progress");
+  const stepLabel = document.getElementById("sa-step-label");
+  const count = document.getElementById("sa-count");
+
+  function persist(){
+    state = sky.load();
+    state.worksheets = state.worksheets && typeof state.worksheets === "object" ? state.worksheets : {};
+    state.worksheets[KEY] = draft;
+    sky.save(state);
+    status.textContent = "Saved on this device.";
+  }
+  function safeText(value){return sky.escapeHtml(value).replace(/\n/g,"<br>");}
+  function render(){
+    const done = index >= steps.length;
+    const pct = done ? 100 : Math.round(index / steps.length * 100);
+    bar.style.width = pct + "%";
+    progress.setAttribute("aria-valuenow", String(done ? 8 : index));
+    stepLabel.textContent = done ? "Your reflection" : index === 0 ? "Introduction" : steps[index-1].title;
+    count.textContent = done ? "Complete" : index + " of 8";
+    back.disabled = index === 0;
+    if(index===0){
+      content.innerHTML = '<p class="eyebrow">A note before you begin</p><h2 class="display h2">There is no version you have to prove.</h2><p class="sa-prompt">This exercise is an invitation to notice what feels natural when you are not performing a role or meeting an expectation. There are no right answers. You can skip any question, pause at any time, and return to your writing later.</p><p class="sa-note">Your responses are saved only in this browser on this device. They are not sent to a server.</p>';
+      next.textContent = "Begin";
+    } else if(!done){
+      const s=steps[index-1], value=draft.answers[index-1]||"";
+      content.innerHTML = '<p class="eyebrow">Reflection '+index+' of 8</p><h2 class="display h2">'+s.title+'</h2><p class="sa-prompt">'+s.prompt+'</p><label class="sa-note" for="sa-answer">'+s.hint+'</label><textarea class="sa-field" id="sa-answer" maxlength="4000" placeholder="Write what comes to mind…">'+sky.escapeHtml(value)+'</textarea>';
+      next.textContent = index===8 ? "Review my reflection" : "Continue";
+      const field=document.getElementById("sa-answer");
+      field.addEventListener("input",()=>{draft.answers[index-1]=field.value;persist();});
+    } else {
+      const answers=steps.map((s,i)=>({title:s.title,text:draft.answers[i]||""}));
+      content.innerHTML = '<p class="eyebrow">A moment to gather what you noticed</p><h2 class="display h2">Your reflection</h2><p class="sa-prompt">Read back what you wrote. You can go back to change an answer, or save this reflection to your Journal.</p><div class="sa-review">'+answers.map((a,i)=>'<article class="sa-answer"><h3>'+saf eText(a.title)+'</h3><p>'+(a.text?safeText(a.text):'<span class="sa-note">Skipped</span>')+'</p></article>'.replace("saf eText","safeText")).join("")+'</div><p class="sa-note" style="margin-top:1rem">You do not need to reach a final conclusion. A small observation is enough.</p>';
+      next.textContent = draft.completedAt ? "Update Journal entry" : "Save to Journal";
+    }
+    persist();
+  }
+  back.addEventListener("click",()=>{if(index>0){index-=1;draft.step=index;render();}});
+  next.addEventListener("click",()=>{
+    if(index===0){index=1;draft.step=index;render();return;}
+    if(index<steps.length){
+      const field=document.getElementById("sa-answer");
+      if(field)draft.answers[index-1]=field.value;
+      index+=1;draft.step=index;persist();render();return;
+    }
+    const text=steps.map((s,i)=>s.title+"\n"+(draft.answers[i]||"Skipped")).join("\n\n");
+    state=sky.load();
+    state.reflections=Array.isArray(state.reflections)?state.reflections:[];
+    let existing=state.reflections.find(r=>r.exerciseId===KEY);
+    if(existing){existing.text=text;existing.createdAt=Date.now();}
+    else state.reflections.push({exerciseId:KEY,title:"Who Are You When No One Is Watching?",text,createdAt:Date.now()});
+    draft.completedAt=Date.now();
+    state.worksheets=state.worksheets&&typeof state.worksheets==="object"?state.worksheets:{};
+    state.worksheets[KEY]=draft;
+    sky.save(state);
+    status.textContent="Saved to your Journal on this device.";
+    next.textContent="Open Journal";
+    next.onclick=()=>{window.location.href="/journal";};
+    back.disabled=false;
+  });
+  render();
+</script>
+</body>
+</html>
