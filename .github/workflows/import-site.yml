@@ -1,0 +1,21 @@
+name: import-site
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'megseymour79/shiftedmind-free'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack the site
+        run: |
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://tmpfiles.org/dl/wDAWD1FgkK11/shiftedmindapp-upload.zip"
+          unzip -o /tmp/site.zip -d .
+      - name: Commit the files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the free live site files" || echo "nothing to commit"
+          git push origin HEAD:${GITHUB_REF_NAME}
