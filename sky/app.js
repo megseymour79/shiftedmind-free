@@ -65,7 +65,7 @@ const GROUP = {
   "/studio": ["/studio", "/breathe"],
   "/zodiac": ["/zodiac"],
   "/explore": [
-    "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective",
+    "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
     "/assessments", "/quiz", "/observatory", "/signature",
     "/outlook", "/method", "/library",
   ],
@@ -434,6 +434,7 @@ const DRAWER_GROUPS = [
   ]],
   ["Understand", [
     ["/explore/thoughts", "Thoughts"],
+    ["/explore/self-awareness", "Self-awareness"],
     ["/explore/emotions", "Emotions"],
     ["/explore/perspective", "Perspective"],
     ["/connect/words", "Words for hard moments"],
