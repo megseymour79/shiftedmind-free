@@ -24,7 +24,7 @@ test("interactive visual hints explain the optional effect instead of implying p
   assert.match(source, /Optional:/);
   assert.match(source, /does not change your step or timer/i);
   for (const id of ["ninety-second-reset", "thought-observation", "emotional-acceptance", "rumination", "pre-conversation"]) {
-    assert.match(source, new RegExp(`"${id}"\\s*:\\s*\\{[\\s\\S]*?hint:`), `${id} has a clear hint`);
+    assert.match(source, new RegExp(`(?:\\"${id}\\"|${id})\\s*:\\s*\\{[\\s\\S]*?hint:`), `${id} has a clear hint`);
   }
 });
 
