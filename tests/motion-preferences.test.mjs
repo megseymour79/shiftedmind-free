@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { weeklyFor } from "../sky/library.js";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const [css, celestial, app, content, motion, studio, studioPage] = await Promise.all([
@@ -125,4 +126,13 @@ test("weekly Zodiac theme stays anchored to the Monday when a week crosses New Y
   assert.match(library, /const weekYear = monday\.getFullYear\(\)/);
   assert.match(library, /new Date\(weekYear, 0, 1\)/);
   assert.match(library, /monday\.getFullYear\(\) !== sunday\.getFullYear\(\)/);
+});
+
+
+test("weekly Zodiac module remains the same across both dates in a New Year week", () => {
+  const lastDay = weeklyFor("aries", new Date(2026, 11, 31));
+  const firstDay = weeklyFor("aries", new Date(2027, 0, 1));
+  assert.equal(lastDay.week.index, firstDay.week.index);
+  assert.equal(lastDay.week.label, firstDay.week.label);
+  assert.match(lastDay.week.label, /2026.*2027/);
 });
