@@ -157,8 +157,8 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
   assert.match(resetPage, /data-motion-scene="release"/);
   assert.match(resetPage, /data-motion-scene="wave"/);
   assert.match(resetPage, /data-motion-controls="off"/);
-  assert.match(app, /motionlib\\.js\\?v=20261213Tspiralrelease/);
-  assert.match(resetPage, /motionlib\\.js\\?v=20261213Tspiralrelease/);
+  assert.match(app, /motionlib\.js\?v=20261213Tspiralrelease/);
+  assert.match(resetPage, /motionlib\.js\?v=20261213Tspiralrelease/);
   assert.match(scenes, /release\(ctx, w, h, s\)/);
   assert.match(scenes, /cycle - 0\.18 \+ s\.p \* 0\.32/);
   assert.match(scenes, /wave\(ctx, w, h, s\)/);
