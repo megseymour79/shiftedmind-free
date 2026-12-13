@@ -89,3 +89,13 @@ test("fresh page entry reasserts top scroll after layout without overriding hash
   assert.match(app, /requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => \{/);
   assert.match(app, /if \(!location\.hash\) window\.scrollTo\(\{ top: 0, left: 0, behavior: "instant" \}\)/);
 });
+
+
+test("journal backup restore rejects malformed state shapes before offering merge or replace", () => {
+  const journal = await read("../sky/journal.js");
+  assert.match(journal, /function plainRecord\(value\)/);
+  assert.match(journal, /arrays\.some\(\(key\) => key in candidate && !Array\.isArray\(candidate\[key\]\)\)/);
+  assert.match(journal, /records\.some\(\(key\) => key in candidate && !plainRecord\(candidate\[key\]\)\)/);
+  assert.match(journal, /Object\.values\(candidate\.room\)\.some\(\(value\) => !plainRecord\(value\)\)/);
+  assert.match(journal, /Number\(file && file\.size\) > 10 \* 1024 \* 1024/);
+});
