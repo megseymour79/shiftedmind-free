@@ -192,13 +192,11 @@
        into view, without waking the page every 1.5 seconds. */
     const band = document.querySelector("[data-jfilm-video]");
     if (band) {
-      const mediaPreference = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
       let inView = true;
       let observer = null;
       const shouldMove = () =>
         document.visibilityState !== "hidden" &&
         document.documentElement.dataset.motion !== "reduced" &&
-        !(mediaPreference && mediaPreference.matches) &&
         inView;
       const syncBanner = () => {
         if (!shouldMove()) {
@@ -221,10 +219,6 @@
       ["pointerdown", "touchstart", "keydown"].forEach((eventName) =>
         document.addEventListener(eventName, syncBanner, { passive: true, once: true })
       );
-      if (mediaPreference) {
-        if (mediaPreference.addEventListener) mediaPreference.addEventListener("change", syncBanner);
-        else if (mediaPreference.addListener) mediaPreference.addListener(syncBanner);
-      }
       new MutationObserver(syncBanner).observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["data-motion"],
