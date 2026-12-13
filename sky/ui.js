@@ -900,7 +900,25 @@ function mountFeedback() {
     if (event.target === sheet) open(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (!sheet.hidden && event.key === "Escape") open(false);
+    if (sheet.hidden) return;
+    if (event.key === "Escape") {
+      open(false);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = [...sheet.querySelector(".feedback-panel").querySelectorAll(
+      "button, a[href], input:not([hidden]), select, textarea",
+    )].filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   /* The button floats in a corner, so it would otherwise sit on top of
