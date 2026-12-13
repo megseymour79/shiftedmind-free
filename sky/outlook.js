@@ -1,7 +1,7 @@
 /* The weekly outlook: a reflective communication forecast, not a prediction. */
 
-import { SIGNS, bySign, weeklyFor, currentWeek, SIGN_COMMS } from "./library.js?v=20261212T185707";
-import * as sky from "./app.js?v=20261212T185707";
+import { SIGNS, bySign, weeklyFor, currentWeek, SIGN_COMMS } from "./library.js?v=20261213Tfixall";
+import * as sky from "./app.js?v=20261213Tfixall";
 
 const esc = sky.escapeHtml;
 
