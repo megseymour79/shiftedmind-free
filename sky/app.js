@@ -2,7 +2,7 @@
    One local profile per browser, one sky, no server. Everything here is
    plain DOM: no framework, no third-party script, nothing sent anywhere. */
 
-import { mountScenes } from "./motionlib.js?v=20261213Tresetvisuals";
+import { mountScenes } from "./motionlib.js?v=20261213Tspiralrelease";
 import { mountCelestial } from "./celestial.js?v=20261213Tmotionfix";
 
 export const KEY = "shiftedmind.free.v2";
@@ -326,7 +326,7 @@ export function firstName(name) {
 
 /* ---------------- chrome ---------------- */
 
-const SHELL_STYLE_VERSION = "20261213Tcontrastfix";
+const SHELL_STYLE_VERSION = "20261213Treducedmotion";
 
 function refreshShellStylesheet() {
   const link = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => {
