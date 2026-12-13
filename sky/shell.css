@@ -6062,3 +6062,18 @@ main .checkin-card .state[aria-pressed="true"] b { color: #fff3df; }
 @media (min-width: 700px) {
   .sky-fold .sky { min-height: 22rem; }
 }
+
+
+/* iOS Safari can apply native button text painting after the cascade. Keep
+   secondary actions in Settings legible on the dark glass surface. */
+.settings-actions .btn--ghost {
+  -webkit-appearance: none;
+  appearance: none;
+  color: #fbf8f1;
+  -webkit-text-fill-color: #fbf8f1;
+  background: rgba(159, 198, 255, 0.2);
+  border-color: rgba(210, 220, 255, 0.48);
+}
+.settings-actions .btn--ghost:hover {
+  background: rgba(159, 198, 255, 0.28);
+}
