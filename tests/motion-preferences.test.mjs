@@ -156,8 +156,8 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
   const scenes = await read("../sky/motionlib.js");
   assert.match(resetPage, /data-motion-scene="release"/);
   assert.match(resetPage, /data-motion-scene="wave"/);
-  assert.match(resetPage, /data-motion-controls="off"/);
-  assert.match(scenes, /release\(ctx, w, h, s\)/);
+  assert.match(resetPage, /data-motion-controls="off"/);\n  assert.match(app, /motionlib\\.js\\?v=20261213Tresetvisuals/);\n  assert.match(resetPage, /motionlib\\.js\\?v=20261213Tresetvisuals/);
+  assert.match(scenes, /release\(ctx, w, h, s\)/);\n  assert.match(scenes, /cycle - 0\\.18 \\+ s\\.p \\* 0\\.32/);
   assert.match(scenes, /wave\(ctx, w, h, s\)/);
   assert.match(reset, /breathScene\?\.setLevel\(.*\)/);
   assert.match(reset, /breathScene\?\.setLevel\(phase === 0 \? 1 : 0\)/);
