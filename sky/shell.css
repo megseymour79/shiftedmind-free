@@ -6126,8 +6126,12 @@ body.sm-page-leave {
   to { opacity: 0; translate: 0 -5px; }
 }
 html[data-motion="reduced"] body.sm-page-enter,
-html[data-motion="reduced"] body.sm-page-leave,
+html[data-motion="reduced"] body.sm-page-leave {
+  animation: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  body.sm-page-enter,
-  body.sm-page-leave { animation: none !important; }
+  html:not([data-motion="full"]) body.sm-page-enter,
+  html:not([data-motion="full"]) body.sm-page-leave {
+    animation: none !important;
+  }
 }
