@@ -49,6 +49,7 @@ const NAV = [
   ["/studio", "Studio", "Studio", '<path d="M12 6.4c2 2.4 2.9 4.8 2.9 6.8 0 2-1.2 3.6-2.9 4.4-1.7-.8-2.9-2.4-2.9-4.4 0-2 .9-4.4 2.9-6.8z"/><path d="M12 17.6c-2.9 0-5.3-1.2-6.5-3.2 1.6-.8 3.3-.8 4.5 0"/><path d="M12 17.6c2.9 0 5.3-1.2 6.5-3.2-1.6-.8-3.3-.8-4.5 0"/><path d="M5.4 19.4c2 1.2 4.2 1.8 6.6 1.8s4.6-.6 6.6-1.8"/>'],
   ["/reset", "Reset", "Reset", '<path d="M12 3.2l2.4 6.4 6.4 2.4-6.4 2.4L12 20.8l-2.4-6.4L3.2 12l6.4-2.4z"/>'],
   ["/connect", "Connect", "Connect", '<path d="M4.2 5.6h9a2 2 0 012 2v4.2a2 2 0 01-2 2H8.4l-3.2 2.6v-2.6H4.2a2 2 0 01-2-2V7.6a2 2 0 012-2z"/><path d="M17.4 9.4h2.4a2 2 0 012 2v3.6a2 2 0 01-2 2h-.6v2.4l-2.9-2.4h-2.9"/>'],
+  ["/zodiac", "Communication Zodiac", "Zodiac", '<path d="M5 7c2.2-2 4.4-2 7 0 2.6-2 4.8-2 7 0"/><path d="M5 17c2.2 2 4.4 2 7 0 2.6 2 4.8 2 7 0"/><path d="M12 7v10"/>'],
   ["/explore", "Explore", "Explore", '<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/>'],
   ["/journal", "Journal", "Journal", '<path d="M12 6.6C10 5.2 7.6 4.6 5 4.6v13.2c2.6 0 5 .6 7 2 2-1.4 4.4-2 7-2V4.6c-2.6 0-5 .6-7 2z"/><path d="M12 6.6v13.2"/>'],
  ];
@@ -541,7 +542,7 @@ function mountTabbar(current) {
     /* Five places in the bar, as in the picture: Home, Reset, Studio, Connect
        and More. More opens the menu, where every other room still has its own
        address, so nothing moved out of reach. */
-    const barItems = ["/dashboard", "/reset", "/studio", "/connect"]
+    const barItems = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"]
       .map((href) => NAV.find(([h]) => h === href))
       .filter(Boolean);
     bar.innerHTML =
@@ -555,13 +556,10 @@ function mountTabbar(current) {
       </a>`
         )
         .join("") +
-      `<button class="tab-more" type="button" data-more-bar aria-label="More rooms" aria-haspopup="dialog" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="7" cy="7" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="7" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>
-        <span class="full">More</span>
-      </button>`;
+      ""
     document.body.appendChild(bar);
   }
-  const inBar = ["/dashboard", "/reset", "/studio", "/connect"].includes(current);
+  const inBar = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"].includes(current);
   bar.querySelectorAll("a").forEach((a) => {
     if (a.getAttribute("href") === current) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -574,21 +572,7 @@ function mountTabbar(current) {
     });
   });
 
-  /* The fifth tab is a door, not a page: it opens the same menu as the header,
-     so Zodiac, Explore and Journal are one tap from anywhere. */
-  const more = bar.querySelector("[data-more-bar]");
-  if (more) {
-    more.classList.toggle("is-current", !inBar);
-    more.setAttribute("aria-expanded", "false");
-    if (more.dataset.bound !== "1") {
-      more.dataset.bound = "1";
-      more.addEventListener("click", () => {
-        document.querySelector(".menu-btn")?.click();
-        more.setAttribute("aria-expanded", "true");
-        setTimeout(() => more.setAttribute("aria-expanded", "false"), 400);
-      });
-    }
-  }
+  /* Other destinations remain available from the header menu. */
 }
 
 export function mountFooter() {

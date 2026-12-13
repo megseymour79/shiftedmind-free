@@ -76,3 +76,9 @@ test("quick-start search phrases match the real practice catalog", () => {
   assert.match(studio, /querySelectorAll\("\[data-quick-search\]"\)/);
   assert.match(studio, /state\.cat = "all";[\s\S]*state\.max = 0;/);
 });
+
+
+test("Communication Zodiac is a persistent destination in the bottom navigation", () => {
+  assert.match(app, /const barItems = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
+  assert.match(app, /const inBar = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
+});
