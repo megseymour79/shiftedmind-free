@@ -96,8 +96,12 @@ export function mount() {
       search.value = button.getAttribute("data-quick-search") || "";
       state.query = search.value.trim().toLowerCase();
       state.view = "all";
+      state.cat = "all";
+      state.max = 0;
       const views = document.querySelector("[data-views]");
       views.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-view") === "all")));
+      filters.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-cat") === "all")));
+      durations.querySelectorAll("[data-max]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-max") === "0")));
       render();
       search.focus({ preventScroll: true });
     });
