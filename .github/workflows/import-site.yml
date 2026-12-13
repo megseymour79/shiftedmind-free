@@ -1,17 +1,19 @@
 name: import-site
-on: push
+on:
+  push:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   import:
-    if: github.repository == 'megseymour79/shiftedmind-free'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fetch and unpack the site
         run: |
-          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://tmpfiles.org/dl/wDAWD1FgkK11/shiftedmindapp-upload.zip"
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://filebin.net/smfree1797120143/free-site.zip"
           unzip -o /tmp/site.zip -d .
+          ls -la | head -20
       - name: Commit the files
         run: |
           git config user.name "github-actions[bot]"
