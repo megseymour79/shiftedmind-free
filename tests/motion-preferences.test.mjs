@@ -99,3 +99,14 @@ test("journal backup restore rejects malformed state shapes before offering merg
   assert.match(journal, /Object\.values\(candidate\.room\)\.some\(\(value\) => !plainRecord\(value\)\)/);
   assert.match(journal, /Number\(file && file\.size\) > 10 \* 1024 \* 1024/);
 });
+
+
+test("paced breathing instructions agree with their timed phases", async () => {
+  const source = await read("../sky/content.js");
+  const extended = source.slice(source.indexOf('"extended-exhale"'), source.indexOf('"four-seven-eight"'));
+  assert.match(extended, /Exhale for eight, without forcing/);
+  assert.doesNotMatch(extended, /then eight/);
+  const fourSevenEight = source.slice(source.indexOf('"four-seven-eight"'), source.indexOf('diaphragmatic:'));
+  assert.match(fourSevenEight, /Hold gently for seven/);
+  assert.doesNotMatch(fourSevenEight, /shortened to five/);
+});
