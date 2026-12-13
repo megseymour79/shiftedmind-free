@@ -312,7 +312,25 @@ export function firstName(name) {
 
 /* ---------------- chrome ---------------- */
 
+const SHELL_STYLE_VERSION = "20261213Tcontrastfix";
+
+function refreshShellStylesheet() {
+  const link = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => {
+    try {
+      return new URL(item.href, location.href).pathname === "/sky/shell.css";
+    } catch {
+      return false;
+    }
+  });
+  if (!link) return;
+  const target = `/sky/shell.css?v=${SHELL_STYLE_VERSION}`;
+  if (!link.href.endsWith(target)) link.href = target;
+}
+
 export function mountChrome(active) {
+  /* Force the shared control-contrast repair to load even from an installed
+     home-screen copy that still references an older stylesheet URL. */
+  refreshShellStylesheet();
   /* The first chrome mount of a page puts the page at its top. A hash waits for
      the browser's own jump, which comes after this. */
   if (!mountChrome.topped) {
