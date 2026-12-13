@@ -19,8 +19,8 @@ test("all Settings ghost actions force readable light text on iOS dark glass", (
 
 test("reduced-motion control explains that it pauses moving visual scenes", () => {
   assert.match(ui, /Reduce motion/);
-  assert.match(ui, /Keeps taps still and softens the change between pages/);
-  assert.match(ui, /When off, the sky plays in full/);
+  assert.match(ui, /Starts on by default\. Turn it off to enable the animated sky, practice illustrations and page transitions/);
+  assert.match(ui, /return stored\(\) === "full" \? "full" : "reduced";/);
   assert.match(ui, /export function motionValue\(\)/);
   assert.match(ui, /document\.documentElement\.dataset\.motion = value/);
 });
