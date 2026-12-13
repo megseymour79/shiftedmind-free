@@ -17,3 +17,13 @@ test("guided visuals no longer claim motion is off when the state is unknown", (
   assert.doesNotMatch(motion, /Motion is off in Settings/);
   assert.match(motion, /The light follows this practice/);
 });
+
+
+test("interactive visual hints explain the optional effect instead of implying progress is controlled by touch", () => {
+  assert.doesNotMatch(source, /Touch the picture and the light answers/);
+  assert.match(source, /Touch is optional/);
+  assert.match(source, /does not change your step or timer/i);
+  for (const id of ["ninety-second-reset", "thought-observation", "emotional-acceptance", "rumination", "pre-conversation"]) {
+    assert.match(source, new RegExp(`"${id}"\\s*:\\s*\\{[\\s\\S]*?hint:`), `${id} has a clear hint`);
+  }
+});
