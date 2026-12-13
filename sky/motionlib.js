@@ -124,7 +124,7 @@ const DRAW = {
     const unit = Math.min(w, h);
     const cycle = (s.t % 8) / 8;
     const gather = 1 - Math.min(1, cycle * 2.2);
-    const drift = Math.max(0, (cycle - 0.18) / 0.82);
+    const drift = Math.max(0, (cycle - 0.18 + s.p * 0.32) / 0.82);
     const fade = 1 - drift * 0.88;
     ctx.globalCompositeOperation = "lighter";
     glow(ctx, cx, cy, unit * (0.13 + gather * 0.08), C.violet, (0.12 + gather * 0.2) * s.i);
