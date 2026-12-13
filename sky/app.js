@@ -503,13 +503,20 @@ function mountDrawer(profileHtml = "") {
   const empty = drawer.querySelector("[data-drawer-empty]");
   const openers = document.querySelectorAll("[data-menu-open], [data-search-open]");
 
+  let returnFocus = null;
   function setOpen(open, focusSearch = false) {
+    const wasOpen = drawer.getAttribute("data-open") === "true";
+    if (open && !wasOpen) returnFocus = document.activeElement;
     drawer.setAttribute("data-open", String(open));
     document.documentElement.classList.toggle("drawer-open", open);
-    document.querySelectorAll("[data-menu-open]").forEach((b) => b.setAttribute("aria-expanded", String(open)));
+    document.querySelectorAll("[data-menu-open], [data-search-open]").forEach((b) => b.setAttribute("aria-expanded", String(open)));
     if (open) {
-      if (focusSearch) setTimeout(() => search.focus(), 60);
-      else setTimeout(() => panel.querySelector("a, button")?.focus(), 60);
+      const target = focusSearch ? search : panel.querySelector("[data-drawer-close]");
+      requestAnimationFrame(() => target?.focus());
+    } else if (wasOpen && returnFocus && typeof returnFocus.focus === "function") {
+      const target = returnFocus;
+      returnFocus = null;
+      requestAnimationFrame(() => target.focus());
     }
   }
 
@@ -518,7 +525,26 @@ function mountDrawer(profileHtml = "") {
   );
   drawer.querySelectorAll("[data-drawer-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer.getAttribute("data-open") === "true") setOpen(false);
+    if (drawer.getAttribute("data-open") !== "true") return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = [...panel.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])")].filter(
+      (el) => !el.hidden && el.offsetParent !== null,
+    );
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   search.addEventListener("input", () => {
