@@ -18,5 +18,6 @@ test("reduced-motion control explains that it pauses moving visual scenes", () =
   assert.match(ui, /Reduce motion/);
   assert.match(ui, /Keeps taps still and softens the change between pages/);
   assert.match(ui, /When off, the sky plays in full/);
-  assert.match(ui, /document\.documentElement\.dataset\.motion === "reduced"/);
+  assert.match(ui, /export function motionValue\(\)/);
+  assert.match(ui, /document\.documentElement\.dataset\.motion = value/);
 });
