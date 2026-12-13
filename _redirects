@@ -1,0 +1,5 @@
+# Serve the deep assessment address from the assessment pages; the profile id is
+# read in the browser, exactly as the worker does it.
+/assessments/:id /assessments/ 200
+
+/og.png /og-image.jpg 302

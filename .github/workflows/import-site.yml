@@ -7,13 +7,26 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and unpack the site
+      - name: Fetch the site files from the live free site
         run: |
-          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://filebin.net/smfree1797120143/free-site.zip"
-          unzip -o /tmp/site.zip -d .
-          ls -la | head -20
+          fail=0
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in _headers|_redirects) continue;; esac
+            mkdir -p "$(dirname "$p")"
+            curl -sSL --retry 3 --retry-delay 2 --max-time 120 -A "Mozilla/5.0" "https://shiftedmindapp.pages.dev/$p" -o "$p" || { echo "FAIL $p"; fail=1; }
+            [ -s "$p" ] || { echo "EMPTY $p"; fail=1; }
+          done < paths.txt
+          echo "files: $(find . -type f -not -path './.git/*' | wc -l)"
+          exit $fail
+      - name: Check the download
+        run: |
+          head -c 200 index.html; echo
+          file sky/film/four-seven-eight.mp4
+          du -sh .
       - name: Commit the files
         run: |
           git config user.name "github-actions[bot]"
