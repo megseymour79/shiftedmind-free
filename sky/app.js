@@ -326,7 +326,7 @@ export function firstName(name) {
 
 /* ---------------- chrome ---------------- */
 
-const SHELL_STYLE_VERSION = "20261213Treducedmotion";
+const SHELL_STYLE_VERSION = "20261213Tcontrolcontrast";
 
 function refreshShellStylesheet() {
   const link = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => {
