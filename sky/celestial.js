@@ -125,18 +125,28 @@ function cornerRadii(el, r) {
   return rawRadii(el).map((v) => Math.max(0, Math.min(v, half)));
 }
 
+export function cometVelocity(width, direction = 1) {
+  const screenWidth = Math.max(1, Number(width) || 1);
+  return (direction < 0 ? -1 : 1) * (screenWidth * 0.72 + 220);
+}
+
+export function starTwinkle(time, star) {
+  const wave = Math.sin(time * star.speed + star.phase);
+  return 0.22 + 0.78 * (0.5 + 0.5 * wave);
+}
+
 function makeStar(w, h) {
   const colour = PALETTE[Math.floor(Math.random() * PALETTE.length)];
   return {
     x: Math.random() * w,
     y: Math.random() * h,
-    r: 0.45 + Math.random() * 0.95,
-    base: 0.34 + Math.random() * 0.42,
-    speed: 0.25 + Math.random() * 1.1,
+    r: 0.65 + Math.random() * 0.95,
+    base: 0.5 + Math.random() * 0.4,
+    speed: 0.65 + Math.random() * 1.25,
     phase: Math.random() * Math.PI * 2,
     colour,
-    bright: Math.random() < 0.1,
-    sparkle: Math.random() < 0.26,
+    bright: Math.random() < 0.16,
+    sparkle: Math.random() < 0.4,
   };
 }
 
@@ -180,7 +190,7 @@ export function mountCelestial() {
   }
 
   function drawStar(s, t) {
-    const twinkle = 0.45 + 0.55 * Math.sin(t * s.speed + s.phase);
+    const twinkle = starTwinkle(t, s);
     const alpha = Math.min(1, s.base * twinkle + (s.bright ? 0.18 : 0));
     const [r, g, b] = s.colour;
     ctx.beginPath();
@@ -200,11 +210,11 @@ export function mountCelestial() {
        sky sparkles rather than only blinking. */
     if (s.sparkle) {
       const flare = Math.sin(t * s.speed * 0.85 + s.phase);
-      if (flare > 0.45) {
-        const a = (flare - 0.45) / 0.55;
-        const len = s.r * (5 + 5 * a);
+      if (flare > 0.25) {
+        const a = (flare - 0.25) / 0.75;
+        const len = s.r * (6 + 8 * a);
         ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.55 * a})`;
-        ctx.lineWidth = 0.7;
+        ctx.lineWidth = 0.9;
         ctx.beginPath();
         ctx.moveTo(s.x - len, s.y);
         ctx.lineTo(s.x + len, s.y);
@@ -236,14 +246,14 @@ export function mountCelestial() {
     shots.push({
       x: fromLeft ? -80 : w + 80,
       y: h * (0.06 + Math.random() * 0.3),
-      vx: (fromLeft ? 1 : -1) * (w * 0.16 + Math.random() * 90),
-      vy: h * 0.06,
+      vx: cometVelocity(w, fromLeft ? 1 : -1),
+      vy: h * 0.12,
       born: now,
-      life: 4200 + Math.random() * 1600,
+      life: 2600 + Math.random() * 400,
       comet: true,
-      len: 240 + Math.random() * 130,
+      len: 220 + Math.random() * 100,
     });
-    nextComet = now + 12000 + Math.random() * 8000;
+    nextComet = now + 9000 + Math.random() * 5000;
   }
 
   function drawShot(s, now, g) {
@@ -329,7 +339,7 @@ export function mountCelestial() {
       return;
     }
     nextShot = performance.now() + 1600 + Math.random() * 2400;
-    nextComet = performance.now() + 8000 + Math.random() * 8000;
+    nextComet = performance.now() + 5000 + Math.random() * 3000;
     raf = requestAnimationFrame(loop);
   }
 
