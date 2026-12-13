@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <meta name="robots" content="noindex" />
+  <title>Nothing here — ShiftedMind</title>
+  <meta name="description" content="This address is not one of the rooms in ShiftedMind." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1" style="max-width:38rem">
+      <p class="eyebrow">Not found</p>
+      <h1 class="display" style="font-size:clamp(1.9rem,6vw,2.6rem)">This isn't a room in the sky</h1>
+      <p class="sub">The address you followed doesn't lead anywhere here. A typo, an old link, or a room that changed its name.</p>
+
+      <div class="card" style="margin-top:1.4rem">
+        <h2 class="card-title">Nothing you saved is lost</h2>
+        <p style="margin-top:0.4rem">Your sky lives in this browser, not in the address. Open the app and everything you hung there is still exactly where you left it.</p>
+        <p style="margin-top:0.9rem"><a href="/" style="color:var(--amber)">Go to your sky</a></p>
+      </div>
+
+      <div class="card" style="margin-top:0.8rem">
+        <h2 class="card-title">Looking for something in particular?</h2>
+        <p style="margin-top:0.4rem">The seven rooms are Home, Reset, Studio, Zodiac, Explore, Connect and Journal. The method page explains the whole thing in a minute.</p>
+        <p style="margin-top:0.9rem"><a href="/method" style="color:var(--amber)">Read the method</a></p>
+      </div>
+    </main>
+    <footer class="foot" data-foot></footer>
+  </div>
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    sky.mountChrome("/");
+    sky.mountFooter();
+  </script>
+</body>
+</html>

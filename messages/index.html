@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Notes — ShiftedMind</title>
+  <meta name="description" content="Private notes about the stars you noticed. Written and kept in this browser only — never delivered." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/messages" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--notes">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header style="padding:0.4rem 0 1.2rem">
+      <p class="eyebrow">Notes</p>
+      <h1 class="display">Notes you keep, <span class="name">not send</span></h1>
+      <p class="sub">
+        Find a star that gets you in Community and write what you would say to the person holding it. This is a private place to
+        rehearse, be honest, or put something down — not a messaging service.
+      </p>
+      <p class="small notice" data-chapter="Nothing is delivered" style="margin-top:0.8rem">
+        Nothing is delivered. Every note is saved in this browser only: nobody receives it, no reply will ever arrive, and clearing
+        your site data takes it with it.
+      </p>
+    </header>
+
+    <div data-root></div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import * as social from "/sky/social.js?v=20261212T185707";
+
+    sky.mountChrome("/messages");
+    sky.mountFooter();
+    /* A guest profile, so notes never ask for a sign-up first. */
+    sky.ensureProfile();
+
+    const root = document.querySelector("[data-root]");
+    const wanted = new URLSearchParams(location.search).get("to");
+    let openId = null;
+    let error = "";
+
+    function render() {
+      const next = social.seed(social.state());
+      const author = next.profile ? social.ensureMe(next) : null;
+
+      if (!author) {
+        root.innerHTML = `
+          <div class="card" style="max-width:30rem">
+            <p class="eyebrow">No profile yet</p>
+            <h2>Give the sky a name to greet you by</h2>
+            <p>Notes belong to your local profile, and that takes one step. No password, no code.</p>
+            <a class="btn btn--small" style="margin-top:0.9rem" href="/dashboard#account">Choose my name</a>
+          </div>`;
+        return;
+      }
+
+      const threads = social.myThreads(next, author.id);
+      const active = threads.find((t) => t.id === openId) || null;
+
+      root.innerHTML = `
+        <div class="notes-split" data-open="${Boolean(active)}">
+          <aside class="card thread-pane">
+            <div class="thread-head">
+              <p class="eyebrow" style="margin:0">Your notes</p>
+              <span class="small">${threads.length || ""}</span>
+            </div>
+            <div class="thread-list">
+              ${
+                threads.length
+                  ? threads
+                      .map((thread) => {
+                        const other = social.otherSide(thread, author.id);
+                        const last = thread.messages[thread.messages.length - 1];
+                        return `
+                          <a class="thread-row" href="/messages?to=${encodeURIComponent(other.id)}"
+                             data-thread="${sky.escapeHtml(thread.id)}" data-other="${sky.escapeHtml(other.id)}"
+                             aria-current="${active && active.id === thread.id}">
+                            <span class="avatar avatar--sm" aria-hidden="true">${sky.escapeHtml(social.initial(other.name))}</span>
+                            <span class="thread-meta">
+                              <span class="t">${sky.escapeHtml(other.name)}</span>
+                              <span class="p">${last ? sky.escapeHtml(last.text) : "Say hello 👋"}</span>
+                            </span>
+                          </a>`;
+                      })
+                      .join("")
+                  : `<div class="quiet-state">
+                       <h3>No notes yet</h3>
+                       <p>Find a star that gets you in the community sky and write what you would say. Nothing is delivered.</p>
+                       <a class="btn btn--small btn--ghost" href="/community">Open the community sky</a>
+                     </div>`
+              }
+            </div>
+          </aside>
+
+          <section class="card thread-panel" data-panel>
+            ${
+              active
+                ? panelFor(active, author)
+                : `<div class="quiet-state quiet-state--wide">
+                     <h3>Choose a conversation</h3>
+                     <p>Or find someone in the community whose star resonates and write from there.</p>
+                     <a class="btn btn--small btn--ghost" href="/community">Open the community sky</a>
+                   </div>`
+            }
+          </section>
+        </div>`;
+
+      root.querySelectorAll("[data-thread]").forEach((row) => {
+        row.addEventListener("click", (event) => {
+          event.preventDefault();
+          openId = row.getAttribute("data-thread");
+          history.replaceState(null, "", "/messages?to=" + encodeURIComponent(row.getAttribute("data-other")));
+          error = "";
+          render();
+        });
+      });
+
+      const back = root.querySelector("[data-back]");
+      if (back) {
+        back.addEventListener("click", () => {
+          openId = null;
+          error = "";
+          history.replaceState(null, "", "/messages");
+          render();
+        });
+      }
+
+      const form = root.querySelector("[data-send-form]");
+      if (active && form) {
+        const field = root.querySelector("#noteText");
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const result = social.sendNote(active.id, field.value);
+          if (result.needsProfile) {
+            sky.ensureProfile();
+            render();
+            return;
+          }
+          field.value = "";
+          error = "";
+          render();
+          const log = root.querySelector(".note-log");
+          if (log) log.scrollTop = log.scrollHeight;
+        });
+        field.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            form.requestSubmit();
+          }
+        });
+        /* Focus without stealing the scroll — otherwise opening a thread
+           jumps past its own header on a phone. */
+        field.focus({ preventScroll: true });
+      }
+
+      const log = root.querySelector(".note-log");
+      if (log) log.scrollTop = log.scrollHeight;
+    }
+
+    function panelFor(thread, author) {
+      const other = social.otherSide(thread, author.id);
+      return `
+        <div class="thread-panel-head">
+          <button class="btn--quiet" type="button" data-back aria-label="Back to all notes">←</button>
+          <span class="avatar" aria-hidden="true">${sky.escapeHtml(social.initial(other.name))}</span>
+          <div>
+            <b>${sky.escapeHtml(other.name)}</b>
+            <span class="handle">${sky.escapeHtml(other.handle)} · from the community sky</span>
+          </div>
+        </div>
+
+        <div class="note-log" role="log">
+          ${
+            thread.messages.length
+              ? thread.messages
+                  .map(
+                    (message) => `
+                    <div class="bubble${message.from === author.id ? " bubble--me" : ""}">
+                      ${sky.escapeHtml(message.text)}
+                      <time>${sky.escapeHtml(social.timeAgo(message.createdAt))}</time>
+                    </div>`
+                  )
+                  .join("")
+              : `<div class="quiet-state">
+                   <h3>This is a quiet channel</h3>
+                   <p>Write the first note — maybe about a star you noticed.</p>
+                 </div>`
+          }
+        </div>
+
+        <p class="err" ${error ? "" : "hidden"} style="margin-bottom:0.4rem">${sky.escapeHtml(error)}</p>
+        <form class="note-compose" data-send-form>
+          <textarea id="noteText" rows="1" maxlength="1200" placeholder="Write what you would say…" aria-label="Write a note"></textarea>
+          <button class="send" type="submit" aria-label="Save this note">➤</button>
+        </form>
+        <p class="small" style="margin-top:0.5rem">Saved in this browser. Nobody else can read it.</p>`;
+    }
+
+    /* Deep link from the community sky: open (or start) that conversation. */
+    (function prepare() {
+      const next = social.seed(social.state());
+      const author = next.profile ? social.me(next) : null;
+      if (!author) {
+        render();
+        return;
+      }
+      if (wanted) {
+        const other = social.people(next).get(wanted);
+        if (other && other.id !== author.id) {
+          const thread = social.openThread(other);
+          openId = thread ? thread.id : null;
+        }
+        render();
+        return;
+      }
+      /* On a wide screen there is room for both panes, so open the latest. */
+      if (window.matchMedia("(min-width: 820px)").matches) {
+        const recent = social.myThreads(next, author.id)[0];
+        if (recent) openId = recent.id;
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

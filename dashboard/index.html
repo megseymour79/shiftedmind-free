@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Home — ShiftedMind</title>
+  <meta name="description" content="A calmer starting point: one check-in, one practice that fits it, your intention and your sky. Everything stays on this device." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    /* Home only needs a few small pieces on top of the shared shell. Everything
+       else here is a card, a heading and a link the rest of the app already
+       knows how to draw. */
+    .home-flow { display: grid; gap: 0.9rem; margin-top: 1rem; }
+    .rec[hidden], .rec-slot[hidden] { display: none; }
+    .intent-now h2 { margin: 0.15rem 0 0.3rem; }
+    .intent-now p { margin: 0; color: var(--ink-soft); }
+    .intent-now .rec-row { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .quiet-line { margin: 1.5rem 0 0; font-size: 0.82rem; line-height: 1.6; color: var(--ink-mute); }
+    .quiet-line a { color: var(--amber); text-decoration: none; }
+    .quiet-line a:hover { text-decoration: underline; }
+    /* The weekly outlook is the one place the sky and the week meet. One quiet
+       line under the intention card keeps it reachable without digging. */
+    .week-link { margin: -0.15rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--ink-mute); }
+    .week-link a { color: var(--amber); text-decoration: none; }
+    .week-link a:hover { text-decoration: underline; }
+    .sky-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 0.55rem; }
+    .sky-head h2 { margin: 0.1rem 0 0; }
+    /* The sky is the page's one big object: taller than a card, with its own
+       light under it, and the quiet check-in kept visibly smaller than it. */
+    .hero-sky { margin-top: 0.2rem; }
+    @media (max-width: 699px) {
+      .hero-sky .sky { min-height: 55vh; }
+    }
+    .checkin-card { background: rgba(255, 255, 255, 0.028); margin-top: 0.2rem; }
+    .checkin-card .states { gap: 0.45rem; }
+    .checkin-card .state { background: rgba(255, 255, 255, 0.035); }
+    .checkin-fold, .device-fold { margin-top: 0.6rem; }
+    /* The first-visit panel. Four rows, each a door, small enough to read in
+       one screen and gone as soon as the sky has a star in it. */
+    .start-here { margin-top: 1rem; padding: 0.8rem 0.95rem; border-radius: 1.1rem; border: 1px solid rgba(246, 214, 172, 0.3); background: rgba(255, 255, 255, 0.035); }
+    .start-list { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.28rem; }
+    .start-list li { font-size: 0.84rem; line-height: 1.4; }
+    .start-list a { color: var(--ink-soft); text-decoration: none; }
+    .start-list b { color: var(--amber); font-weight: 600; }
+    .start-list a:hover { text-decoration: underline; }
+    .device-fold { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--home">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <!-- A greeting, not a dashboard: the script line, one sentence, and the
+         one question the page is asking. -->
+    <section class="greeting">
+      <p class="eyebrow" data-today></p>
+      <h1 class="display greeting-script" data-greeting>Welcome Back</h1>
+      <p class="greeting-sub">A space to check in, find support, and reconnect with what matters.</p>
+      <h2 class="home-q">How are you feeling today?</h2>
+    </section>
+
+    <div class="home-flow">
+
+      <!-- One question first: six answers, no scoring, nothing leaves the phone. -->
+      <section class="checkin-card" aria-labelledby="checkin-title">
+        <h2 id="checkin-title" class="sr-only">How are you feeling today?</h2>
+        <div class="states" role="group" aria-label="How it feels right now" data-states></div>
+        <p class="checkin-note small">Pick the closest one. It stays on this device and shows up in your journal.</p>
+      </section>
+
+      <!-- The suggestion only exists once a state is chosen. -->
+      <div class="rec-slot" data-rec-slot hidden aria-live="polite">
+        <section class="rec rec-new" data-rec>
+          <span class="rec-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="url(#rLotus)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <defs><linearGradient id="rLotus" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeec6"/><stop offset=".55" stop-color="#f6cd82"/><stop offset="1" stop-color="#d99a45"/></linearGradient></defs>
+              <path d="M32 14c4.6 5.6 6.8 11 6.8 15.6 0 4.6-2.8 8.2-6.8 10-4-1.8-6.8-5.4-6.8-10C25.2 25 27.4 19.6 32 14z"/>
+              <path d="M32 39.6c-6.6 0-12-2.8-14.8-7.2 3.8-1.8 7.6-1.6 10.4.6"/>
+              <path d="M32 39.6c6.6 0 12-2.8 14.8-7.2-3.8-1.8-7.6-1.6-10.4.6"/>
+              <path d="M32 39.6c-8.4 0-15-3.6-18-9.2 4.6-2.6 9.4-1.8 13 1.4"/>
+              <path d="M32 39.6c8.4 0 15-3.6 18-9.2-4.6-2.6-9.4-1.8-13 1.4"/>
+              <path d="M18 45.4c4.2 2.8 8.8 4.2 14 4.2s9.8-1.4 14-4.2"/>
+              <path d="M13.6 51.6c5.4 3.4 11.6 5 18.4 5s13-1.6 18.4-5"/>
+            </svg>
+          </span>
+          <div class="rec-body">
+            <p class="eyebrow rec-eyebrow" data-rec-eyebrow>Recommended</p>
+            <h3 data-rec-title></h3>
+            <p data-rec-copy></p>
+            <div class="rec-foot">
+              <button class="btn--quiet rec-skip" type="button" data-rec-clear>Not this one</button>
+              <a class="btn rec-go" data-rec-link href="/three-minute-reset">Start Now →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- A first-time visitor meets the whole app in four short lines, after the
+           six moods. It is hidden once a star is hanging, so it never becomes
+           clutter. -->
+      <section class="start-here" data-start-here hidden aria-labelledby="start-here-title">
+        <p class="eyebrow" style="margin:0">New here · thirty seconds</p>
+        <h2 id="start-here-title" style="margin:0.25rem 0 0.1rem">Four things you can do</h2>
+        <ul class="start-list">
+          <li><b>Calm your body</b> — short guided practices</li>
+          <li><b>Say it better</b> — boundaries, hard talks, repair</li>
+          <li><b>See the pattern</b> — feelings, thoughts, loops</li>
+          <li><b>Keep a record</b> — one private journal</li>
+        </ul>
+        <p class="small" style="margin:0.6rem 0 0">
+          The four cards below open each one. The sky keeps one line about how you want to be, as a star.
+          <a href="/method">How it fits together →</a>
+          <button class="btn--quiet" type="button" data-start-dismiss>Hide this</button>
+        </p>
+      </section>
+
+      <!-- The intention and the sky, side by side, each with one way in. -->
+      <div class="pair-row">
+        <button class="card mini" type="button" data-new>
+          <span class="mini-glyph" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 1.5l3.4 11.1L30.5 16l-11.1 3.4L16 30.5l-3.4-11.1L1.5 16l11.1-3.4z" fill="currentColor"/></svg>
+          </span>
+          <span class="mini-text">
+            <b>Your Intention</b>
+            <span data-focus-title>Respond with calm and clarity.</span>
+            <span class="sr-only" data-focus-body></span>
+            <span class="sr-only" data-being></span>
+          </span>
+          <span class="mini-go" aria-hidden="true">→</span>
+        </button>
+        <button class="card mini" type="button" data-sky-open aria-expanded="false" aria-controls="sky">
+          <span class="mini-glyph" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="9" r="2"/><circle cx="23" cy="12" r="1.6"/><circle cx="14" cy="22" r="1.8"/><circle cx="25" cy="24" r="1.2"/>
+              <path d="M11.6 10.2l9.8 1.4M11 10.8l2.4 9.4M15.7 22.8l8.2 1"/>
+            </svg>
+          </span>
+          <span class="mini-text">
+            <b>Your Sky</b>
+            <span>Your intentions, reflected in your personal sky.</span>
+          </span>
+          <span class="mini-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- The personal sky: folded, so the picture keeps its shape, and one tap
+           away, so every star is still where it was hung. The row itself is put
+           away; the Your Sky card above opens and closes this panel. -->
+      <details class="chapter chapter--plain sky-fold" id="sky" data-sky-fold>
+        <summary>
+          <span class="chapter-text">
+            <span class="chapter-label">Your sky</span>
+            <span class="chapter-sub"><span data-star-count>0</span> <span data-star-word>stars</span> · drag to move, tap to focus</span>
+          </span>
+          <span class="chapter-cue">open</span>
+        </summary>
+        <div class="sky" data-sky>
+          <p class="sky-empty" data-sky-empty>Your sky is quiet. Hang one star, even a rough one.</p>
+          <p class="hint">Drag to move · tap to focus</p>
+        </div>
+      </details>
+
+      <div class="explore-head">
+        <span class="explore-rule" aria-hidden="true"></span>
+        <h2>Explore ShiftedMind</h2>
+        <span class="explore-rule" aria-hidden="true"></span>
+      </div>
+
+      <!-- Four doors: the four places people actually start. -->
+      <section class="feature-grid" aria-label="Four places to start">
+        <a class="feature" href="/studio">
+          <span class="feature-glyph" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="url(#fLotus)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fLotus" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeec6"/><stop offset=".55" stop-color="#f6cd82"/><stop offset="1" stop-color="#d99a45"/></linearGradient></defs><path d="M32 14c4.6 5.6 6.8 11 6.8 15.6 0 4.6-2.8 8.2-6.8 10-4-1.8-6.8-5.4-6.8-10C25.2 25 27.4 19.6 32 14z"/><path d="M32 39.6c-6.6 0-12-2.8-14.8-7.2 3.8-1.8 7.6-1.6 10.4.6"/><path d="M32 39.6c6.6 0 12-2.8 14.8-7.2-3.8-1.8-7.6-1.6-10.4.6"/><path d="M32 39.6c-8.4 0-15-3.6-18-9.2 4.6-2.6 9.4-1.8 13 1.4"/><path d="M32 39.6c8.4 0 15-3.6 18-9.2-4.6-2.6-9.4-1.8-13 1.4"/><path d="M18 45.4c4.2 2.8 8.8 4.2 14 4.2s9.8-1.4 14-4.2"/><path d="M13.6 51.6c5.4 3.4 11.6 5 18.4 5s13-1.6 18.4-5"/></svg>
+          </span>
+          <span class="feature-name">The Calm Studio</span>
+          <span class="feature-line">Regulate, reset, and refocus.</span>
+          <span class="feature-go" aria-hidden="true">→</span>
+        </a>
+        <a class="feature" href="/zodiac">
+          <span class="feature-glyph" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="url(#fMoon)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fMoon" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeec6"/><stop offset=".55" stop-color="#f6cd82"/><stop offset="1" stop-color="#d99a45"/></linearGradient></defs><path d="M40 10a22 22 0 100 44 17.5 17.5 0 010-44z"/><path d="M22 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="url(#fMoon)" stroke="none"/><path d="M26 38l1.2 3.2 3.2 1.2-3.2 1.2L26 47l-1.2-3.4-3.2-1.2 3.2-1.2z" fill="url(#fMoon)" stroke="none"/><path d="M47 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="url(#fMoon)" stroke="none"/></svg>
+          </span>
+          <span class="feature-name">Communication Zodiac</span>
+          <span class="feature-line">Your sign. Your style. Deeper insight.</span>
+          <span class="feature-go" aria-hidden="true">→</span>
+        </a>
+        <a class="feature" href="/connect">
+          <span class="feature-glyph" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="url(#fBubbles)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fBubbles" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeec6"/><stop offset=".55" stop-color="#f6cd82"/><stop offset="1" stop-color="#d99a45"/></linearGradient></defs><path d="M8 13h24a5 5 0 015 5v9a5 5 0 01-5 5H20l-8 6v-6H8a5 5 0 01-5-5v-9a5 5 0 015-5z"/><path d="M31 27h21a5 5 0 015 5v8a5 5 0 01-5 5h-3v6l-8-6H31a5 5 0 01-5-5v-8a5 5 0 015-5z"/><circle cx="13" cy="22.5" r="1.5" fill="url(#fBubbles)" stroke="none"/><circle cx="20" cy="22.5" r="1.5" fill="url(#fBubbles)" stroke="none"/><circle cx="27" cy="22.5" r="1.5" fill="url(#fBubbles)" stroke="none"/></svg>
+          </span>
+          <span class="feature-name">Connect</span>
+          <span class="feature-line">Real-life communication tools and supportive language.</span>
+          <span class="feature-go" aria-hidden="true">→</span>
+        </a>
+        <a class="feature" href="/journal">
+          <span class="feature-glyph" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="url(#fBook)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fBook" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeec6"/><stop offset=".55" stop-color="#f6cd82"/><stop offset="1" stop-color="#d99a45"/></linearGradient></defs><path d="M32 23c-5-3.6-11-5.2-18-5.2v26c7 0 13 1.6 18 5.2 5-3.6 11-5.2 18-5.2v-26c-7 0-13 1.6-18 5.2z"/><path d="M32 23v26"/><path d="M32 5l1.9 5.4 5.4 1.9-5.4 1.9L32 19.6l-1.9-5.4-5.4-1.9 5.4-1.9z" fill="url(#fBook)" stroke="none"/></svg>
+          </span>
+          <span class="feature-name">Journal</span>
+          <span class="feature-line">A private space to reflect, process, and grow.</span>
+          <span class="feature-go" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- The week, in one line: what this week is about, and the way in. -->
+      <section class="card week-focus" aria-labelledby="week-title">
+        <span class="week-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M8 14l2.2 2.2L15 12"/></svg>
+        </span>
+        <div class="week-copy">
+          <div class="week-head">
+            <p class="eyebrow">This Week’s Focus</p>
+            <span class="week-div" aria-hidden="true"></span>
+            <h2 id="week-title">Clear Communication</h2>
+          </div>
+        </div>
+        <a class="week-go" href="/outlook" data-week-anchor aria-label="Open this week">→</a>
+      </section>
+
+      <p class="quiet-line" data-continuation>
+        Everything you have kept — reflections, check-ins, unsent words — is in
+        <a href="/journal">your journal</a>. If you want to understand a pattern instead of sitting with it,
+        <a href="/explore">Explore</a> is the slower room.
+      </p>
+    </div>
+
+    <details class="chapter chapter--plain device-fold" id="account" data-account hidden>
+      <summary>
+        <span class="chapter-text">
+          <span class="chapter-label">This device</span>
+          <span class="chapter-sub">Name, backup, delete — nothing here leaves this browser</span>
+        </span>
+        <span class="chapter-cue">settings</span>
+      </summary>
+      <div class="card">
+        <p class="eyebrow" style="font-size:0.72rem;letter-spacing:0.22em">This device only</p>
+        <h2 data-account-name></h2>
+        <p data-account-note></p>
+        <div class="field">
+          <label for="rename">Show my name as</label>
+          <input id="rename" maxlength="40" />
+        </div>
+        <p class="small" style="margin-top:0.6rem">There is no account to sign out of — this sky lives in this browser. Changing your name keeps every star and note; only “Delete everything” removes them.</p>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem">
+          <button class="btn btn--small" data-save-name>Save name</button>
+          <button class="btn btn--small btn--ghost" data-signout>Change my name</button>
+          <button class="btn--quiet" data-wipe>Delete everything on this device</button>
+        </div>
+      </div>
+    </details>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <div class="sheet" data-sheet data-open="false" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow" style="margin:0">Hang a new intention</p>
+          <h2 id="sheetTitle" style="margin-top:0.25rem">One way you want to <em>be</em></h2>
+          <p style="margin-top:0.35rem;color:var(--ink-soft);font-size:0.88rem">
+            Not one thing you want to do. The wording that makes you sit up a little.
+          </p>
+        </div>
+        <button class="sheet-close" type="button" data-close aria-label="Close">✕</button>
+      </div>
+
+      <label for="intentText">Your intention</label>
+      <textarea id="intentText" maxlength="160" placeholder="I want to stay curious when the answer feels obvious…"></textarea>
+      <p class="count" data-count>0/160</p>
+      <p class="err" data-sheet-err hidden></p>
+
+      <div class="label-split">
+        <label style="margin-top:0.9rem">Or borrow a ready-made wish</label>
+      </div>
+      <div class="chips" data-wishes></div>
+
+      <label>For which moment?</label>
+      <div class="chips" data-moments></div>
+
+      <div class="sheet-actions">
+        <button class="btn--quiet" type="button" data-close>Not now</button>
+        <button class="btn" type="button" data-sheet-save>Hang it</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import { bySign } from "/sky/library.js?v=20261212T185707";
+
+    let state = sky.load();
+    /* No door and no form first: a first visit lands in a working sky under a
+       guest name, which the account card can change whenever they want. */
+    if (!state.profile) {
+      sky.createProfile("Stargazer");
+      state = sky.load();
+    }
+    const ORIENT =
+      "Hang one intention as a star, then try a short practice. Nothing leaves this browser.";
+
+    sky.mountChrome("/dashboard");
+    sky.mountFooter();
+
+    /* If a sign was chosen at welcome, the line says whose week it is. It stays
+       the plain "this week's outlook" for anyone who skipped the question. */
+    const weekSign = sky.load().sign ? bySign(sky.load().sign) : null;
+    const weekAnchor = document.querySelector("[data-week-anchor]");
+    if (weekAnchor && weekSign) weekAnchor.setAttribute("aria-label", `Your ${weekSign.name} week`);
+    const zodiacAnchor = document.querySelector("[data-zodiac-anchor]");
+    if (zodiacAnchor && weekSign) zodiacAnchor.textContent = `Your ${weekSign.name} style →`;
+
+    /* ---------------- the check-in ----------------
+
+       Six states, each with a real destination behind it. The map is written
+       out rather than computed: a recommendation is a promise that the thing
+       exists, and a wrong link here is worse than no suggestion at all. */
+    const STATES = [
+      {
+        key: "wound",
+        label: "Stressed",
+        line: "Tight body, mind already in the next thing.",
+        rec: {
+          title: "The physiological sigh — 1 minute",
+          copy: "Two inhales and one long exhale. The shortest route down from a spike, and you can do it standing up.",
+          href: "/studio?ex=physiological-sigh",
+          action: "Breathe now →",
+        },
+      },
+      {
+        key: "overwhelmed",
+        label: "Overwhelmed",
+        line: "Too much at once, and no clear first step.",
+        rec: {
+          title: "The three-minute reset",
+          copy: "Put the loudest thing down, change the tone you would speak in, and leave with one intention.",
+          href: "/three-minute-reset",
+          action: "Start the reset →",
+        },
+      },
+      {
+        key: "restless",
+        label: "Anxious",
+        line: "Can’t settle. The same thought keeps circling.",
+        rec: {
+          title: "Breaking the loop — 5 minutes",
+          copy: "Put the circling thought on paper, then step back far enough to see its shape instead of its volume.",
+          href: "/studio?ex=rumination",
+          action: "Open the practice →",
+        },
+      },
+      {
+        key: "tender",
+        label: "Reflective",
+        line: "Close to the surface and easily bruised.",
+        rec: {
+          title: "Letting the feeling be there — 5 minutes",
+          copy: "Five minutes of not arguing with it. Feelings that are allowed to exist usually move; ones being pushed back rarely do.",
+          href: "/studio?ex=emotional-acceptance",
+          action: "Try it →",
+        },
+      },
+      {
+        key: "flat",
+        label: "Grounded",
+        line: "Nothing much — and that has its own weight.",
+        rec: {
+          title: "Mindful transitions — 1 minute",
+          copy: "A one-minute marker between what you were doing and what comes next, which is often where a flat day quietly turns.",
+          href: "/studio?ex=transitions",
+          action: "One minute →",
+        },
+      },
+      {
+        key: "okay",
+        label: "Hopeful",
+        line: "Steady enough. Nothing urgent right now.",
+        rec: {
+          title: "Understand a pattern",
+          copy: "Nothing needs fixing. If you are curious, start with how you tend to think under mild pressure — the shape shows up before the crisis does.",
+          href: "/explore",
+          action: "Look around →",
+        },
+      },
+    ];
+
+    const statesHost = document.querySelector("[data-states]");
+    const recSlot = document.querySelector("[data-rec-slot]");
+    const recTitle = document.querySelector("[data-rec-title]");
+    const recCopy = document.querySelector("[data-rec-copy]");
+    const recLink = document.querySelector("[data-rec-link]");
+
+    let chosen = null;
+    /* "Not this one" skips the suggestion without throwing the mood away. */
+    let recDismissed = false;
+
+    /* The six moods in the order the home screen shows them, each with its own
+       quiet icon. The wording is the one the picture uses; the older labels are
+       still recognised when a saved check-in is restored. */
+    const STATE_ICONS = {
+      flat: '<path d="M5.2 20.8c-.6-8.2 5.2-15.6 14.3-16.6.6 8.6-5.6 15.8-14.3 16.6z"/><path d="M5.2 20.8C8.4 14.6 12.6 10 17.4 6.9"/>',
+      restless: '<path d="M3.5 8.2c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0"/><path d="M3.5 13.2c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0"/><path d="M3.5 18.2c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0"/>',
+      overwhelmed: '<path d="M7.2 18.6h9.9a3.9 3.9 0 00.4-7.8 5.5 5.5 0 00-10.4-1.3 4.2 4.2 0 00.1 9.1z"/>',
+      wound: '<path d="M13.7 2.6L5.9 13.6h4.8l-.9 7.8 8-11.3h-4.9z" fill="currentColor" stroke-linejoin="round"/>',
+      tender: '<path d="M12 20.3S4.4 15.7 4.4 10.7A4.3 4.3 0 0112 7.7a4.3 4.3 0 017.6 3c0 5-7.6 9.6-7.6 9.6z"/>',
+      okay: '<path d="M12 2.6l1.8 7.6 7.6 1.8-7.6 1.8L12 21.4l-1.8-7.6L2.6 12l7.6-1.8z"/><path d="M12 6.2l1 4.8 4.8 1-4.8 1-1 4.8-1-4.8L6.2 12l4.8-1z" transform="rotate(45 12 12)"/>',
+    };
+    const STATE_ORDER = ["flat", "restless", "overwhelmed", "wound", "tender", "okay"];
+    const LEGACY_LABELS = { wound: ["Wound up"], restless: ["Restless"], tender: ["Tender"], flat: ["Flat"], okay: ["Okay"] };
+
+    statesHost.innerHTML = STATE_ORDER.map((key) => STATES.find((s) => s.key === key))
+      .filter(Boolean)
+      .map(
+        (s) => `<button class="state" type="button" data-state="${s.key}" aria-pressed="false">
+        <span class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${STATE_ICONS[s.key] || ""}</svg></span>
+        <b>${sky.escapeHtml(s.label)}</b>
+        <span class="state-line">${sky.escapeHtml(s.line)}</span>
+      </button>`
+      )
+      .join("");
+
+    function paintChoice() {
+      statesHost.querySelectorAll("[data-state]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-state") === chosen));
+      });
+      const item = STATES.find((s) => s.key === chosen);
+      if (!item) {
+        recSlot.hidden = true;
+        return;
+      }
+      const eyebrow = document.querySelector("[data-rec-eyebrow]");
+      if (eyebrow) eyebrow.textContent = `Recommended for ${item.label}`;
+      recTitle.textContent = item.rec.title;
+      recCopy.textContent = item.rec.copy;
+      recLink.setAttribute("href", item.rec.href);
+      recLink.textContent = item.rec.action;
+      recSlot.hidden = recDismissed;
+    }
+
+    /* The newest home check-in is the remembered state. Older saves have no
+       checkins at all, which simply means nothing is selected yet. */
+    (function restoreChoice() {
+      const mine = (state.checkins || []).filter((c) => c && c.source === "home");
+      if (!mine.length) return;
+      const latest = mine.reduce((a, b) => (b.at > a.at ? b : a));
+      const match = STATES.find(
+        (s) => s.label === latest.emotion || (LEGACY_LABELS[s.key] || []).includes(latest.emotion)
+      );
+      if (match) chosen = match.key;
+    })();
+
+    statesHost.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-state]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-state");
+      /* Tapping the chosen state again puts it back down. Nothing is recorded
+         twice for the same press. */
+      if (key === chosen) {
+        chosen = null;
+        recDismissed = false;
+        paintChoice();
+        return;
+      }
+      chosen = key;
+      recDismissed = false;
+      paintChoice();
+      record(STATES.find((s) => s.key === key));
+    });
+
+    document.querySelector("[data-rec-clear]").addEventListener("click", () => {
+      recDismissed = true;
+      paintChoice();
+      document.querySelector("[data-state][aria-pressed='true']")?.focus();
+    });
+
+    /* Write one check-in to the same local profile the journal reads. The
+       cap keeps a long-lived browser from growing a very large single key. */
+    function record(item) {
+      if (!item) return;
+      const s = sky.load();
+      if (!Array.isArray(s.checkins)) s.checkins = [];
+      s.checkins.push({
+        emotion: item.label,
+        context: "Home check-in",
+        note: "",
+        at: Date.now(),
+        source: "home",
+      });
+      if (s.checkins.length > 200) s.checkins = s.checkins.slice(-200);
+      sky.save(s);
+    }
+
+    /* ---------------- greetings and numbers ---------------- */
+
+    const firstName = sky.firstName(state.profile.name);
+    document.querySelector("[data-today]").textContent = sky.todayLine();
+    document.querySelector("[data-greeting]").textContent = "Welcome Back";
+    document.querySelector("[data-today]").textContent = `${sky.todayLine()} · ${sky.timeGreeting()}`;
+
+    /* Ready-made wishes and moments fill the sheet; they never post it. */
+    document.querySelector("[data-wishes]").innerHTML = sky
+      .wishes()
+      .map((w) => `<button class="chip" type="button" data-wish="${sky.escapeHtml(w)}">✦ ${sky.escapeHtml(w)}</button>`)
+      .join("");
+    document.querySelector("[data-moments]").innerHTML = sky
+      .moments()
+      .map(([emoji, label]) => `<button class="chip" type="button" data-moment="${sky.escapeHtml(label)}">${emoji} ${sky.escapeHtml(label)}</button>`)
+      .join("");
+
+    const sheet = sky.mountSheet({
+      onSave(text, moment) {
+        sky.addStar(text, moment);
+        refresh();
+      },
+    });
+
+    document.querySelectorAll("[data-new]").forEach((b) => b.addEventListener("click", () => sheet.open()));
+
+    /* Arriving from a practice or the reset with a sentence already chosen:
+       open the sheet with it, rather than making them write it twice. */
+    const wantedIntent = new URLSearchParams(location.search).get("intent");
+    if (wantedIntent) {
+      sheet.open(wantedIntent.slice(0, 160));
+      history.replaceState(null, "", "/dashboard");
+    }
+
+    /* ---------------- the sky and the intention ---------------- */
+
+    function refresh() {
+      const s = sky.load();
+      renderFocus(s);
+      renderSky(s);
+      paintChoice();
+    }
+
+    function renderFocus(s) {
+      const focused = s.stars.find((star) => star.id === s.focused);
+      const intentAction = document.querySelector("[data-intent-action]");
+      if (intentAction) intentAction.textContent = (s.stars || []).length ? "Change your intention" : "Set an intention";
+      const title = document.querySelector("[data-focus-title]");
+      const body = document.querySelector("[data-focus-body]");
+      const being = document.querySelector("[data-being]");
+      const account = document.querySelector("[data-account]");
+
+      document.querySelector("[data-star-count]").textContent = String(s.stars.length);
+      document.querySelector("[data-star-word]").textContent = s.stars.length === 1 ? "star" : "stars";
+
+      if (s.profile) {
+        document.querySelector("[data-account-name]").textContent = s.profile.name;
+        document.querySelector("[data-account-note]").textContent =
+          "This profile is local · " + s.stars.length + (s.stars.length === 1 ? " star" : " stars") + " in this sky";
+        account.hidden = false;
+        account.querySelector("#rename").value = s.profile.name;
+      }
+
+      if (focused) {
+        title.textContent = `“${focused.text}”`;
+        body.textContent = focused.moment
+          ? `${focused.moment}. This is what the day is about.`
+          : "This is what the day is about. Tap another star to change it.";
+        being.innerHTML = `Right now you're being: <b>“${sky.escapeHtml(focused.text)}”</b>`;
+      } else if (s.stars.length) {
+        title.textContent = "Nothing lit yet";
+        body.textContent = "Tap any star in your sky to make it the one you are keeping in view.";
+        being.textContent = ORIENT;
+      } else {
+        title.textContent = "No intention hanging yet";
+        body.textContent = "One line about the way you want to be — not a task. It becomes a star you can keep in view.";
+        being.textContent = ORIENT;
+      }
+    }
+
+    function renderSky(s) {
+      const wrap = document.querySelector("[data-sky]");
+      wrap.querySelectorAll(".star").forEach((n) => n.remove());
+      wrap.querySelector("[data-sky-empty]").hidden = s.stars.length > 0;
+      sky.mountSky({ onFocus: () => refresh() });
+    }
+
+    refresh();
+
+    /* The Your Sky card opens the sky itself, and closes it again. The folded
+       row is put away so the home screen keeps the picture's shape. */
+    const skyFold = document.querySelector("[data-sky-fold]");
+    const skyCard = document.querySelector("[data-sky-open]");
+    if (skyFold && skyCard) {
+      const setSky = (open, scroll) => {
+        skyFold.open = open;
+        skyCard.setAttribute("aria-expanded", String(open));
+        if (open && scroll) {
+          requestAnimationFrame(() => skyFold.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+      };
+      skyCard.addEventListener("click", () => setSky(!skyFold.open, true));
+      if (location.hash === "#sky") setSky(true, true);
+    }
+
+    /* The first-visit panel: shown while the sky is empty, and stay hidden once
+       the person hides it or hangs a first star. */
+    const startPanel = document.querySelector("[data-start-here]");
+    if (startPanel) {
+      let putAway = false;
+      try {
+        putAway = localStorage.getItem("shiftedmind.startHidden") === "1";
+      } catch {}
+      startPanel.hidden = putAway || sky.load().stars.length > 0;
+      startPanel.querySelector("[data-start-dismiss]").addEventListener("click", () => {
+        startPanel.hidden = true;
+        try {
+          localStorage.setItem("shiftedmind.startHidden", "1");
+        } catch {}
+      });
+    }
+
+    /* Account card */
+    const account = document.querySelector("[data-account]");
+    /* The settings sheet links here as /dashboard#account, so the row comes out
+       of hiding and lands in view rather than at the top of the sky. */
+    if (location.hash === "#account" && !account.hidden) {
+      account.classList.add("is-shown");
+      account.open = true;
+      requestAnimationFrame(() => account.scrollIntoView({ block: "start", behavior: "smooth" }));
+    }
+    document.querySelector("[data-save-name]").addEventListener("click", () => {
+      sky.rename(document.querySelector("#rename").value);
+      location.reload();
+    });
+    document.querySelector("[data-signout]").addEventListener("click", () => {
+      sky.signOut();
+      location.replace("/welcome");
+    });
+    document.querySelector("[data-wipe]").addEventListener("click", () => {
+      if (confirm("Delete your profile, sky and notes from this browser? This cannot be undone.")) {
+        sky.wipe();
+        location.replace("/welcome");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Emotions — Explore — ShiftedMind</title>
+  <meta name="description" content="Name what is here, notice where it showed up, and see the shape it makes over time. Never a mood score." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/explore/emotions" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/explore">← Explore</a>
+      <p class="eyebrow">Explore / Emotions</p>
+      <h1 class="display">Emotions</h1>
+      <p class="sub">
+        A feeling is information, not a verdict. Naming what is here — and where it showed up — usually shrinks it a little. None of this is a mood score.
+      </p>
+      <div class="motion-frame motion-frame--thin" data-motion-scene="orbits" data-motion-caption="Several soft spheres circle one quiet centre; feelings can share the same space."></div>
+    </header>
+
+    <section aria-labelledby="emotion-tools">
+      <h2 class="display h2" id="emotion-tools">What a feeling is asking for</h2>
+      <p class="sub" style="margin-bottom:0.8rem">Two ways in: say what the weather is, or log the pattern over time.</p>
+      <div class="hub-list">
+        <a class="hub-item" href="/studio?ex=weather-report">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>The emotional weather report</h3>
+            <p>Three minutes to say what the weather is, without trying to change it first.</p>
+            <span class="hub-item__meta">3 min · guided</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/signature#patterns">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Emotional patterns</h3>
+            <p>Log what was strongest and where it happened. Over time it becomes a shape you can see — never a diagnosis.</p>
+            <span class="hub-item__meta">Optional check-ins · local</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1.6rem">
+      <p class="eyebrow">Where to go next</p>
+      <p style="margin-top:0.4rem">
+        Emotions tend to arrive with a body attached. <a href="/reset/settle" style="color:var(--amber)">Reset</a> has the practices that start there.
+        This week's read is <a href="/outlook" style="color:var(--amber)">the outlook</a> — a reflective read, not a prediction.
+      </p>
+      <p class="small" style="margin-top:0.6rem">
+        If you want the wider pattern of how you react, the <a href="/assessments" style="color:var(--amber)">nine reflections</a> are grouped by the question
+        people arrive with, including <a href="/assessments/?a=loop-trigger" style="color:var(--amber)">what pulls you out of calm</a>.
+      </p>
+    </section>
+
+    <div class="room-next">
+      <div class="hub-list">
+        <a class="hub-item" href="/explore/thoughts">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Before this: Thoughts and patterns</h3>
+            <p>Five tools for catching a thought and finding out what else could be true.</p>
+            <span class="hub-item__meta">5 tools</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hub-note"><a href="/explore" style="color:var(--amber)">← Back to Explore</a></p>
+    </div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js";
+    sky.mountChrome("/explore/emotions");
+    sky.mountFooter();
+  </script>
+</body>
+</html>

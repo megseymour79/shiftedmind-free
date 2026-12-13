@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The Communication Zodiac — ShiftedMind</title>
+  <meta name="description" content="Twelve communication styles in one wheel. Find your sign, read how you are heard, and see this week's conversation theme. Reflective, never predictive." />
+  <meta property="og:title" content="The Communication Zodiac — ShiftedMind" />
+  <meta property="og:description" content="Twelve signs, twelve ways of saying it. How you move, where you are misread, and what to try this week." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/zodiac" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    /* The wheel is the page's one big object. Everything under it is a card the
+       rest of the app already knows how to draw. */
+    .zodiac-hero { display: grid; gap: 1.2rem; align-items: center; margin-top: 0.6rem; }
+    @media (min-width: 760px) { .zodiac-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; } }
+
+    .zw {
+      position: relative;
+      width: min(86vw, 21rem);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 205, 128, 0.16), transparent 58%),
+        radial-gradient(circle at 50% 50%, rgba(24, 30, 74, 0.9), rgba(10, 14, 40, 0.96) 72%);
+      border: 1px solid rgba(246, 214, 172, 0.28);
+      box-shadow: 0 30px 80px -50px rgba(255, 196, 120, 0.7), inset 0 0 60px rgba(120, 140, 255, 0.14);
+      /* The turning rings are square boxes with a round border, so their
+         bounding box grows as they spin. Clipping keeps that growth from
+         adding a sideways scrollbar on a phone. */
+      overflow: hidden;
+    }
+    .zw::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      box-shadow: inset 0 0 40px rgba(255, 200, 130, 0.08);
+    }
+    .zw-ring {
+      position: absolute;
+      inset: 4.5%;
+      border-radius: 50%;
+      border: 1px dashed rgba(246, 214, 172, 0.32);
+      animation: zw-spin 140s linear infinite;
+    }
+    .zw-ring--inner {
+      inset: 24%;
+      border-style: solid;
+      border-color: rgba(255, 226, 172, 0.14);
+      animation-direction: reverse;
+      animation-duration: 200s;
+    }
+    /* A ring of little stars, drawn as a repeating radial dot so the wheel
+       still turns with motion off. */
+    .zw-stars {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image: radial-gradient(circle, rgba(255, 226, 172, 0.75) 0.9px, transparent 1.4px);
+      background-size: 13px 13px;
+      opacity: 0.35;
+      mask-image: radial-gradient(circle, transparent 52%, #000 60%, #000 92%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle, transparent 52%, #000 60%, #000 92%, transparent 100%);
+    }
+    @keyframes zw-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .zw-ring { animation: none; }
+    }
+    .zw-core {
+      position: absolute;
+      inset: 26%;
+      display: grid;
+      place-content: center;
+      gap: 0.15rem;
+      text-align: center;
+      border-radius: 50%;
+    }
+    .zw-glyph { font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1; color: var(--amber); margin: 0; }
+    .zw-name { margin: 0.35rem 0 0; font-family: var(--display); font-size: clamp(0.95rem, 3.4vw, 1.2rem); line-height: 1.25; color: var(--ink); }
+    .zw-sub { margin: 0.2rem 0 0; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--ink-mute); text-transform: uppercase; }
+
+    .zw-sign {
+      position: absolute;
+      width: 2.8rem;
+      height: 2.8rem;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      background: rgba(12, 17, 46, 0.92);
+      color: #ffe3ae;
+      font-size: 1.1rem;
+      line-height: 1;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .zw-sign:hover, .zw-sign:focus-visible { transform: translate(-50%, -50%) scale(1.12); border-color: #ffe3ae; }
+    .zw-sign[aria-current="true"] {
+      background: linear-gradient(180deg, #ffe3ae, #f7c97e);
+      border-color: #fff0d2;
+      color: #2b1a06;
+      box-shadow: 0 0 0 4px rgba(255, 210, 140, 0.18), 0 8px 22px -10px rgba(255, 199, 119, 0.9);
+    }
+    .zw-sign[data-mine="true"]::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 214, 150, 0.75);
+    }
+    @media (max-width: 380px) {
+      .zw { width: 88vw; }
+      .zw-sign { width: 2.6rem; height: 2.6rem; font-size: 1rem; }
+    }
+
+    .zodiac-copy h2 { margin: 0.2rem 0 0.5rem; }
+    .zodiac-copy p { color: var(--ink-soft); }
+    .zodiac-copy .btn { margin-top: 0.9rem; }
+    .zodiac-copy .small { margin-top: 0.7rem; }
+    .zodiac-copy .small a { color: var(--amber); }
+
+    .zodiac-mine { margin: 0.9rem 0 0; font-size: 0.86rem; color: var(--ink-soft); }
+    .zodiac-mine a { color: var(--amber); }
+
+    .sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.5rem; margin-top: 0.9rem; }
+    .sign-tile {
+      display: grid;
+      gap: 0.1rem;
+      padding: 0.8rem 0.8rem 0.85rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.032);
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .sign-tile:hover, .sign-tile:focus-visible { border-color: rgba(246, 214, 172, 0.5); background: rgba(246, 214, 172, 0.06); }
+    .sign-tile[aria-current="true"] { border-color: #ffe3ae; background: rgba(246, 214, 172, 0.1); }
+    .sign-tile__glyph { font-size: 1.2rem; color: var(--amber); line-height: 1.1; }
+    .sign-tile__name { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+    .sign-tile__dates { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--ink-mute); }
+    .sign-tile__line { font-size: 0.78rem; line-height: 1.45; margin-top: 0.25rem; }
+
+    .zodiac-reading { margin-top: 0.4rem; }
+    .zodiac-reading .week-head { align-items: center; }
+    .zodiac-week { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+    .zodiac-week-head { align-items: flex-start; gap: 0.6rem; flex-wrap: wrap; }
+    .zodiac-week-head h3 { font-family: var(--display); font-size: 1.08rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
+    .zodiac-week-head .small { color: var(--ink-mute); }
+    .zodiac-week-body { padding: 0.2rem 0.1rem 0.4rem; }
+    .zodiac-week .comms-grid p { font-size: 0.86rem; line-height: 1.55; }
+    .zodiac-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 1rem; }
+    .zodiac-actions .btn[disabled] { opacity: 0.72; }
+    .zodiac-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.1rem; }
+    .zodiac-nav .btn { display: grid; justify-items: start; gap: 0.1rem; text-align: left; }
+    .zodiac-nav .nav-next { justify-items: end; text-align: right; }
+    .zodiac-nav .nav-label { font-weight: 600; }
+    .zodiac-nav .nav-sub { font-size: 0.72rem; color: var(--ink-mute); }
+    .zodiac-note { margin-top: 1.1rem; line-height: 1.6; color: var(--ink-mute); }
+    .zodiac-jump { margin-top: 1.2rem; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head">
+      <a class="room-back" href="/connect">← Connect</a>
+      <p class="eyebrow">Connect · the Communication Zodiac</p>
+      <h1 class="display">Twelve ways of saying it</h1>
+      <p class="sub">
+        Twelve communication styles, on one wheel. Find the one that sounds like you, then read how you are heard.
+      </p>
+      <p class="small" style="margin-top:0.6rem">
+        A reflective communication framework. Not a scientific test, not a diagnosis, and not a prediction.
+      </p>
+    </header>
+
+    <section class="zodiac-hero" aria-labelledby="wheel-title">
+      <div class="zw" data-wheel>
+        <div class="zw-stars" aria-hidden="true"></div>
+        <div class="zw-ring" aria-hidden="true"></div>
+        <div class="zw-ring zw-ring--inner" aria-hidden="true"></div>
+        <div class="zw-core">
+          <p class="zw-glyph" data-zw-glyph aria-hidden="true">✦</p>
+          <h2 class="zw-name" id="wheel-title" data-zw-name>The Communication Zodiac</h2>
+          <p class="zw-sub" data-zw-sub>Twelve signs · twelve ways of saying it</p>
+        </div>
+        <div class="zw-signs" data-zw-buttons></div>
+      </div>
+
+      <div class="zodiac-copy">
+        <p class="eyebrow" style="margin:0">Start here</p>
+        <h2 class="display h2">Find your sign</h2>
+        <p>
+          Pick the date you were born, or simply the style that sounds most like you. The wheel is the fastest way in: every sign is one tap from the
+          middle. Each reading answers the same five questions, so two signs can be put side by side.
+        </p>
+        <p>
+          A sign describes how you move in a conversation, where that strength becomes a blind spot, and how the same words land on someone else. Nothing
+          here predicts an event, and nothing here decides who you are.
+        </p>
+        <a class="btn" href="#signs">Explore the signs</a>
+        <p class="small"><a href="/outlook">The weekly outlook for every sign →</a></p>
+        <p class="zodiac-mine" data-mine-line hidden></p>
+      </div>
+    </section>
+
+    <section class="card zodiac-reading" data-reading hidden aria-live="polite"></section>
+
+    <section id="signs" aria-labelledby="signs-title" style="margin-top:2rem">
+      <div class="toolbar-row">
+        <div>
+          <p class="eyebrow" style="margin:0">All twelve</p>
+          <h2 class="display h2" id="signs-title" style="margin:0.2rem 0 0">Choose a sign</h2>
+        </div>
+        <p class="small" data-week-line style="margin:0;text-align:right"></p>
+      </div>
+      <div class="sign-grid" data-sign-grid></div>
+    </section>
+
+    <section class="card" style="margin-top:1.8rem">
+      <p class="eyebrow">How to use a sign</p>
+      <p style="margin-top:0.4rem">
+        A sign is a prompt, not a label. Read the strength first, then the blind spot, and look for one sentence you recognise from this week. The question
+        that follows is the useful part: what would change if the person on the other side of the table read this about you?
+      </p>
+      <p class="small" style="margin-top:0.7rem">
+        Astrology-inspired reflection, offered as a prompt for communication — not a prediction of events, not a scientific personality assessment, and not
+        advice about other people's behaviour. No planetary transits are claimed or invented.
+      </p>
+    </section>
+
+    <p class="zodiac-jump small">
+      Next: <a href="/outlook" style="color:var(--amber)">this week's outlook</a> ·
+      <a href="/connect/words" style="color:var(--amber)">the words to use</a> ·
+      <a href="/studio" style="color:var(--amber)">a practice for before the talk</a>
+    </p>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/zodiac.js?v=20261212T185707";
+    mount();
+  </script>
+</body>
+</html>

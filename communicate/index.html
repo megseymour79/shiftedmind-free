@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The communication rooms — ShiftedMind</title>
+  <meta name="description" content="Communication is four rooms now: understand the conversation, find the words, practise, and reflect afterwards." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/communicate" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/connect">← Connect</a>
+      <p class="eyebrow">Connect</p>
+      <h1 class="display">The communication rooms</h1>
+      <p class="sub">
+        This page used to hold everything about communication at once. It is now four rooms, so you can go straight to the part you need. Every link you
+        saved still works — the old sections forward to their room.
+      </p>
+    </header>
+
+    <section aria-labelledby="rooms-title">
+      <h2 class="display h2" id="rooms-title">Four rooms</h2>
+      <div class="rooms-grid">
+        <a class="card room-card" href="/connect/understand">
+          <div>
+            <p class="eyebrow">9 ideas · 10 swaps</p>
+            <h3>Understand the conversation</h3>
+            <p>What is happening, what am I feeling, and what do I need.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/connect/words">
+          <div>
+            <p class="eyebrow">12 scripts · boundaries</p>
+            <h3>Find the words</h3>
+            <p>The conversations people avoid, and how to hold a limit.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/connect/practise">
+          <div>
+            <p class="eyebrow">Messaging studio · rewrite · workouts</p>
+            <h3>Practise</h3>
+            <p>Try the message before you send it.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/connect/reflect">
+          <div>
+            <p class="eyebrow">Worksheets · 8 rooms</p>
+            <h3>Reflect afterwards</h3>
+            <p>Unsent words, repair patterns, and the rooms between you.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1.8rem">
+      <p class="eyebrow">When none of this is the answer</p>
+      <p style="margin-top:0.4rem">
+        Some conversations are not safe to have directly, and some people do not negotiate in good faith. If a relationship is coercive, controlling or
+        violent, the priority is support and safety, not better phrasing — contact a local domestic abuse service or emergency number.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+
+    /* Old links point at sections that used to live here. Each one now forwards
+       to the room that holds it, so a bookmark or an email link still lands on
+       the right page instead of a heading that no longer exists. */
+    const ROOM = {
+      understand: "/connect/understand",
+      swaps: "/connect/understand",
+      conversations: "/connect/words",
+      boundaries: "/connect/words",
+      studio: "/connect/practise",
+      rewrite: "/connect/practise",
+      gym: "/connect/practise",
+      needs: "/connect/reflect",
+      reflections: "/connect/reflect",
+      repair: "/connect/reflect",
+    };
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    if (wanted && ROOM[wanted]) {
+      location.replace(ROOM[wanted]);
+    } else {
+      sky.mountChrome("/connect");
+      sky.mountFooter();
+    }
+  </script>
+</body>
+</html>

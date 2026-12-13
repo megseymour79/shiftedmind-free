@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The Observatory — ShiftedMind</title>
+  <meta name="description" content="The science behind the sky: real researchers, real talks, one chart a night." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/observatory" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header style="padding:0.4rem 0 1.1rem">
+      <p class="eyebrow">Section 02 · star charts</p>
+      <h1 class="display">The Observatory <span aria-hidden="true">🔭</span></h1>
+      <p class="sub">The research behind the sky — all free to explore. Every chart is a real person's work, not a quote invented to sound wise.</p>
+    </header>
+
+    <section class="card">
+      <h2 class="eyebrow">Tonight's chart · rotates at midnight</h2>
+      <div class="chart" style="margin-top:0.8rem">
+        <span class="chart-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5 9.4 9.8l4.6 3.1 5.1-7.4" />
+            <circle cx="4.5" cy="16.5" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="9.4" cy="9.8" r="1.1" fill="currentColor" stroke="none" />
+            <circle cx="14" cy="12.9" r="1.1" fill="currentColor" stroke="none" />
+            <circle cx="19.1" cy="5.5" r="1.7" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div>
+          <p class="chart-meta" data-by></p>
+          <h3 data-title></h3>
+          <p data-body></p>
+          <a class="more" data-link target="_blank" rel="noreferrer noopener">Open <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:1.6rem">
+      <p class="eyebrow">The wormhole · a new set every night</p>
+      <h2 class="display" style="font-size:clamp(1.4rem,5vw,1.9rem)">Take me somewhere intentional</h2>
+      <div class="grid grid--2" style="margin-top:0.9rem" data-wormholes></div>
+    </section>
+
+    <section class="card" style="margin-top:1.6rem">
+      <p class="eyebrow">A note on evidence</p>
+      <h3>What this page is, and is not</h3>
+      <p style="margin-top:0.4rem">
+        These are pointers to published work and free resources, chosen because the idea shows up in the app. They are not treatment, and none of them replaces a
+        clinician. If you are in crisis, contact your local emergency number or a crisis line.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    sky.mountChrome("/observatory");
+    sky.mountFooter();
+
+    const chart = sky.chartOfTheDay();
+    document.querySelector("[data-by]").textContent = chart.by;
+    document.querySelector("[data-title]").textContent = chart.title;
+    document.querySelector("[data-body]").textContent = chart.body;
+    const link = document.querySelector("[data-link]");
+    link.href = chart.href;
+    link.innerHTML = `${chart.label} <span aria-hidden="true">↗</span>`;
+
+    document.querySelector("[data-wormholes]").innerHTML = sky
+      .wormholes()
+      .map(
+        (c) => `
+        <article class="card">
+          <p class="chart-meta">${c.by}</p>
+          <h3 style="margin-top:0.3rem">${c.title}</h3>
+          <p style="margin-top:0.4rem">${c.body}</p>
+          <a class="more" href="${c.href}" target="_blank" rel="noreferrer noopener">${c.label} <span aria-hidden="true">↗</span></a>
+        </article>`
+      )
+      .join("");
+  </script>
+</body>
+</html>

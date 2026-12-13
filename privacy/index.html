@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Privacy — ShiftedMind</title>
+  <meta name="description" content="The whole privacy note: what ShiftedMind stores on this device, and what it never collects." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/privacy" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--legal">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1" style="max-width:38rem">
+      <p class="eyebrow">Privacy</p>
+      <h1 class="display" style="font-size:clamp(1.9rem,6vw,2.6rem)">Your sky stays in your browser</h1>
+      <p class="sub">ShiftedMind has no account server. This page is the whole policy.</p>
+
+      <div class="card" style="margin-top:1.4rem">
+        <h2 class="card-title">What is stored</h2>
+        <p style="margin-top:0.4rem">Your name, your intentions and stars, journal reflections, reframes, unsent words, check-ins, assessments and practice reflections — plus, if you use them, community posts, images and notes. All of it is saved in this browser's local storage. A few small settings (sound, motion, your last sign) and any feedback you save are kept under their own names.</p>
+      </div>
+
+      <div class="card" style="margin-top:0.8rem">
+        <h2 class="card-title">Where it goes</h2>
+        <p style="margin-top:0.4rem">Nowhere. There is no server to send it to, no account to sync it with, and no analytics on these pages. Clearing your browser data, using private browsing, or deleting the profile in the app removes it permanently — we cannot recover it for you, because we never had it.</p>
+      </div>
+
+      <div class="card" style="margin-top:0.8rem">
+        <h2 class="card-title">Community and notes</h2>
+        <p style="margin-top:0.4rem">Community posts stay in this browser and are visible to anyone who uses this same browser profile. Notes are private: they are saved for you and never delivered to anyone. No post or note reaches another person's phone.</p>
+      </div>
+
+      <div class="card" style="margin-top:0.8rem">
+        <h2 class="card-title">Fonts and images</h2>
+        <p style="margin-top:0.4rem">This edition uses the fonts already on your device and loads no third-party scripts, fonts, images or analytics. The sound is part of the app itself. A few reading links in Explore and the Observatory open other sites, which have their own policies.</p>
+      </div>
+
+      <div class="card" style="margin-top:0.8rem">
+        <h2 class="card-title">Questions, or a deletion request</h2>
+        <p style="margin-top:0.4rem">Feedback is saved on this device. If you press the email link in that panel, your mail app opens with your words in it, and you choose whether to send it. To reach us directly, write to <a href="mailto:shiftedmindapp@gmail.com" style="color:var(--amber)">shiftedmindapp@gmail.com</a>. Because nothing else leaves your device, there is usually nothing for us to delete — but we will answer.</p>
+        <p class="small" style="margin-top:0.6rem">Last updated 11 December 2026.</p>
+      </div>
+    </main>
+    <footer class="foot" data-foot></footer>
+  </div>
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    sky.mountChrome("/privacy");
+    sky.mountFooter();
+  </script>
+</body>
+</html>

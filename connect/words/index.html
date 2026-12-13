@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Find the words — Connect — ShiftedMind</title>
+  <meta name="description" content="Twelve real conversation openings, what usually backfires, and how to hold a boundary without turning a no into a request." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/connect/words" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/connect">← Connect</a>
+      <p class="eyebrow">Connect / Find the words</p>
+      <h1 class="display">Find the words</h1>
+      <p class="sub">
+        Openings you can borrow, the lines that usually backfire, and what to do after the first exchange. A limit is not a tone problem.
+      </p>
+    </header>
+
+    <section id="conversations" aria-labelledby="conversations-title">
+      <h2 class="display h2" id="conversations-title">The conversations people actually avoid</h2>
+      <p class="sub" style="margin-bottom:0.8rem">Open the one you are in. Each has a way in and a reason it works.</p>
+      <div class="topics" data-conversations></div>
+    </section>
+
+    <section style="margin-top:2.2rem" aria-labelledby="boundaries-title">
+      <h2 class="display h2" id="boundaries-title">A line you are holding</h2>
+      <p class="sub" style="margin-bottom:0.8rem">The sentences above open a conversation. These help you keep one shut, kindly and clearly.</p>
+      <div class="hub-list">
+        <a class="hub-item" href="/assessments/?a=boundaries">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>How do your boundaries hold?</h3>
+            <p>Five reflective questions about where your yes arrives before your opinion does. Scored here, explained honestly, not a diagnosis.</p>
+            <span class="hub-item__meta">3 min · scored locally</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/connect/practise#rewrite">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Hold the line</h3>
+            <p>Paste the message you are not sure about and choose “Hold the line”. It cleans the delivery and leaves the refusal exactly as you wrote it.</p>
+            <span class="hub-item__meta">Your words only · nothing uploaded</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/studio?ex=mindful-listening">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Listening without rehearsing</h3>
+            <p>Most listening is a waiting room for your reply. Three minutes of practising the other thing.</p>
+            <span class="hub-item__meta">3 min · guided</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/studio?ex=after-difficult">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>After a hard conversation</h3>
+            <p>For the hour afterwards, when you are replaying it. A short practice to put the volume back down.</p>
+            <span class="hub-item__meta">5 min · guided</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/assessments/?a=repair">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Your repair pattern</h3>
+            <p>What you do after the heat: disappear, wait, come back, or get there first. Knowing which one is yours is most of the work.</p>
+            <span class="hub-item__meta">3 min</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="room-next">
+      <div class="hub-list">
+        <a class="hub-item" href="/connect/practise">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Next: Practise</h3>
+            <p>Try the message before you send it, and change the minute before you do.</p>
+            <span class="hub-item__meta">8 scenes · 5 routes · 5 workouts</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hub-note"><a href="/connect" style="color:var(--amber)">← Back to Connect</a></p>
+    </div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/communicate.js?v=4";
+    mount("/connect/words");
+  </script>
+</body>
+</html>

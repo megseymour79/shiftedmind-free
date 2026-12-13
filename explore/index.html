@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Explore — understand your thoughts, emotions and patterns</title>
+  <meta name="description" content="Four ways to look at your own mind: how thoughts work, what emotions are doing, nine short reflections, and the research behind the ideas." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/explore" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    .picked-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+    .week-line { margin: 1.4rem 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--ink-mute); }
+    .week-line a { color: var(--amber); text-decoration: none; }
+    .week-line a:hover { text-decoration: underline; }
+    .signature-card { margin-top: 1.4rem; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head hub-intro">
+      <p class="eyebrow">Explore</p>
+      <h1 class="display">Look at how your mind works</h1>
+      <p class="sub">
+        Four ways in: how a thought becomes a certainty, what an emotion is asking for, the patterns that repeat, and the ideas underneath all of it. Two
+        rooms sit at the bottom of this page — the weekly outlook and the signature worksheets.
+      </p>
+      <p class="small" style="margin-top:0.8rem;color:var(--ink-mute)">If the day is loud rather than puzzling, <a href="/reset" style="color:var(--amber)">Reset</a> is the better door.</p>
+    </header>
+
+    <!-- The Communication Zodiac is a signature room, so it sits above the four
+         rooms rather than at the bottom of a list. It is a link, not a new
+         feature: the wheel and the twelve readings already exist. -->
+    <a class="zodiac-band" href="/zodiac">
+      <span class="zodiac-band__wheel" aria-hidden="true">✦</span>
+      <span class="zodiac-band__text">
+        <span class="eyebrow">Signature · communication</span>
+        <strong>The Communication Zodiac</strong>
+        <span class="zodiac-band__line">Twelve signs, twelve ways of saying it. Find yours, then read how you are heard.</span>
+      </span>
+      <span class="zodiac-band__go">Open the wheel →</span>
+    </a>
+
+    <section data-for-you hidden>
+      <p class="eyebrow" style="margin-bottom:0.2rem">Picked for what you said you came for</p>
+      <div class="picked-row" data-for-you-list></div>
+    </section>
+
+    <section class="hub-block" aria-labelledby="rooms" style="margin-top:1.9rem">
+      <h2 class="display h2" id="rooms">Four rooms</h2>
+      <div class="rooms-grid">
+        <a class="card room-card" href="/explore/thoughts">
+          <div>
+            <p class="eyebrow">5 tools · 3–5 min</p>
+            <h3>Thoughts and patterns</h3>
+            <p>How a thought becomes a certainty, and what else the same facts allow.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/explore/emotions">
+          <div>
+            <p class="eyebrow">2 tools · check-ins optional</p>
+            <h3>Emotions</h3>
+            <p>What a feeling is asking for, and where it showed up in the body.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/assessments">
+          <div>
+            <p class="eyebrow">9 reflections · 2–3 min each</p>
+            <h3>Reflections</h3>
+            <p>Nine short looks at how you communicate, react, hold a line and recover — grouped by the question you arrive with.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/explore/perspective">
+          <div>
+            <p class="eyebrow">4 doors · reference</p>
+            <h3>The thinking underneath</h3>
+            <p>The method, the Observatory, the communication library and the archetype.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+      </div>
+
+      <p class="week-line"><a href="/outlook" data-outlook-label>This week’s outlook →</a></p>
+    </section>
+
+    <a class="card signature-card" href="/signature">
+      <p class="eyebrow">Your own worksheets</p>
+      <h2 class="display h2" style="margin:0.2rem 0 0.3rem">The signature room</h2>
+      <p style="margin:0;color:var(--ink-soft)">Perspective, inner dialogue, unsent words, one intention, the rooms between you and someone else, and your patterns. All local.</p>
+      <span class="room-card__go" style="margin-top:0.6rem">Open the worksheets →</span>
+    </a>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import { bySign } from "/sky/library.js?v=20261212T185707";
+    sky.mountChrome("/explore");
+    sky.mountFooter();
+
+    /* What they said they came for, read once from the local profile. It stays
+       a short row of links rather than three more cards: the page below is
+       already a list of doors. */
+    const s = sky.load();
+    const interests = Array.isArray(s.interests) ? s.interests : [];
+
+    /* The week line says whose week it is when a sign was chosen, and stays
+       plain for anyone who skipped that question. */
+    const weekSign = s.sign ? bySign(s.sign) : null;
+    const weekLabel = document.querySelector("[data-outlook-label]");
+    if (weekSign && weekLabel) weekLabel.textContent = `Your ${weekSign.name} week →`;
+
+    const picks = [];
+    const add = (label, href) => picks.push({ label, href });
+
+    if (interests.includes("communication") || interests.includes("relationships")) {
+      add("Your communication style", "/assessments/?a=communication-style");
+    }
+    if (interests.includes("emotional wellness") || interests.includes("stress")) {
+      add("The emotional weather report", "/studio?ex=weather-report");
+    }
+    if (interests.includes("self-discovery")) {
+      add("How clear are your values?", "/assessments/?a=values");
+    }
+    if (interests.includes("mindfulness")) {
+      add("Watching thoughts pass", "/studio?ex=thought-observation");
+    }
+    if (interests.includes("confidence")) {
+      add("How do your boundaries hold?", "/assessments/?a=boundaries");
+    }
+    if (interests.includes("self-compassion")) {
+      add("Your self-compassion profile", "/assessments/?a=self-compassion");
+    }
+    if (!picks.length) {
+      add("Thought or fact?", "/studio?ex=thought-vs-fact");
+      add("The Observatory", "/observatory");
+    }
+
+    document.querySelector("[data-for-you]").hidden = false;
+    document.querySelector("[data-for-you-list]").innerHTML = picks
+      .slice(0, 3)
+      .map((p) => `<a class="chip" href="${p.href}">${sky.escapeHtml(p.label)}</a>`)
+      .join("");
+  </script>
+</body>
+</html>

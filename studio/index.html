@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The calm studio — ShiftedMind</title>
+  <meta name="description" content="Breath, mindfulness and emotional regulation practices with a guided timer, favorites and private reflections. One minute or fifteen, whichever you have." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/studio" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--wide">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/reset">← Reset · choose by the moment</a>
+      <p class="eyebrow">Studio · every practice</p>
+      <h1 class="display">The calm studio</h1>
+      <p class="sub">
+        The whole library: breath, attention and regulation, filtered by how much time and attention you actually have. One minute counts; you do not have
+        to do the long version to have done it. Choose by kind or length here — Reset chooses by the moment instead.
+      </p>
+      <div class="stat-row">
+        <span><b data-count>—</b> practices</span>
+        <span><b data-fav-count>0</b> saved</span>
+        <span><b data-practice-count>0</b> completed</span>
+      </div>
+    </header>
+
+    <section class="toolbar card">
+      <label class="search">
+        <span class="eyebrow" style="margin:0">Find one</span>
+        <input class="input" type="search" name="search" placeholder="Search a practice, or a feeling" data-search />
+      </label>
+      <div class="filter-row">
+        <span class="eyebrow" style="margin:0">View</span>
+        <div class="chips" data-views></div>
+      </div>
+      <div class="filter-row">
+        <span class="eyebrow" style="margin:0">Kind</span>
+        <div class="chips" data-cats></div>
+      </div>
+      <div class="filter-row">
+        <span class="eyebrow" style="margin:0">How long</span>
+        <div class="chips" data-durations></div>
+      </div>
+    </section>
+
+    <section class="detail card" data-detail-wrap hidden>
+      <div data-detail></div>
+    </section>
+
+    <h2 class="sr-only">Every practice</h2>
+    <section class="lib-grid" data-list aria-live="polite"></section>
+
+    <section class="card" style="margin-top:1.4rem">
+      <div class="toolbar-row">
+        <p class="eyebrow" style="margin:0">Your reflections</p>
+        <a class="small" href="/journal">The whole journal →</a>
+      </div>
+      <p class="small" style="margin:0.35rem 0 0.7rem">Everything you have written after a practice, newest first. It is kept when you press the button — nothing is saved as you type.</p>
+      <div data-journal-list></div>
+    </section>
+
+    <section class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">A note on what this is</p>
+      <p style="margin-top:0.4rem">
+        These are evidence-informed self-regulation practices drawn from mindfulness, CBT, ACT and DBT skills. They are educational, not treatment, and they are
+        not a crisis service. If you are in danger or in crisis, contact your local emergency number or a crisis line. In the UK you can call 111 or Samaritans on
+        116 123; in the US, call or text 988.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/studio.js?v=20261212T185707";
+    mount();
+  </script>
+</body>
+</html>

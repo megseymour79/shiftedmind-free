@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Understand the conversation — Connect — ShiftedMind</title>
+  <meta name="description" content="Nine ideas that change the room, and ten swaps worth memorising. What is happening, what am I feeling, and what do I need." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/connect/understand" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/connect">← Connect</a>
+      <p class="eyebrow">Connect / Understand the conversation</p>
+      <h1 class="display">Understand the conversation</h1>
+      <p class="sub">
+        Before the sentence: what is actually happening, what am I feeling, and what do I need from this exchange. Open one idea at a time.
+      </p>
+    </header>
+
+    <section id="ideas" aria-labelledby="ideas-title">
+      <h2 class="display h2" id="ideas-title">Nine ideas that change the room</h2>
+      <p class="sub" style="margin-bottom:0.8rem">Each has an idea, a sentence to try, and the thing that usually goes wrong.</p>
+      <div class="topics" data-understand></div>
+    </section>
+
+    <section id="swaps" style="margin-top:2.2rem" aria-labelledby="swaps-title">
+      <h2 class="display h2" id="swaps-title">Ten swaps worth memorising</h2>
+      <p class="sub" style="margin-bottom:0.8rem">Short replacements for the lines that start the argument instead of the conversation.</p>
+      <div class="swaps" data-swaps></div>
+    </section>
+
+    <div class="room-next">
+      <div class="hub-list">
+        <a class="hub-item" href="/connect/words">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Next: Find the words</h3>
+            <p>The twelve conversations people avoid, and how to hold a limit.</p>
+            <span class="hub-item__meta">12 scripts</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hub-note"><a href="/connect" style="color:var(--amber)">← Back to Connect</a></p>
+    </div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/communicate.js?v=4";
+    mount("/connect/understand");
+  </script>
+</body>
+</html>

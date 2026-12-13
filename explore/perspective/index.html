@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The thinking underneath — Explore — ShiftedMind</title>
+  <meta name="description" content="Where the ideas come from: the method, the Observatory, the communication library and the archetype quiz." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/explore/perspective" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/explore">← Explore</a>
+      <p class="eyebrow">Explore / The thinking underneath</p>
+      <h1 class="display">The thinking underneath</h1>
+      <p class="sub">
+        Where the ideas come from, what the evidence actually says, and what this app deliberately does not do. Reference reading, not a first step.
+      </p>
+    </header>
+
+    <section aria-labelledby="reference">
+      <h2 class="display h2" id="reference">Reference and delight</h2>
+      <p class="sub" style="margin-bottom:0.8rem">Four doors, none of them a practice. Nothing here is timed.</p>
+      <div class="hub-list">
+        <a class="hub-item" href="/method">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>The method</h3>
+            <p>Why there are no streaks, what the assessments can and cannot tell you, and where the evidence stops.</p>
+            <span class="hub-item__meta">Read · 3 short sections</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/observatory">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>The Observatory</h3>
+            <p>Real research, one chart a night: talks and free resources by the people who did the work.</p>
+            <span class="hub-item__meta">One a day · rotates at midnight</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/connect/understand">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>The communication library</h3>
+            <p>Nine ideas, twelve real conversations and ten swaps. It lives in Connect now, next to the rest of the relationship work.</p>
+            <span class="hub-item__meta">Go to Connect</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+        <a class="hub-item" href="/quiz">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Your archetype</h3>
+            <p>Eight questions, four skies, one shadow and the practice that fits it. Playful, and clear that it is not a diagnosis.</p>
+            <span class="hub-item__meta">5 min · just for the shape of it</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1.6rem">
+      <p class="eyebrow">The whole app, honestly</p>
+      <p style="margin-top:0.4rem">
+        ShiftedMind keeps your profile, sky, notes, reflections and check-ins in this browser's local storage. There is no account server, no sync and no
+        analytics. Clearing site data erases all of it, permanently — the journal is where you take a copy with you.
+      </p>
+      <p style="margin-top:0.7rem">
+        <a href="/journal" style="color:var(--amber)">Your journal</a> ·
+        <a href="/privacy" style="color:var(--amber)">Privacy</a> ·
+        <a href="/terms" style="color:var(--amber)">Terms</a> ·
+        <a href="mailto:shiftedmindapp@gmail.com" style="color:var(--amber)">Support</a>
+      </p>
+    </section>
+
+    <div class="room-next">
+      <p class="hub-note"><a href="/explore" style="color:var(--amber)">← Back to Explore</a></p>
+    </div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js";
+    sky.mountChrome("/explore/perspective");
+    sky.mountFooter();
+  </script>
+</body>
+</html>

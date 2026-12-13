@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Community — ShiftedMind</title>
+  <meta name="description" content="A private rehearsal sky of example intentions, and a place to put what you would say. Everything stays on this device." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/community" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header style="padding:0.4rem 0 1.2rem">
+      <p class="eyebrow">Community · a rehearsal sky</p>
+      <h1 class="display">The community <span class="name">sky</span></h1>
+      <p class="sub">
+        A private practice space, not a social network. The three stars below are examples written to show how this room works — they
+        are not other people, and nothing you add here reaches anyone. Hang your own, glow what resonates, and use the words as
+        rehearsal.
+      </p>
+    </header>
+
+    <div data-composer></div>
+
+    <div class="notice notice--demo">
+      <p class="eyebrow">Yours alone · nothing here is shared</p>
+      <p style="margin:0">
+        This free sky has no server. Everything here is saved in this browser only — nobody else can see it, and clearing your site data
+        takes it with it. The sample profiles and their conversations are illustrations, not real accounts or messages.
+      </p>
+    </div>
+
+    <p class="demo-label"><span aria-hidden="true">◇</span> Example feed · three stars, written to show the room</p>
+
+    <div data-feed style="margin-top:1.2rem"></div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import * as social from "/sky/social.js?v=20261212T185707";
+
+    sky.mountChrome("/community");
+    sky.mountFooter();
+    /* A guest profile, so posting never asks for a sign-up first. */
+    sky.ensureProfile();
+
+    const composerHost = document.querySelector("[data-composer]");
+    const feedHost = document.querySelector("[data-feed]");
+
+    let draftText = "";
+    let draftImage = null;
+    let error = "";
+    let notice = "";
+
+    function paintComposer() {
+      const next = social.state();
+      const author = next.profile ? social.ensureMe(next) : null;
+
+      if (!author) {
+        composerHost.innerHTML = `
+          <div class="card">
+            <p class="eyebrow">No profile yet</p>
+            <h2>Give the sky a name to greet you by</h2>
+            <p>Your name and handle appear next to what you share. It takes one step, and it stays on this device.</p>
+            <a class="btn btn--small" style="margin-top:0.9rem" href="/dashboard#account">Choose my name</a>
+          </div>`;
+        return;
+      }
+
+      composerHost.innerHTML = `
+        <div class="card">
+          <p class="eyebrow">Tonight I'm hanging…</p>
+          <label class="instrument-label" for="postText" style="margin-top:0.3rem">Your star for the week</label>
+          <textarea id="postText" class="instrument" maxlength="800"
+            placeholder="I want to actually listen in hard conversations…">${sky.escapeHtml(draftText)}</textarea>
+          <div class="instrument-row">
+            <button class="btn btn--small btn--ghost" type="button" data-pick>${draftImage ? "Change image" : "Add image"}</button>
+            <input class="sr-only" type="file" accept="image/*" data-file tabindex="-1" aria-hidden="true" />
+            ${draftImage ? '<button class="btn--quiet" type="button" data-drop>Remove image</button>' : ""}
+            <button class="btn btn--small" type="button" data-share style="margin-left:auto">Share</button>
+          </div>
+          ${draftImage ? `<img class="post-img" src="${draftImage}" alt="Preview of the image you're sharing" />` : ""}
+          <p class="err" data-error ${error ? "" : "hidden"}>${sky.escapeHtml(error)}</p>
+          <p class="small" data-notice ${notice ? "" : "hidden"} style="margin-top:0.6rem;color:var(--amber)">${sky.escapeHtml(notice)}</p>
+        </div>`;
+
+      const text = composerHost.querySelector("#postText");
+      text.addEventListener("input", () => {
+        draftText = text.value;
+      });
+
+      const pick = composerHost.querySelector("[data-pick]");
+      pick.addEventListener("click", () => composerHost.querySelector("[data-file]").click());
+      composerHost.querySelector("[data-file]").addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        error = "";
+        /* Big photos take a moment on a phone, so the button says what it is
+           doing instead of going quiet. */
+        pick.disabled = true;
+        pick.textContent = "Preparing photo…";
+        try {
+          draftImage = await social.compressImage(file);
+        } catch (err) {
+          draftImage = null;
+          error =
+            err && err.message === "heavy"
+              ? "That photo is too heavy — keep it under 12 MB."
+              : "That file won't open here — a JPEG or PNG always works. On an iPhone, Settings › Camera › Formats › Most Compatible saves photos as JPEG.";
+        }
+        paintComposer();
+      });
+
+      const drop = composerHost.querySelector("[data-drop]");
+      if (drop) {
+        drop.addEventListener("click", () => {
+          draftImage = null;
+          paintComposer();
+        });
+      }
+
+      composerHost.querySelector("[data-share]").addEventListener("click", () => {
+        if (!text.value.trim()) {
+          error = "Say what you're aiming at first.";
+          paintComposer();
+          composerHost.querySelector("#postText").focus();
+          return;
+        }
+        const result = social.addPost(text.value, draftImage);
+        if (result.error) {
+          error = result.error === "storage-full" ? "This browser is full — remove an image or clear some site data, then try again." : "That didn't save. Try again in a moment.";
+          paintComposer();
+          return;
+        }
+        draftText = "";
+        draftImage = null;
+        error = "";
+        notice = "Star saved here. Only this browser can see it.";
+        paintComposer();
+        paintFeed();
+        window.setTimeout(() => {
+          notice = "";
+          paintComposer();
+        }, 2600);
+      });
+    }
+
+    function paintFeed() {
+      const next = social.seed(social.state());
+      const author = next.profile ? social.me(next) : null;
+      const posts = next.social.posts;
+
+      if (!posts.length) {
+        feedHost.innerHTML = `
+          <div class="card">
+            <p class="eyebrow">Quiet up here</p>
+            <h2>No stars in the community sky yet</h2>
+            <p>Be the first to hang one.</p>
+          </div>`;
+        return;
+      }
+
+      feedHost.innerHTML = posts
+        .map((post) => {
+          const mine = author && post.author.id === author.id;
+          const glowed = author ? post.glows.includes(author.id) : false;
+          const comments = post.comments
+            .map(
+              (c) => `
+              <div class="comment">
+                <span class="avatar avatar--sm" aria-hidden="true">${sky.escapeHtml(social.initial(c.author.name))}</span>
+                <div>
+                  <span class="handle">${sky.escapeHtml(c.author.name)} · ${sky.escapeHtml(social.timeAgo(c.createdAt))}</span>
+                  <p>${sky.escapeHtml(c.text)}</p>
+                </div>
+              </div>`
+            )
+            .join("");
+
+          return `
+            <article class="card post${post.sample ? " post--sample" : ""}" data-post="${sky.escapeHtml(post.id)}"${post.sample ? ' data-sample="true"' : ""}>
+              <div class="post-head">
+                <div class="who">
+                  <span class="avatar" aria-hidden="true">${sky.escapeHtml(social.initial(post.author.name))}</span>
+                  <div>
+                    <b>${sky.escapeHtml(post.author.name)}</b>
+                    <span class="handle">${sky.escapeHtml(post.author.handle)} · ${sky.escapeHtml(social.timeAgo(post.createdAt))}</span>
+                  </div>
+                </div>
+                <div class="post-tools">
+                  ${post.sample ? '<span class="tag">Example</span>' : ""}
+                  ${mine ? "" : `<a class="btn--quiet" href="/messages?to=${encodeURIComponent(post.author.id)}">Write a note</a>`}
+                </div>
+              </div>
+
+              <p class="post-text">${sky.escapeHtml(post.text)}</p>
+              ${post.image ? `<img class="post-img" src="${post.image}" alt="Image shared with this star" />` : ""}
+
+              <div class="post-actions">
+                <button class="glow" type="button" data-glow="${sky.escapeHtml(post.id)}" aria-pressed="${glowed}"
+                  aria-label="Glow this star">✦ <span>${post.glows.length}</span></button>
+                <span class="small">${post.comments.length ? post.comments.length + (post.comments.length === 1 ? " thought" : " thoughts") : "No words yet"}</span>
+                ${mine ? `<button class="btn--quiet" type="button" data-remove="${sky.escapeHtml(post.id)}">Take it down</button>` : ""}
+              </div>
+
+              <div class="comments">
+                ${comments || '<p class="small" style="margin:0">No words yet — leave the first.</p>'}
+                <form class="comment-form" data-comment="${sky.escapeHtml(post.id)}">
+                  <input class="input" name="comment" placeholder="Add a word of support…" maxlength="400" aria-label="Add a comment" />
+                  <button class="btn btn--small" type="submit">Say it</button>
+                </form>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      feedHost.querySelectorAll("[data-glow]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const result = social.toggleGlow(button.getAttribute("data-glow"));
+          if (result.needsProfile) {
+            sky.ensureProfile();
+            paintFeed();
+            return;
+          }
+          button.setAttribute("aria-pressed", String(result.mine));
+          button.querySelector("span").textContent = result.glows.length;
+        });
+      });
+
+      feedHost.querySelectorAll("[data-comment]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = form.querySelector("input");
+          const result = social.addComment(form.getAttribute("data-comment"), input.value);
+          if (result.needsProfile) {
+            sky.ensureProfile();
+            paintFeed();
+            return;
+          }
+          paintFeed();
+        });
+      });
+
+      feedHost.querySelectorAll("[data-remove]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!confirm("Take this star down from the community sky?")) return;
+          social.removePost(button.getAttribute("data-remove"));
+          paintFeed();
+        });
+      });
+    }
+
+    social.seed(social.state());
+    paintComposer();
+    paintFeed();
+  </script>
+</body>
+</html>

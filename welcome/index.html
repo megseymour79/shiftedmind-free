@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Enter your sky — ShiftedMind</title>
+  <meta name="description" content="A sky for your intentions: name how you want to be, hang it as a star, and return to it. No account, no tracking — everything stays in this browser." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/welcome" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+
+    <main id="main" tabindex="-1" class="welcome">
+      <div class="card">
+        <p class="eyebrow">Private by design</p>
+        <h1 class="display" style="font-size:clamp(1.7rem,6vw,2.2rem)">Hang your first intention</h1>
+        <p class="sub">A night sky for the intentions that matter: hang one as a star, then come back to a short practice, a weekly outlook, or the conversation you have been putting off.</p>
+        <form data-form novalidate>
+          <div class="field">
+            <label for="name">What should the sky call you?</label>
+            <input id="name" name="name" maxlength="40" autocomplete="given-name" placeholder="Your name" required />
+          </div>
+          <p class="err" data-err hidden></p>
+          <button class="btn btn--block" type="submit">Enter my sky ✦</button>
+          <p class="small skip-line">
+            Prefer not to type anything? <button class="btn--quiet" type="button" data-skip>Continue as Stargazer</button>
+          </p>
+          <p class="small" style="margin:0.7rem 0 0;line-height:1.55">A name is all we need to greet you. No password, no code, no email — this profile lives in this browser and nowhere else.</p>
+
+          <p class="eyebrow" style="margin-top:1.7rem">What are you here for? <span class="opt">optional</span></p>
+          <p class="small" style="margin:0.2rem 0 0">Pick any that fit. This only decides what Explore suggests first — every room stays open either way.</p>
+          <div class="chips" data-interests></div>
+
+          <div class="field">
+            <label for="sign">Your sign, if you would like a weekly lens</label>
+            <select id="sign" name="sign" class="input">
+              <option value="">Rather not say</option>
+            </select>
+            <p class="small" style="margin:0.35rem 0 0">Optional, and never a prediction — it only changes which reflection opens the week.</p>
+          </div>
+        </form>
+
+        <p class="small" style="margin-top:1rem;line-height:1.6">
+          Nothing is sent, uploaded or checked. Clear your browser data and this profile goes with it — there is no recovery, and no second copy anywhere. The
+          <a href="/privacy" style="color:var(--amber)">privacy note</a> explains the whole of it in a few lines.
+        </p>
+      </div>
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import { SIGNS } from "/sky/library.js?v=20261212T185707";
+    import { diveTo } from "/sky/ui.js?v=20261212T185707";
+    sky.mountChrome("/welcome");
+    sky.mountFooter();
+
+    const INTERESTS = [
+      "emotional wellness",
+      "self-discovery",
+      "relationships",
+      "communication",
+      "confidence",
+      "mindfulness",
+      "stress management",
+      "personal growth",
+      "intentional living",
+      "self-compassion",
+    ];
+    const interestHost = document.querySelector("[data-interests]");
+    interestHost.innerHTML = INTERESTS.map(
+      (name) => `<button class="chip" type="button" data-interest="${name}" aria-pressed="false">${name}</button>`
+    ).join("");
+    interestHost.querySelectorAll("[data-interest]").forEach((b) =>
+      b.addEventListener("click", () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")))
+    );
+    document.querySelector("#sign").innerHTML +=
+      SIGNS.map((s) => `<option value="${s.id}">${s.glyph} ${s.name} · ${s.dates}</option>`).join("");
+
+    const params = new URLSearchParams(location.search);
+    const next = sky.safeNext(params.get("next"), "/dashboard");
+    const form = document.querySelector("[data-form]");
+    const err = document.querySelector("[data-err]");
+
+    // Already set up? Go straight in.
+    if (sky.load().profile) location.replace(next);
+
+    /* The first way in is the same dive as every door in the app: the skies
+       open from the button you pressed. A second tap while it runs is ignored
+       so the profile is only made once. */
+    let leaving = false;
+    function enter(target) {
+      if (leaving) return;
+      leaving = true;
+      diveTo(target);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (leaving) return;
+      const name = form.name.value.trim();
+      if (!name) {
+        err.textContent = "A name, even a made-up one, so the sky knows who it's talking to.";
+        err.hidden = false;
+        form.name.focus();
+        return;
+      }
+      sky.createProfile(name);
+      const saved = sky.load();
+      saved.interests = Array.from(interestHost.querySelectorAll("[data-interest][aria-pressed='true']")).map((b) => b.getAttribute("data-interest"));
+      saved.sign = form.sign.value || null;
+      sky.save(saved);
+      enter(next);
+    });
+
+    document.querySelector("[data-skip]").addEventListener("click", () => {
+      if (leaving) return;
+      sky.createProfile("Stargazer");
+      enter(next);
+    });
+  </script>
+</body>
+</html>

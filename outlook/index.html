@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Weekly outlook — ShiftedMind</title>
+  <meta name="description" content="A weekly reflective outlook for all twelve signs: what to notice, what to say, and a conversation worth having. Reflective, never predictive." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/outlook" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head">
+      <a class="room-back" href="/explore">← Explore</a>
+      <p class="eyebrow">Explore · outlook</p>
+      <h1 class="display">A reflection for this week</h1>
+      <p class="sub">
+        This week, in your own sky. A weekly reflection rather than a forecast: one theme for the week, how your sign tends to speak and listen, what to lean
+        into, what to ease off, and the exact practice, tone shift and intention to pair with it. It changes every week, and it never tells you what will happen.
+        It is the one page that changes with the calendar; the practices it points to live in the calm studio.
+      </p>
+    </header>
+
+    <section class="card week-card">
+      <p class="eyebrow">The week of <span data-week-label>—</span></p>
+      <h2 class="display h2" data-week-theme style="margin:0.2rem 0 0.3rem">—</h2>
+      <p class="sub" data-week-line style="margin:0"></p>
+    </section>
+
+    <section style="margin-top:1.4rem">
+      <div class="toolbar-row">
+        <p class="eyebrow" style="margin:0">Choose your sign, or skip</p>
+        <span class="small">Saved in this browser, changeable any time</span>
+      </div>
+      <div class="sign-grid" data-signs></div>
+    </section>
+
+    <section class="card" data-empty style="margin-top:1.2rem">
+      <p class="eyebrow">Nothing chosen yet</p>
+      <h3>Your reflection appears here</h3>
+      <p style="margin-top:0.4rem">
+        Pick a sign above and you will get a reflective read in seven short sections: the week's weather, what to watch for, how you tend to communicate, a line to
+        try, a question to sit with, a boundary reminder, and one conversation worth having. If astrology is not your thing, the weekly theme above still stands
+        on its own — and the practice below works without any sign at all.
+      </p>
+      <a class="btn btn--small btn--ghost" href="/studio?ex=before-you-respond" style="margin-top:0.8rem">A practice for the week</a>
+    </section>
+
+    <section data-reading hidden style="margin-top:1.4rem"></section>
+
+    <section class="card" style="margin-top:2rem">
+      <p class="eyebrow">How to read this</p>
+      <p style="margin-top:0.4rem">
+        This is reflective writing inspired by astrology, made to prompt better conversations. Nothing here is a forecast. The useful part is the
+        question at the end.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/outlook.js?v=20261212T185707";
+    mount();
+  </script>
+</body>
+</html>

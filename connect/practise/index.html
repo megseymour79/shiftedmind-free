@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Practise — Connect — ShiftedMind</title>
+  <meta name="description" content="Try the message before you send it: eight scenes with five routes, a rewrite tool for your own words, and five tiny workouts for the gap." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/connect/practise" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head room-head">
+      <a class="room-back" href="/connect">← Connect</a>
+      <p class="eyebrow">Connect / Practise</p>
+      <h1 class="display">Practise</h1>
+      <p class="sub">
+        The message you have not sent, tried in a few shapes first. None of them is the correct one — the question is which route gets the outcome you want.
+      </p>
+      <div class="motion-frame motion-frame--thin" data-motion-scene="infinity" data-motion-caption="Two points of light travel one looping path together: listening moves both ways."></div>
+    </header>
+
+    <section id="studio" aria-labelledby="studio-title">
+      <h2 class="display h2" id="studio-title">The messaging studio</h2>
+      <p class="sub" style="margin-bottom:0.8rem">
+        One intention, five routes. Open the scene closest to yours. This is about clarity and connection, never about manoeuvring someone into a yes.
+      </p>
+      <div data-studio></div>
+    </section>
+
+    <section id="rewrite" class="card" style="margin-top:2.2rem" aria-labelledby="rewrite-title">
+      <p class="eyebrow">Your own words</p>
+      <h2 class="display h2" id="rewrite-title" style="margin-top:0.2rem">How will this land?</h2>
+      <p class="sub">
+        Paste the message you are about to send. You will see how it reads, what is carrying heat, and three versions in the shape you choose. If the
+        message is a limit rather than a request, choose “Hold the line”: it cleans the delivery and leaves the refusal exactly as you wrote it.
+      </p>
+      <label class="instrument-label" for="myMessage">The message</label>
+      <textarea class="instrument" id="myMessage" data-msg maxlength="1200" placeholder="Paste the draft you're not sure about…"></textarea>
+      <div class="instrument-row">
+        <button class="btn btn--small" type="button" data-sample>Use a spiky example</button>
+        <span class="small">Nothing is uploaded. There is no send button.</span>
+      </div>
+      <p class="eyebrow" style="margin-top:1.2rem">Shape it</p>
+      <div class="modes" data-modes role="group" aria-label="Ways to shape the message"></div>
+      <p class="small" style="margin-top:0.6rem">
+        If this message is a no, or a limit you are holding, choose <b>Hold the line</b>. Every other shape softens the ask; that one does not.
+      </p>
+      <div class="tone-read" data-read></div>
+      <div class="meters" data-meters></div>
+      <div class="flags" data-flags></div>
+      <p class="eyebrow" style="margin-top:1.3rem">Three ways to say it · <span data-mode-label>Clearer</span></p>
+      <ul class="variants" data-rewrites></ul>
+      <p class="small" style="margin-top:0.9rem">
+        A rewrite can only change wording. It cannot decide whether this conversation should happen in text, whether the person is safe to be honest with, or
+        whether you need to sleep first. Those are the real decisions.
+      </p>
+      <p class="rewrite-note">
+        These rewrites are rule-based and run entirely in this browser — no AI, no upload, nothing sent. They are good at heat, hedging and shape, and easy to
+        fool: irony, a private reference, or a limit that needs to be blunt can come back sounding wrong. Read the result before you send it, and change the
+        words if they are not yours.
+      </p>
+    </section>
+
+    <section id="gym" style="margin-top:2.2rem" aria-labelledby="gym-title">
+      <h2 class="display h2" id="gym-title">Five tiny workouts for the gap</h2>
+      <p class="sub" style="max-width:38rem;margin-bottom:1rem">
+        The rewrites above change the words. These change the minute before you send them — each under a minute, each entirely on this page.
+      </p>
+      <div class="grid grid--2">
+        <article class="card workout">
+          <div class="workout-head">
+            <span class="glyph" aria-hidden="true">🫳</span>
+            <div>
+              <h3>The impulse catcher</h3>
+              <p>A 20-second game of catching urges before they slip past.</p>
+            </div>
+          </div>
+          <div data-mount="impulse"></div>
+        </article>
+
+        <article class="card workout">
+          <div class="workout-head">
+            <span class="glyph" aria-hidden="true">🎈</span>
+            <div>
+              <h3>Thought unhook</h3>
+              <p>Don't wrestle the thought — watch it until it loosens.</p>
+            </div>
+          </div>
+          <div data-mount="unhook"></div>
+        </article>
+
+        <article class="card workout">
+          <div class="workout-head">
+            <span class="glyph" aria-hidden="true">🌿</span>
+            <div>
+              <h3>5-4-3-2-1: pause and land</h3>
+              <p>Walk your five senses and land back in the room.</p>
+            </div>
+          </div>
+          <div data-mount="grounding"></div>
+        </article>
+
+        <article class="card workout">
+          <div class="workout-head">
+            <span class="glyph" aria-hidden="true">🔭</span>
+            <div>
+              <h3>The reframe lens</h3>
+              <p>Same situation, three lenses. Turn the dial and feel the frame shift.</p>
+            </div>
+          </div>
+          <div data-mount="reframe"></div>
+        </article>
+
+        <article class="card workout workout--wide">
+          <div class="workout-head">
+            <span class="glyph" aria-hidden="true">🧭</span>
+            <div>
+              <h3>The moment compass</h3>
+              <p>Eight quick this-or-that pulls that map what you value when it counts.</p>
+            </div>
+          </div>
+          <div data-mount="compass"></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="room-next">
+      <div class="hub-list">
+        <a class="hub-item" href="/connect/reflect">
+          <span class="hub-item__mark" aria-hidden="true">✦</span>
+          <div class="hub-item__body">
+            <h3>Next: Reflect afterwards</h3>
+            <p>Unsent words, your repair pattern, and the rooms between you and someone else.</p>
+            <span class="hub-item__meta">Worksheets · 8 rooms</span>
+          </div>
+          <span class="hub-item__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hub-note"><a href="/connect" style="color:var(--amber)">← Back to Connect</a></p>
+    </div>
+
+    <p class="hub-note">
+      Nothing here is sent to anyone. These are communication skills and reflective exercises, not therapy — if a relationship is coercive, controlling or
+      violent, the priority is support and safety, not better phrasing. Contact a local domestic abuse service or emergency number.
+    </p>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/communicate.js?v=4";
+    import * as gym from "/sky/practice.js";
+    mount("/connect/practise");
+
+    const mounts = {
+      impulse: gym.mountImpulse,
+      unhook: gym.mountUnhook,
+      grounding: gym.mountGrounding,
+      reframe: gym.mountReframe,
+      compass: gym.mountCompass,
+    };
+    for (const [name, start] of Object.entries(mounts)) {
+      const host = document.querySelector(`[data-mount="${name}"]`);
+      if (host) start(host);
+    }
+  </script>
+</body>
+</html>

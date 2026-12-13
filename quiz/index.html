@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Archetypes — ShiftedMind</title>
+  <meta name="description" content="Which celestial body are you? Eight honest questions, one reading — your natural energy, its shadow, and a practice to keep it lit." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/quiz" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header style="padding:0.4rem 0 1.2rem">
+      <p class="eyebrow">The archetype quiz</p>
+      <h1 class="display">Which celestial body <span class="name">are you?</span></h1>
+      <p class="sub">
+        Eight introspective questions, one honest reading — your natural energy, its shadow, and a practice to keep it lit. The result
+        also suggests intentions that fit the way you actually move through a moment.
+      </p>
+    </header>
+
+    <!-- Intro -->
+    <section class="card" data-intro>
+      <p class="eyebrow">Take the reading</p>
+      <h2>Eight questions. No wrong answers — only honest ones.</h2>
+      <p>
+        Answer for the person you are when nobody is grading you. Nothing is scored against a benchmark, and none of it leaves this
+        device.
+      </p>
+      <p class="small" data-previous hidden style="margin-top:0.7rem"></p>
+      <div style="margin-top:1.1rem">
+        <button class="btn" type="button" data-start>Take the quiz ✦</button>
+      </div>
+
+      <p class="eyebrow" style="margin-top:1.6rem">The four readings</p>
+      <div class="archetype-grid">
+        <article class="archetype">
+          <span class="glyph" aria-hidden="true">☄️</span>
+          <h3>The Comet</h3>
+          <p>You move fast, burn bright, and trust instinct.</p>
+        </article>
+        <article class="archetype">
+          <span class="glyph" aria-hidden="true">🌟</span>
+          <h3>The North Star</h3>
+          <p>You are the fixed point other people steer by.</p>
+        </article>
+        <article class="archetype">
+          <span class="glyph" aria-hidden="true">🌙</span>
+          <h3>The Moon</h3>
+          <p>You move in phases and read every light in the room.</p>
+        </article>
+        <article class="archetype">
+          <span class="glyph" aria-hidden="true">🌌</span>
+          <h3>The Nebula</h3>
+          <p>You are raw potential — always forming something new.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="card" data-quiz hidden>
+      <div class="quiz-head">
+        <p class="eyebrow" style="margin:0" data-quiz-title>Your reading</p>
+        <span class="small" data-progress-text></span>
+      </div>
+      <div class="steps" data-steps aria-hidden="true"></div>
+
+      <h2 data-question style="margin-top:1.1rem"></h2>
+      <p class="quiz-emoji" data-emoji aria-hidden="true"></p>
+      <div class="answers" data-answers></div>
+
+      <div class="quiz-foot">
+        <button class="btn--quiet" type="button" data-back>← Back</button>
+        <button class="btn--quiet" type="button" data-quit>Save for later</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="card quiz-result" data-outcome hidden>
+      <div class="outcome-head">
+        <span class="outcome-glyph" data-out-emoji aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow" style="margin:0">Your result</p>
+          <h2 class="outcome-name" data-out-name></h2>
+          <p data-out-tagline></p>
+        </div>
+      </div>
+
+      <p class="outcome-body" data-out-description></p>
+
+      <div class="panel-note">
+        <p class="eyebrow">Your shadow</p>
+        <p data-out-shadow></p>
+      </div>
+
+      <div class="panel-note">
+        <p class="eyebrow">Your practice</p>
+        <p data-out-practice></p>
+      </div>
+
+      <p class="eyebrow" style="margin-top:1.4rem">The full reading</p>
+      <div class="bars" data-bars></div>
+
+      <p class="eyebrow" style="margin-top:1.5rem">Intentions that fit <span data-out-name-short></span></p>
+      <div class="fit-list" data-fit></div>
+
+      <p class="toast" data-toast hidden></p>
+
+      <div class="outcome-actions">
+        <a class="btn btn--small" href="/dashboard">Back to my sky</a>
+        <button class="btn--quiet" type="button" data-retake>Retake</button>
+      </div>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    import * as archetypes from "/sky/archetypes.js?v=20261212T185707";
+
+    sky.mountChrome("/quiz");
+    sky.mountFooter();
+
+    const STORE_KEY = "shiftedmind.free.archetype";
+    const COUNT = 8;
+
+    const intro = document.querySelector("[data-intro]");
+    const quiz = document.querySelector("[data-quiz]");
+    const outcome = document.querySelector("[data-outcome]");
+    const previous = document.querySelector("[data-previous]");
+
+    let questions = [];
+    let index = 0;
+    let scores = {};
+    let history = [];
+
+    function savedResult() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function saveResult(result) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(result));
+      } catch {
+        /* no saved copy is survivable */
+      }
+    }
+
+    function showPrevious() {
+      const saved = savedResult();
+      const archetype = saved ? archetypes.byId(saved.id) : null;
+      if (!archetype) {
+        previous.hidden = true;
+        return;
+      }
+      previous.hidden = false;
+      previous.textContent = `Last reading: ${archetype.emoji} ${archetype.name}. Take it again whenever you've changed your mind about who you are.`;
+    }
+
+    function reset() {
+      questions = archetypes.drawQuestions(COUNT);
+      index = 0;
+      scores = {};
+      history = [];
+    }
+
+    function start() {
+      reset();
+      intro.hidden = true;
+      outcome.hidden = true;
+      quiz.hidden = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[index];
+      document.querySelector("[data-question]").textContent = q.question;
+      document.querySelector("[data-emoji]").textContent = q.emoji;
+      document.querySelector("[data-progress-text]").textContent = `${index + 1} / ${questions.length}`;
+      document.querySelector("[data-steps]").innerHTML = questions
+        .map((_, i) => `<span data-done="${i <= index}"></span>`)
+        .join("");
+
+      const answers = document.querySelector("[data-answers]");
+      answers.innerHTML = q.answers
+        .map(
+          (a) => `
+          <button class="answer" type="button" data-style="${a.style}">
+            <span>${sky.escapeHtml(a.label)}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>`
+        )
+        .join("");
+
+      answers.querySelectorAll(".answer").forEach((btn, i) => {
+        btn.addEventListener("click", () => choose(q.answers[i].style));
+      });
+
+      document.querySelector("[data-back]").hidden = index === 0;
+      quiz.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function choose(style) {
+      history.push(style);
+      scores[style] = (scores[style] || 0) + 1;
+      if (index + 1 >= questions.length) {
+        finish();
+        return;
+      }
+      index += 1;
+      renderQuestion();
+    }
+
+    function back() {
+      if (index === 0) return;
+      const last = history.pop();
+      if (last) scores[last] = Math.max(0, (scores[last] || 0) - 1);
+      index -= 1;
+      renderQuestion();
+    }
+
+    function finish() {
+      const winner = archetypes.resolve(scores);
+      saveResult({ id: winner.id, scores, at: Date.now() });
+
+      quiz.hidden = true;
+      outcome.hidden = false;
+
+      document.querySelector("[data-out-emoji]").textContent = winner.emoji;
+      document.querySelector("[data-out-name]").textContent = winner.name;
+      document.querySelector("[data-out-name-short]").textContent = winner.name;
+      document.querySelector("[data-out-tagline]").textContent = winner.tagline;
+      document.querySelector("[data-out-description]").textContent = winner.description;
+      document.querySelector("[data-out-shadow]").textContent = winner.shadow;
+      document.querySelector("[data-out-practice]").textContent = winner.practice;
+
+      const max = Math.max(1, ...archetypes.ARCHETYPES.map((a) => scores[a.id] || 0));
+      document.querySelector("[data-bars]").innerHTML = [...archetypes.ARCHETYPES]
+        .sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0))
+        .map(
+          (a) => `
+          <div class="bar-row">
+            <span class="name">${a.emoji} ${a.name}</span>
+            <span class="track"><span class="fill" style="width:${((scores[a.id] || 0) / max) * 100}%"></span></span>
+            <span class="v">${scores[a.id] || 0}</span>
+          </div>`
+        )
+        .join("");
+
+      const fit = document.querySelector("[data-fit]");
+      fit.innerHTML = winner.intentions
+        .map(
+          (intention) => `
+          <button class="fit" type="button" data-text="${sky.escapeHtml(intention.text)}" data-moment="${sky.escapeHtml(intention.moment)}">
+            <span>${winner.emoji} ${sky.escapeHtml(intention.text)}</span>
+            <span class="fit-go">Hang it →</span>
+          </button>`
+        )
+        .join("");
+
+      fit.querySelectorAll(".fit").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sky.addStar(btn.getAttribute("data-text"), btn.getAttribute("data-moment"));
+          btn.classList.add("is-hung");
+          btn.querySelector(".fit-go").textContent = "In your sky ✓";
+          const toast = document.querySelector("[data-toast]");
+          if (toast) {
+            toast.hidden = false;
+            toast.textContent = `“${btn.getAttribute("data-text")}” is hanging in your sky.`;
+          }
+        });
+      });
+
+      outcome.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.querySelector("[data-start]").addEventListener("click", start);
+    document.querySelector("[data-back]").addEventListener("click", back);
+    document.querySelector("[data-quit]").addEventListener("click", () => {
+      quiz.hidden = true;
+      intro.hidden = false;
+      showPrevious();
+      intro.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    document.querySelector("[data-retake]").addEventListener("click", start);
+
+    showPrevious();
+  </script>
+</body>
+</html>

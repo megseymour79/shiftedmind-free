@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Journal — ShiftedMind</title>
+  <meta name="description" content="Everything you have written in ShiftedMind, in one timeline — reflections, unsent words, reframes, check-ins and assessment history. Kept in this browser, exportable at any time." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/journal" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    /* Page-scoped parts for the journal: the search field, the two-step delete
+       and the small record strip. Kept here rather than in shell.css so the
+       page owns its own behaviour. */
+    .jsearch { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .jsearch .field { flex: 1 1 14rem; margin: 0; }
+    .jsearch input { width: 100%; font-size: 1rem; padding: 0.7rem 0.85rem; border-radius: 0.8rem; }
+    [data-count] { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--ink-mute); }
+    .journal-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .journal-tools .chip { font-size: 0.8rem; }
+    .chip--danger { border-color: rgba(255, 140, 140, 0.55); color: #ffd7d7; }
+    .tag--quiet { opacity: 0.72; font-style: italic; }
+    .journal-entry [data-editor] { width: 100%; min-height: 7rem; margin-top: 0.4rem; font-size: 1rem; }
+    .record-strip { margin: 1.1rem 0 0; padding: 0.8rem 0.95rem; border: 1px solid var(--line-soft); border-radius: 0.95rem; background: rgba(255, 255, 255, 0.03); }
+    .record-strip .dots { margin: 0.5rem 0 0.2rem; }
+    .record-strip p { margin: 0; }
+    .record-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap; }
+    .record-head b { font-size: 0.9rem; }
+    /* Counters sit under the search, so the page opens on the words rather
+       than on three numbers. */
+    .journal-counts { margin-top: 0.7rem; gap: 0.5rem 1rem; }
+    .journal-counts b { font-size: 1rem; }
+    .intentions-list { display: grid; gap: 0.5rem; margin-top: 0.7rem; }
+    /* The sky band at the top of the page is a film. The drawn clouds it used
+       before were so faint on a phone that the band looked empty. */
+    .jfilm { position: relative; margin: 0.9rem 0 0; border-radius: 1.1rem; overflow: hidden; aspect-ratio: 21 / 6; border: 1px solid rgba(190, 205, 255, 0.14); background: rgba(8, 12, 32, 0.6); }
+    .jfilm video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (min-width: 640px) { .jfilm { aspect-ratio: 24 / 6; } }
+    @media (max-width: 389px) { .jfilm { margin-top: 0.7rem; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head">
+      <p class="eyebrow">The journal</p>
+      <h1 class="display">Everything you wrote, in one place</h1>
+      <p class="sub">
+        Reflections, reframes, unsent words, check-ins and every assessment you have taken. Correct or delete a line here and the room it came from changes too.
+      </p>
+      <div class="jfilm" role="img" aria-label="Soft clouds of light drift across a dark sky. Nothing here is sent anywhere.">
+        <video data-jfilm-video muted loop playsinline webkit-playsinline preload="metadata" poster="/sky/film/clouds-dreamy.jpg" aria-hidden="true">
+          <source src="/sky/film/clouds-dreamy.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </header>
+
+    <p class="small" style="margin:0.7rem 0 0">
+      A backup file is the only copy you can bring back. <a href="#backup" style="color:var(--amber)">Make one now ↓</a>
+    </p>
+
+    <section class="record-strip" aria-label="Nights you showed up">
+      <div class="record-head">
+        <b data-kept-count>No nights kept yet</b>
+        <span class="small">Last 30 nights · no streak to break</span>
+      </div>
+      <div class="dots" data-dots aria-hidden="true"></div>
+      <p class="small" style="margin-top:0.3rem;color:var(--ink-mute)">A quiet record, not a score. Skip a night and nothing is lost.</p>
+    </section>
+
+    <section class="card toolbar" style="margin-top:1.2rem">
+      <div class="jsearch">
+        <div class="field">
+          <label for="jsearch" class="eyebrow" style="margin-bottom:0.35rem">Search your writing</label>
+          <input id="jsearch" type="search" data-search placeholder="A word, a name, a sentence…" autocomplete="off" />
+        </div>
+        <button class="chip" type="button" data-search-clear hidden style="align-self:flex-end;min-height:44px">Clear</button>
+      </div>
+      <p class="small" data-count role="status" aria-live="polite">0 entries</p>
+
+      <div class="stat-row journal-counts">
+        <span><b data-total>0</b> entries</span>
+        <span><b data-practices>0</b> practices</span>
+        <span><b data-reflections>0</b> reflections</span>
+      </div>
+
+      <div class="jtabs" data-filters aria-label="Which entries to show"></div>
+    </section>
+
+    <section class="card" data-empty-state style="margin-top:1.2rem">
+      <p class="eyebrow">Nothing here yet</p>
+      <h2>Your journal starts with one line</h2>
+      <p style="margin-top:0.4rem">
+        Check in on Home, keep a reflection after a practice in the calm studio, write an unsent message in the signature room, or take one of the
+        assessments. Each of those lands here automatically — no new habit to maintain.
+      </p>
+      <div class="jump">
+        <a href="/studio">Every practice →</a>
+        <a href="/signature#unsent">Unsent words →</a>
+        <a href="/assessments">Reflective assessments →</a>
+      </div>
+    </section>
+
+    <div data-list-wrap hidden>
+      <p class="note" data-empty hidden></p>
+      <div class="journal-list" data-list></div>
+    </div>
+
+    <section class="card" style="margin-top:1.6rem" aria-labelledby="intentions-title">
+      <div class="toolbar-row">
+        <div>
+          <p class="eyebrow" style="margin:0">Intentions</p>
+          <h2 id="intentions-title" style="margin:0.25rem 0 0;font-size:1.1rem">What you have hung in your sky</h2>
+        </div>
+        <a class="small" href="/dashboard">Your sky →</a>
+      </div>
+      <div class="intentions-list" data-intentions></div>
+    </section>
+
+    <details class="chapter chapter--plain" id="backup" style="margin-top:1.4rem">
+      <summary>
+        <span class="chapter-text">
+          <span class="chapter-label">Take a copy, or bring one back</span>
+          <span class="chapter-sub">Export a backup, copy a readable version, or restore a .json file</span>
+        </span>
+        <span class="chapter-cue">backup</span>
+      </summary>
+      <div style="padding:1rem">
+        <div class="filter-row" style="align-items:center;flex-wrap:wrap">
+          <span class="eyebrow" style="margin:0">Take it with you</span>
+          <div class="chips" style="margin-top:0">
+            <button class="chip" type="button" data-export-json>Export everything (.json)</button>
+            <button class="chip" type="button" data-export-text>Copy a readable copy</button>
+          </div>
+        </div>
+        <div class="filter-row" style="align-items:center;flex-wrap:wrap;margin-top:0.5rem">
+          <span class="eyebrow" style="margin:0">Bring a backup back</span>
+          <div class="chips" style="margin-top:0">
+            <label class="chip" for="jrestore" style="cursor:pointer;min-height:44px;display:inline-flex;align-items:center">Choose a .json backup…</label>
+            <input id="jrestore" type="file" accept="application/json,.json" data-restore-input class="sr-only" />
+          </div>
+        </div>
+        <div data-restore-summary hidden style="margin-top:0.7rem"></div>
+        <p class="small" data-note hidden style="margin-top:0.7rem"></p>
+      </div>
+    </details>
+
+    <div style="margin-top:1.8rem;padding-top:0.9rem;border-top:1px solid var(--line-soft);max-width:30rem">
+      <p style="margin:0;font-size:0.78rem;line-height:1.55;color:var(--ink-mute)">
+        Nothing here leaves this device — no account, no sync, no server copy. Export a backup before clearing site data: that file is the only copy you can bring back.
+      </p>
+      <p style="margin:0.45rem 0 0;font-size:0.78rem;line-height:1.55;color:var(--ink-mute)">
+        Reflection is not treatment. If something feels bigger than a journal can hold, a doctor or therapist is the right next step.
+      </p>
+    </div>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/journal.js?v=20261212T185707";
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    mount();
+
+    /* The film at the top of the page. A phone can hold autoplay back until the
+       first touch, so start it again on a timer and on the first input, and
+       leave it still when the person asked for less motion. */
+    const band = document.querySelector("[data-jfilm-video]");
+    if (band) {
+      const still =
+        (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+        document.documentElement.dataset.motion === "reduced";
+      if (!still) {
+        band.muted = true;
+        band.defaultMuted = true;
+        const start = () => {
+          const p = band.play();
+          if (p && p.catch) p.catch(() => {});
+        };
+        start();
+        const timer = setInterval(() => {
+          if (!band.paused) return clearInterval(timer);
+          start();
+        }, 1500);
+        ["pointerdown", "touchstart", "keydown", "click"].forEach((ev) => document.addEventListener(ev, start, { passive: true }));
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) start();
+        });
+      }
+    }
+
+    /* Header counts, read once from the same local profile. */
+    const s = sky.load();
+    const reflects = (s.reflections || []).length;
+    const practiceCount = (s.practices || []).length;
+    document.querySelector("[data-practices]").textContent = String(practiceCount);
+    document.querySelector("[data-reflections]").textContent = String(reflects);
+
+    /* Intentions are stars in the sky, which have never been part of the journal
+       timeline. They get their own short list rather than being mixed in. */
+    const stars = Array.isArray(s.stars) ? [...s.stars].reverse() : [];
+    const host = document.querySelector("[data-intentions]");
+    host.innerHTML = stars.length
+      ? stars
+          .map(
+            (st) => `<a class="hub-item" href="/dashboard">
+              <span class="hub-item__mark" aria-hidden="true">✦</span>
+              <div class="hub-item__body">
+                <h3>“${sky.escapeHtml(st.text)}”</h3>
+                <p>${st.moment ? sky.escapeHtml(st.moment) : "No moment chosen"} · ${new Date(st.createdAt).toLocaleDateString(undefined, {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}</p>
+                <span class="hub-item__meta">In your sky</span>
+              </div>
+              <span class="hub-item__go" aria-hidden="true">→</span>
+            </a>`
+          )
+          .join("")
+      : `<p class="small" style="margin:0">No intentions hanging yet. <a href="/dashboard" style="color:var(--amber)">Hang one on Home →</a></p>`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>The signature room — ShiftedMind</title>
+  <meta name="description" content="Perspective shifting, inner dialogue, unsent words, intention to action, a relationship reflection room and an emotional pattern explorer. All local." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/signature" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--signature">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="section-head">
+      <a class="room-back" href="/explore">← Explore</a>
+      <p class="eyebrow">Explore · the signature room</p>
+      <h1 class="display">Do something with the thought</h1>
+      <p class="sub">
+        Six tools for the part after noticing — when you want to look at something from another angle, say it without sending it, or turn a good intention into
+        a small action. Nothing here is scored, shared or uploaded. This is the writing room: nothing is timed and there is no practice to play. For a
+        body-first practice use the calm studio; for another person, Connect.
+      </p>
+      <div class="jump">
+        <a href="#perspective">Perspective</a>
+        <a href="#dialogue">Inner dialogue</a>
+        <a href="#unsent">Unsent words</a>
+        <a href="#journey">Intention</a>
+        <a href="#room">Relationship</a>
+        <a href="#patterns">Patterns</a>
+      </div>
+    </header>
+
+    <section class="card daily" data-chapter-phone="The daily perspective">
+      <p class="eyebrow">The daily perspective · rotates at midnight</p>
+      <h2 class="display h2" style="margin:0.25rem 0 0.4rem" data-daily-title>—</h2>
+      <p data-daily-body></p>
+      <p class="panel-note" style="margin-top:0.8rem"><b>Today's question.</b> <span data-daily-prompt>What happened, and what did I decide it meant?</span> One line in the journal is enough — nothing is scored.</p>
+    </section>
+
+    <section id="perspective" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">01 · The perspective shift</p>
+      <h2 class="display h2">The story arrived with the event</h2>
+      <p class="sub">Pick something that sounds familiar. Start with the first read — the one that arrives uninvited — then see what else could be true.</p>
+      <div class="chips" data-persp-chips style="margin-top:0.8rem"></div>
+      <div data-persp-body style="margin-top:1rem"></div>
+    </section>
+
+    <section id="dialogue" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">02 · The inner dialogue studio</p>
+      <h2 class="display h2">What you say to yourself, when no one is listening</h2>
+      <p class="sub">Write the sentence exactly as it appears. Then look at it the way you would look at a friend's.</p>
+      <div class="chips" data-distortions style="margin-top:0.8rem"></div>
+      <p class="note" data-distortion-note style="margin-top:0.7rem"></p>
+      <div data-dialogue>
+        <label class="instrument-label" for="thought">The thought</label>
+        <textarea class="instrument" id="thought" data-thought maxlength="400" placeholder="I always ruin these conversations."></textarea>
+        <div class="split" style="margin-top:0.6rem">
+          <div>
+            <label class="instrument-label" for="evidence">What supports it?</label>
+            <textarea class="instrument" id="evidence" data-evidence maxlength="500" placeholder="Facts only. What would a camera have seen?"></textarea>
+          </div>
+          <div>
+            <label class="instrument-label" for="against">What complicates it?</label>
+            <textarea class="instrument" id="against" data-against maxlength="500" placeholder="Times it wasn't true. Context you're leaving out."></textarea>
+          </div>
+        </div>
+        <label class="instrument-label" for="kinder">A fairer version, in your own words</label>
+        <textarea class="instrument" id="kinder" data-kinder maxlength="400" placeholder="This went badly, and I can learn from it without being a bad person."></textarea>
+        <div class="instrument-row">
+          <button class="btn btn--small" type="button" data-dialogue-save>Build the reframe</button>
+          <span class="small">Not positive thinking — accurate thinking.</span>
+        </div>
+        <div data-reframe-out hidden style="margin-top:0.9rem"></div>
+        <p class="toast" data-toast hidden></p>
+      </div>
+      <div data-dialogue-saved style="margin-top:1rem"></div>
+    </section>
+
+    <section id="unsent" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">03 · The unsent words studio</p>
+      <h2 class="display h2">Say it here instead</h2>
+      <p class="sub">
+        Write the message you wish you could send. No one receives it. There is no send button, no delivery, no copy anywhere but this browser. Sometimes the
+        point is to hear yourself say it.
+      </p>
+      <div data-unsent>
+        <label class="instrument-label" for="unsentText">What you would say if there were no consequences</label>
+        <textarea class="instrument" id="unsentText" data-unsent-text maxlength="1600" style="min-height:9rem" placeholder="Start anywhere. It doesn't have to be fair or finished."></textarea>
+        <label class="instrument-label" for="unsentNeed">What you actually need underneath it</label>
+        <input class="input" id="unsentNeed" data-unsent-need maxlength="300" placeholder="To be told I matter. To stop being the only one who asks." />
+        <label class="instrument-label" for="unsentDecision">Does this need to become a conversation?</label>
+        <select class="input" id="unsentDecision" data-unsent-decision>
+          <option value="maybe">I'm not sure yet</option>
+          <option value="yes">Yes — something needs to change</option>
+          <option value="no">No — this is for me to understand</option>
+        </select>
+        <div class="instrument-row">
+          <button class="btn btn--small" type="button" data-unsent-save>Keep it, unsent</button>
+          <span class="small">Private to this device</span>
+        </div>
+        <p class="toast" data-toast hidden></p>
+      </div>
+      <div data-unsent-list style="margin-top:1.1rem"></div>
+    </section>
+
+    <section id="journey" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">04 · Intention to action</p>
+      <h2 class="display h2">One intention, three small moves</h2>
+      <p class="sub">Not a habit tracker. A week-sized plan with room for a bad week in it.</p>
+      <div data-journey style="margin-top:0.8rem"></div>
+    </section>
+
+    <section id="room" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">05 · The relationship reflection room</p>
+      <h2 class="display h2">Eight rooms in the same house</h2>
+      <p class="sub">Open one area at a time. The prompts are the work; the text box is optional.</p>
+      <div data-room style="margin-top:0.8rem"></div>
+    </section>
+
+    <section id="patterns" class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">06 · The emotional pattern explorer</p>
+      <h2 class="display h2">A shape, not a diagnosis</h2>
+      <p class="sub">Log what was strongest, how strong, and where it happened. After a few entries you will see a pattern you can be curious about.</p>
+      <div data-patterns style="margin-top:0.8rem"></div>
+    </section>
+
+    <section class="card" style="margin-top:1.4rem">
+      <p class="eyebrow">A boundary worth stating</p>
+      <p style="margin-top:0.4rem">
+        Journaling and reflection are useful, and they are not therapy. If what comes up here feels bigger than a reflection can hold — if you cannot sleep, cannot
+        eat, feel unsafe, or keep returning to the same dark place — please tell a doctor or a therapist. In the UK, Samaritans are on 116 123, any hour. In the
+        US, call or text 988. This page will still be here.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import { mount } from "/sky/signature.js?v=20261212T185707";
+    mount();
+  </script>
+</body>
+</html>

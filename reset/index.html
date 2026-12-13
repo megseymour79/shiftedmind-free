@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e1230" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShiftedMind" />
+  <title>Reset — a practice for the next few minutes</title>
+  <meta name="description" content="Something to do in the next three minutes: settle your body, quiet your mind, or prepare for a hard moment. Every practice works offline." />
+  <meta property="og:title" content="ShiftedMind — a sky for your intentions" />
+  <meta property="og:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShiftedMind" />
+  <meta property="og:url" content="https://shiftedmindapp.pages.dev/reset" />
+  <meta property="og:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShiftedMind — a sky for your intentions" />
+  <meta name="twitter:description" content="Hang intentions for real moments in your own night sky, and keep them in view." />
+  <meta name="twitter:image" content="https://shiftedmindapp.pages.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A deep navy sky of small gold stars around the ShiftedMind wordmark." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/sky/shell.css?v=20261212T185707" />
+  <style>
+    .reset-doors { display: grid; gap: 0.7rem; }
+    @media (min-width: 640px) { .reset-doors { grid-template-columns: 1fr 1fr; } }
+    .reset-doors .door { display: flex; flex-direction: column; justify-content: space-between; }
+    .reset-doors .door p { margin-bottom: 0; }
+    .where-studio { margin-top: 1.5rem; font-size: 0.84rem; color: var(--ink-mute); }
+    .where-studio a { color: var(--amber); text-decoration: none; }
+    .where-studio a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <div class="page page--hub">
+    <header class="top" data-top></header>
+    <main id="main" tabindex="-1">
+
+    <header class="hub-intro section-head">
+      <p class="eyebrow">Reset</p>
+      <h1 class="display">Something for the next few minutes</h1>
+      <p class="sub">
+        For when the day is already happening and you need a thing to do, not a thing to read. Pick what is closest to how you feel. This room starts from
+        the moment; the calm studio starts from the practice and lets you filter by time and kind.
+      </p>
+    </header>
+
+    <section class="hub-block" aria-labelledby="reset-doors">
+      <h2 class="display h2" id="reset-doors">The two doors</h2>
+      <p class="sub">Start with the first if you have three minutes. Start with the second if you want to choose the practice yourself.</p>
+      <div class="reset-doors">
+        <a class="card door" href="/three-minute-reset">
+          <div>
+            <p class="eyebrow">Release · Shift · Anchor · 3 min</p>
+            <h3>The three-minute reset</h3>
+            <p>Put something down, change the tone you will speak in, and leave with one intention hanging in your sky.</p>
+          </div>
+          <span class="door-go">Begin →</span>
+        </a>
+        <a class="card door" href="#rooms">
+          <div>
+            <p class="eyebrow">3 rooms · 21 practices · 1–15 min</p>
+            <h3>Choose a practice</h3>
+            <p>Three rooms by what the moment is. Or open the whole library — the calm studio — and filter by time and kind.</p>
+          </div>
+          <span class="door-go">Choose →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="hub-block" id="rooms" aria-labelledby="reset-rooms">
+      <h2 class="display h2" id="reset-rooms">Three rooms</h2>
+      <p class="sub">Each one is a different kind of hard moment. Nothing inside is scored, and you can stop halfway through any of it.</p>
+      <div class="rooms-grid">
+        <a class="card room-card" href="/reset/settle">
+          <div>
+            <h3>Settle the body</h3>
+            <p class="eyebrow">8 practices · 1–10 min</p>
+            <p>When your chest is tight, your hands are busy, or the feeling is louder than the thought.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/reset/mind">
+          <div>
+            <h3>Quiet the mind</h3>
+            <p class="eyebrow">6 practices · 1–10 min</p>
+            <p>When the thinking will not stop, or you are somewhere loud and need to come back to the room.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+        <a class="card room-card" href="/reset/before-after">
+          <div>
+            <h3>Before and after</h3>
+            <p class="eyebrow">7 practices · 1–5 min</p>
+            <p>Before you walk into something hard, and for the hour after it lands.</p>
+          </div>
+          <span class="room-card__go">Open the room →</span>
+        </a>
+      </div>
+      <p class="where-studio">Every practice, with filters for time and kind → <a href="/studio">the calm studio</a></p>
+    </section>
+
+    <section class="card hub-close">
+      <p class="eyebrow">Honestly, about these</p>
+      <p style="margin-top:0.4rem">
+        These are self-help practices, not treatment. They can take the edge off a hard hour; they cannot diagnose anything or replace a clinician. If what you
+        are carrying feels bigger than a practice can hold, a doctor or therapist is the right next step.
+      </p>
+      <p class="small" style="margin-top:0.6rem">
+        Everything you write stays in this browser. <a href="mailto:shiftedmindapp@gmail.com" style="color:var(--amber)">shiftedmindapp@gmail.com</a> reaches a
+        person, not a bot.
+      </p>
+    </section>
+
+    </main>
+
+    <footer class="foot" data-foot></footer>
+  </div>
+
+  <script type="module">
+    import * as sky from "/sky/app.js?v=20261212T185707";
+    sky.mountChrome("/reset");
+    sky.mountFooter();
+  </script>
+</body>
+</html>
