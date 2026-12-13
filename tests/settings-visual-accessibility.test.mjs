@@ -26,8 +26,7 @@ test("reduced-motion control explains that it pauses moving visual scenes", () =
 });
 
 test("Settings name and privacy actions use the same accessible ghost-button treatment", () => {
-  assert.match(ui, /data-save-name/);
-  assert.match(ui, /data-signout/);
+  assert.match(ui, /href="\/dashboard#account"/);
   assert.match(ui, /href="\/privacy"/);
   assert.match(css, /\.settings-row \.btn--ghost/);
 });
