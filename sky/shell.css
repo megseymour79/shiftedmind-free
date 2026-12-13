@@ -2107,7 +2107,8 @@ html[data-motion="reduced"] .g-hold-fill { transition: none; }
 html[data-motion="reduced"] .pv-frame::after,
 html[data-motion="reduced"] .pv-tap-ring { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .pv-frame::after, .pv-tap-ring { animation: none; }
+  html:not([data-motion="full"]) .pv-frame::after,
+  html:not([data-motion="full"]) .pv-tap-ring { animation: none; }
 }
 /* Pressing the window tilts it a hair and brightens the rim, so a tap has a
    body before the practice starts. */
@@ -2168,7 +2169,7 @@ html[data-motion="reduced"] .pv-img,
 html[data-motion="reduced"] .pv:nth-of-type(2n) .pv-img,
 html[data-motion="reduced"] .pv:nth-of-type(3n) .pv-img { animation: none; translate: none; rotate: none; scale: none; }
 @media (prefers-reduced-motion: reduce) {
-  .pv-img { animation: none; translate: none; rotate: none; scale: none; }
+  html:not([data-motion="full"]) .pv-img { animation: none; translate: none; rotate: none; scale: none; }
 }
 /* The picture carries the practice at rest. The dot that keeps time only
    appears once the practice has started, so nothing sits on the painting
@@ -2288,7 +2289,7 @@ html[data-motion="reduced"] .pv-film { opacity: 0.9; }
 }
 html[data-motion="reduced"] .gv-film { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .gv-film { animation: none; }
+  html:not([data-motion="full"]) .gv-film { animation: none; }
 }
 /* The canvas is a clear layer: it carries only the touch light, so the film
    below it stays whole and uncovered. */
@@ -2363,7 +2364,7 @@ html[data-motion="reduced"] .pv-has-gv:active .gv-film {
 }
 html[data-motion="reduced"] .pv:not(.pv-has-film) .pv-sky-art { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .pv:not(.pv-has-film) .pv-sky-art { animation: none; }
+  html:not([data-motion="full"]) .pv:not(.pv-has-film) .pv-sky-art { animation: none; }
 }
 /* The step ring on a filmed practice. It does not swell with the breath; it
    only says which instruction of the practice is in the voice right now. */
@@ -2400,7 +2401,8 @@ html[data-motion="reduced"] .pv:not(.pv-has-film) .pv-sky-art { animation: none;
 @keyframes skDriftA { from { translate: -3.5px 2px; } to { translate: 3.5px -2.5px; } }
 @keyframes skDriftB { from { translate: 3px 2.5px; } to { translate: -3px -2px; } }
 html[data-motion="reduced"] .pv-sky-art * { animation: none; }
-@media (prefers-reduced-motion: reduce) { .pv-sky-art * { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .pv-sky-art * { animation: none; } }
 .pv svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 /* A dark halo under every line and dot. The paintings run from near-black to
    cream, and several practices are drawn over gold-on-gold watercolour; a
@@ -4608,7 +4610,7 @@ html[data-motion="reduced"] .pv svg .pv-hold-on { animation: none; opacity: 0.9;
   50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bm-zone { transition: none; animation: none !important; }
+  html:not([data-motion="full"]) .bm-zone { transition: none; animation: none !important; }
 }
 .bm-cap { margin: 0.35rem 0 0; text-align: center; font-size: 0.76rem; line-height: 1.45; color: var(--ink-mute); }
 .bm-stage {
@@ -4949,7 +4951,9 @@ html[data-motion="reduced"] *::after {
   transition-duration: 0.001ms !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
 /* ---------- header layout ---------- */

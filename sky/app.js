@@ -3,7 +3,7 @@
    plain DOM: no framework, no third-party script, nothing sent anywhere. */
 
 import { mountScenes } from "./motionlib.js?v=20261212T185707";
-import { mountCelestial } from "./celestial.js?v=20261212T185707";
+import { mountCelestial } from "./celestial.js?v=20261213Tmotionfix";
 
 export const KEY = "shiftedmind.free.v2";
 
