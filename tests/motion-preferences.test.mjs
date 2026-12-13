@@ -2,12 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
-const celestial = await readFile(new URL("../sky/celestial.js", import.meta.url), "utf8");
-const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+const [css, celestial, app, content, motion, studio, studioPage] = await Promise.all([
+  read("../sky/shell.css"),
+  read("../sky/celestial.js"),
+  read("../sky/app.js"),
+  read("../sky/content.js"),
+  read("../sky/motion.js"),
+  read("../sky/studio.js"),
+  read("../studio/index.html"),
+]);
 
 function mediaBlocks(source) {
-  const marker = /@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)\\s*\\{/g;
+  const marker = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{/g;
   const blocks = [];
   let match;
   while ((match = marker.exec(source))) {
@@ -17,25 +24,55 @@ function mediaBlocks(source) {
       if (source[i] === "{") depth++;
       else if (source[i] === "}") depth--;
     }
+    assert.equal(depth, 0, "reduced-motion media block must close");
     blocks.push(source.slice(marker.lastIndex, i - 1));
     marker.lastIndex = i;
   }
   return blocks;
 }
 
+function objectKeys(source, start, end) {
+  const sectionStart = source.indexOf(start);
+  assert.notEqual(sectionStart, -1, `missing section: ${start}`);
+  const sectionEnd = source.indexOf(end, sectionStart);
+  assert.notEqual(sectionEnd, -1, `missing section end: ${end}`);
+  return [...source.slice(sectionStart, sectionEnd).matchAll(/^\s{2}["']?([a-z0-9-]+)["']?\s*:/gm)].map((m) => m[1]);
+}
+
 test("OS reduced-motion CSS defers to an explicit full-motion app choice", () => {
   const blocks = mediaBlocks(css);
   assert.equal(blocks.length, 7);
   for (const block of blocks) {
-    assert.match(block, /html:not\\(\\[data-motion="full"\\]\\)/);
+    assert.match(block, /html:not\(\[data-motion="full"\]\)/);
   }
 });
 
-test("canvas honors both explicit motion choices before consulting the OS", () => {
-  assert.match(celestial, /if \\(preference === "reduced"\\) return true;/);
-  assert.match(celestial, /if \\(preference === "full"\\) return false;/);
+test("canvas honors explicit app motion choices before consulting the OS", () => {
+  assert.match(celestial, /if \(preference === "reduced"\) return true;/);
+  assert.match(celestial, /if \(preference === "full"\) return false;/);
 });
 
-test("the updated canvas module has a cache-busted import", () => {
-  assert.match(app, /celestial\\.js\\?v=20261213Tmotionfix/);
+test("the canvas module import is cache-busted after the motion fix", () => {
+  assert.match(app, /celestial\.js\?v=20261213Tmotionfix/);
+});
+
+test("every exercise has a dedicated guide or a paced-breathing guide", () => {
+  const exerciseIds = [...content.matchAll(/ex\(\s*"([^"]+)"/g)].map((m) => m[1]);
+  const guideIds = objectKeys(motion, "const GUIDES = {", "\n};");
+  const breathIds = objectKeys(content, "export const BREATHS = {", "\n};");
+  assert.equal(exerciseIds.length, 34);
+  for (const id of exerciseIds) {
+    assert.ok(guideIds.includes(id) || breathIds.includes(id), `No visual guide registered for ${id}`);
+  }
+});
+
+test("quick-start search phrases match the real practice catalog", () => {
+  const choices = [...studioPage.matchAll(/data-quick-search="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(choices.length, 5);
+  const searchableCatalog = content.toLowerCase();
+  for (const phrase of choices) {
+    assert.ok(searchableCatalog.includes(phrase), `Quick-start phrase does not match catalog text: ${phrase}`);
+  }
+  assert.match(studio, /querySelectorAll\("\[data-quick-search\]"\)/);
+  assert.match(studio, /state\.cat = "all";[\s\S]*state\.max = 0;/);
 });
