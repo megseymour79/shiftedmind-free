@@ -41,13 +41,23 @@ let index = 0;
 let tone = null;
 let tick = null;
 let left = TOTAL;
+let breathScene = null;
+let releaseScene = null;
 
 export function mount() {
   sky.mountChrome("/three-minute-reset");
   sky.mountFooter();
+  const scenes = [...document.querySelectorAll("[data-motion-scene]")].map((el) => el._motionScene).filter(Boolean);
+  releaseScene = scenes.find((scene) => scene.el.dataset.motionScene === "release") || null;
+  breathScene = scenes.find((scene) => scene.el.dataset.motionScene === "wave") || null;
+  const loadField = document.querySelector("[data-load]");
+  loadField?.addEventListener("input", () => releaseScene?.setProgress(Math.min(1, loadField.value.trim().length / 90)));
 
   document.querySelectorAll("[data-next]").forEach((b) =>
-    b.addEventListener("click", () => go(index + 1))
+    b.addEventListener("click", () => {
+      if (index === 0) releaseScene?.setProgress(1);
+      go(index + 1);
+    })
   );
   document.querySelectorAll("[data-back]").forEach((b) =>
     b.addEventListener("click", () => go(index - 1))
@@ -78,6 +88,7 @@ export function mount() {
       } chosen. Press Begin 30 seconds when you are ready.`;
       stopBreath();
       left = TOTAL;
+      breathScene?.setLevel(0);
       paintBreath();
     })
   );
@@ -190,6 +201,7 @@ function startBreath() {
     phase = i;
     phaseLeft = phases[i].seconds;
     phaseEl.textContent = phases[i].label;
+    breathScene?.setLevel(phase === 0 ? 1 : 0);
     speak(phases[i].label, { delay: 0, immediate: true });
   };
   /* The first line is spoken inside the tap, which is what lets a phone hear
@@ -213,6 +225,7 @@ function stopBreath() {
   if (tick) clearInterval(tick);
   tick = null;
   stopVoice();
+  breathScene?.setLevel(0);
   const start = document.querySelector("[data-breath]");
   const stop = document.querySelector("[data-breath-stop]");
   if (start) start.hidden = false;
@@ -227,5 +240,6 @@ export function dispose() {
   left = TOTAL;
   index = 0;
   tone = null;
+  breathScene?.setLevel(0);
   stopVoice();
 }
