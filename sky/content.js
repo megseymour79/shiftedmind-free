@@ -76,7 +76,7 @@ export const EXERCISES = [
     "When you are winding down, or when your heart is still going after an argument.",
     [
       "Inhale through the nose for a comfortable four counts.",
-      "Exhale for six, then eight, without forcing. If eight is too long, stay at six.",
+      "Exhale for eight, without forcing. If eight is too long, shorten it to a comfortable count.",
       "Keep the inhale quiet and the exhale smooth, like fogging a window.",
       "Continue for about three minutes, then let your breath find its own rhythm.",
     ],
@@ -94,7 +94,7 @@ export const EXERCISES = [
       "Rest the tip of your tongue behind your top front teeth.",
       "Exhale completely through the mouth.",
       "Inhale through the nose for four.",
-      "Hold for seven — shortened to five if seven feels strained.",
+      "Hold gently for seven. If the hold feels strained, stop the pattern and return to comfortable, uncounted breathing.",
       "Exhale through the mouth for eight. Four rounds, then rest.",
     ],
     "Which part of the cycle was hardest to allow?",
