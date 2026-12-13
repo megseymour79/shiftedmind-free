@@ -17,3 +17,11 @@ test("every page mount requests the repaired stylesheet under a fresh URL", asyn
   assert.match(app, /SHELL_STYLE_VERSION = "20261213Treducedmotion"/);
   assert.match(app, /refreshShellStylesheet\(\);/);
 });
+
+
+test("studio chips and quiet actions keep readable text in every state on iOS", () => {
+  assert.match(css, /\.chip\\[aria-pressed="true"\\][^{]*\\{[^}]*color:\\s*(?:var\\(--gold-pale\\)|#(?:fbf8f1|ffeccb))/s);
+  assert.match(css, /\.chip:not\\(\\[aria-pressed="true"\\]\\)[^{]*\\{[^}]*color:\\s*(?:var\\(--ink(?:-soft|-mute)?\\)|#fbf8f1)/s);
+  assert.match(css, /button\\.btn--quiet[^{}]*\\{[^}]*color:\\s*(?:var\\(--ink(?:-soft|-mute)?\\)|#fbf8f1)/s);
+  assert.match(css, /-webkit-text-fill-color:\\s*currentColor/);
+});
