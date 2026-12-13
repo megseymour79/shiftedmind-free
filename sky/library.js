@@ -711,7 +711,11 @@ export function currentWeek(date = new Date()) {
   const offset = (d.getDay() + 6) % 7;
   const monday = new Date(d.getTime() - offset * DAY);
   const sunday = new Date(monday.getTime() + 6 * DAY);
-  const jan1 = new Date(date.getFullYear(), 0, 1);
+  /* Anchor the theme to the Monday's year, not the date's year. Otherwise
+     a single Monday–Sunday week that crosses New Year's Day can change themes
+     depending on which day is used to calculate it. */
+  const weekYear = monday.getFullYear();
+  const jan1 = new Date(weekYear, 0, 1);
   const weekNo = Math.floor((monday - jan1) / (7 * DAY));
   const index = ((weekNo % WEEKS.length) + WEEKS.length) % WEEKS.length;
   const fmt = (x) => x.toLocaleDateString(undefined, { month: "short", day: "numeric" });
@@ -721,7 +725,7 @@ export function currentWeek(date = new Date()) {
     weekNo,
     index,
     module: WEEKS[index],
-    label: `${fmt(monday)} – ${fmt(sunday)}`,
+    label: `${fmt(monday)}${monday.getFullYear() !== sunday.getFullYear() ? `, ${monday.getFullYear()}` : ""} – ${fmt(sunday)}${monday.getFullYear() !== sunday.getFullYear() ? `, ${sunday.getFullYear()}` : ""}`,
   };
 }
 
