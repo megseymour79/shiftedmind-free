@@ -916,7 +916,7 @@ export function visualMarkup(id) {
     <span class="pv-name">${esc(guide.name)}</span>
     ${gv ? interactiveHint(id) : ""}
     <span class="pv-steps" aria-hidden="true">${names.map((_, i) => `<i class="pv-step" data-i="${i}"></i>`).join("")}</span>
-    <span class="pv-note">Motion is off in Settings. The drawing still moves one step at a time with the words.</span>
+    <span class="pv-note">The light follows this practice: notice, make space, and choose your next step.</span>
   </button>`;
 }
 
