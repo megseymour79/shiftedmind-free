@@ -236,21 +236,63 @@ export function mountInteractive(orb) {
 
   let raf = 0;
   let last = performance.now();
+  const motionRoot = document.documentElement;
+  const reducedMotion = () => {
+    /* An explicit app choice wins over the operating-system preference. */
+    const preference = motionRoot.dataset.motion;
+    if (preference === "reduced") return true;
+    if (preference === "full") return false;
+    return Boolean(motionQuery && motionQuery.matches);
+  };
 
+  const paintStill = () => paintTouch(ctx, w, h, ripples, ptr, 0, 0, false);
   const tick = (now) => {
+    raf = 0;
+    if (document.hidden || reducedMotion()) {
+      paintStill();
+      return;
+    }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const reduced = Boolean(
-      document.documentElement.dataset.motion === "reduced" || (motionQuery && motionQuery.matches)
-    );
-    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, !reduced);
+    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, true);
     raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  const stopFrame = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  const syncFrame = () => {
+    if (document.hidden || reducedMotion()) {
+      stopFrame();
+      paintStill();
+      return;
+    }
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  const onVisibility = () => syncFrame();
+  const onMotionChange = () => syncFrame();
+  const motionObserver = new MutationObserver(onMotionChange);
+  motionObserver.observe(motionRoot, { attributes: true, attributeFilter: ["data-motion"] });
+  document.addEventListener("visibilitychange", onVisibility);
+  if (motionQuery) {
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+  }
+  paintStill();
+  syncFrame();
 
   live = {
     stop() {
-      cancelAnimationFrame(raf);
+      stopFrame();
+      motionObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (motionQuery) {
+        if (motionQuery.removeEventListener) motionQuery.removeEventListener("change", onMotionChange);
+        else if (motionQuery.removeListener) motionQuery.removeListener(onMotionChange);
+      }
       ro.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
