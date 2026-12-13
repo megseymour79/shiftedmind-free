@@ -6104,3 +6104,30 @@ a.chip:focus-visible {
 button, a.btn, a.chip, [role="button"] {
   -webkit-tap-highlight-color: rgba(255, 220, 160, 0.22);
 }
+
+
+/* ---------------- reliable page transitions ----------------
+   The app uses ordinary multi-page links, so transitions must animate the
+   document leaving as well as the document arriving. Keep them brief and
+   restrained; no zoom, blur or large movement. */
+body.sm-page-enter {
+  animation: smPageEnter 240ms cubic-bezier(.2,.7,.25,1) both;
+}
+body.sm-page-leave {
+  animation: smPageLeave 180ms ease-in both;
+  pointer-events: none;
+}
+@keyframes smPageEnter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes smPageLeave {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 0 -5px; }
+}
+html[data-motion="reduced"] body.sm-page-enter,
+html[data-motion="reduced"] body.sm-page-leave,
+@media (prefers-reduced-motion: reduce) {
+  body.sm-page-enter,
+  body.sm-page-leave { animation: none !important; }
+}
