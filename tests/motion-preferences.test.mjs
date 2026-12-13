@@ -159,8 +159,8 @@ test("three-minute reset uses purposeful release and breath-synced visuals witho
   assert.match(resetPage, /data-motion-controls="off"/);
   assert.match(scenes, /release\(ctx, w, h, s\)/);
   assert.match(scenes, /wave\(ctx, w, h, s\)/);
-  assert.match(reset, /breathScene\.setLevel\(.*\)/);
-  assert.match(reset, /breathScene\.setLevel\(phase === 0 \? 1 : 0\)/);
+  assert.match(reset, /breathScene\?\.setLevel\(.*\)/);
+  assert.match(reset, /breathScene\?\.setLevel\(phase === 0 \? 1 : 0\)/);
   assert.doesNotMatch(resetPage, /data-motion-scene="bloom"/);
   assert.doesNotMatch(resetPage, /data-motion-scene="pathway"/);
 });
