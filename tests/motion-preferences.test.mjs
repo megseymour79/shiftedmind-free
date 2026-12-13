@@ -118,3 +118,11 @@ test("closing or replacing a guided practice disconnects its film observer", asy
   assert.match(motion, /filmObserver = new IntersectionObserver/);
   assert.match(motion, /export function releaseGuide\(\) \{[\s\S]*?filmObserver\.disconnect\(\)[\s\S]*?filmObserver = null/);
 });
+
+
+test("weekly Zodiac theme stays anchored to the Monday when a week crosses New Year", async () => {
+  const library = await read("../sky/library.js");
+  assert.match(library, /const weekYear = monday\.getFullYear\(\)/);
+  assert.match(library, /new Date\(weekYear, 0, 1\)/);
+  assert.match(library, /monday\.getFullYear\(\) !== sunday\.getFullYear\(\)/);
+});
