@@ -717,8 +717,26 @@ export function mountUi() {
       return null;
     }
     const state = data && data.state ? data.state : data;
-    if (!state || typeof state !== "object") return null;
-    if (state.version !== 2 || !Array.isArray(state.stars)) return null;
+    const record = (value) => !!value && typeof value === "object" && !Array.isArray(value);
+    if (!record(state) || state.version !== 2) return null;
+
+    /* Settings restore replaces the whole local save, so validate the same
+       nested shapes that the journal relies on before offering that action. */
+    const arrays = [
+      "stars", "kept", "favorites", "reflections", "practices", "interests",
+      "persp", "dialogue", "unsent", "checkins", "worksheets",
+    ];
+    if (!Array.isArray(state.stars) || arrays.some((key) => key in state && !Array.isArray(state[key]))) return null;
+    const records = ["social", "results", "room", "assessmentHistory"];
+    if (records.some((key) => key in state && !record(state[key]))) return null;
+    if ("profile" in state && state.profile !== null && !record(state.profile)) return null;
+    if ("focused" in state && state.focused !== null && typeof state.focused !== "string") return null;
+    if ("sign" in state && state.sign !== null && typeof state.sign !== "string") return null;
+    for (const key of ["weeklyIntent", "plan"]) {
+      if (key in state && state[key] !== null && !record(state[key])) return null;
+    }
+    if ("room" in state && Object.values(state.room).some((value) => !record(value))) return null;
+    if ("assessmentHistory" in state && Object.values(state.assessmentHistory).some((value) => !Array.isArray(value))) return null;
     return state;
   };
 
@@ -762,6 +780,11 @@ export function mountUi() {
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    if (Number(file.size) > 10 * 1024 * 1024) {
+      say("That backup is larger than 10 MB. Nothing on this device changed.", true);
+      fileInput.value = "";
+      return;
+    }
     let text = "";
     try {
       text = await file.text();
