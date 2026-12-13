@@ -101,7 +101,7 @@ async function networkFirstCode(request) {
   }
 }
 
-async function cacheFirst(request) {
+async function cacheFirst(request, event) {
   const cache = await caches.open(CACHE);
   const hit = await cache.match(request, { ignoreSearch: true });
   const refresh = fetch(request)
@@ -110,6 +110,8 @@ async function cacheFirst(request) {
       return response;
     })
     .catch(() => null);
+  /* Keep the background refresh alive after returning a cached asset. */
+  event.waitUntil(refresh);
   if (hit) {
     refresh;
     return hit;
@@ -138,6 +140,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (/\.(svg|png|jpe?g|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(cacheFirst(request));
+    event.respondWith(cacheFirst(request, event));
   }
 });
