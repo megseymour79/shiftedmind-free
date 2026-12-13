@@ -19,6 +19,6 @@ test("Journal cloud film follows the app motion choice rather than overriding it
 
 test("Journal cloud film remains paused when reduced motion is explicitly enabled", () => {
   assert.match(journal, /document.documentElement.dataset.motion !== "reduced"/);
-  assert.match(journal, /if (!shouldMove()) {s*band.pause()/);
+  assert.ok(journal.includes("if (!shouldMove()) {\n          band.pause();"));
   assert.match(journal, /new MutationObserver(syncBanner)/);
 });
