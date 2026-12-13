@@ -10,5 +10,6 @@ test("mobile navigation drawer traps keyboard focus and restores its opener", as
   assert.match(app, /e\.key !== "Tab"/);
   assert.match(app, /e\.shiftKey && \(document\.activeElement === first/);
   assert.match(app, /document\.activeElement === last/);
+  assert.match(app, /data-search-open aria-label="Search rooms and tools" aria-expanded="false" aria-controls="appDrawer"/);
   assert.match(app, /setOpen\(false\)/);
 });
