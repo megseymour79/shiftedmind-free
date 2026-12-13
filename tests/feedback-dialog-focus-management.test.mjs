@@ -9,7 +9,7 @@ test("feedback dialog traps keyboard focus and closes on Escape", () => {
   assert.match(feedback, /if \(event\.key === "Escape"\)/);
   assert.match(feedback, /if \(sheet\.hidden\) return/);
   assert.match(feedback, /if \(event\.key !== "Tab"\) return/);
-  assert.match(feedback, /button, a\\[href\\], input:not/);
+  assert.match(feedback, /button, a\[href\], input:not/);
   assert.match(feedback, /event\.shiftKey && document\.activeElement === first/);
   assert.match(feedback, /!event\.shiftKey && document\.activeElement === last/);
   assert.match(feedback, /first\.focus\(\)/);
