@@ -515,7 +515,15 @@ export const EXERCISES = [
       "Send only the second one, or wait an hour if you can.",
     ],
     "What did the first draft want that the second one did not need?",
-    "ember"
+    "ember",
+    [
+      { text: "Pause before touching the reply. Read the message once, then put the phone down for a moment.", seconds: 15, cue: "The pause is part of the exercise. You do not have to answer now." },
+      { text: "Name the feeling and the need underneath the first reaction.", seconds: 15, ask: { kind: "text", key: "feeling", label: "What am I feeling, and what do I need?", placeholder: "I feel dismissed. I need to know this matters…", maxlength: 300 }, cue: "Use your own words. A short phrase is enough." },
+      { text: "Write the reply you want to send. Do not send it.", seconds: 20, ask: { kind: "text", key: "firstDraft", label: "First draft — write it as it comes", placeholder: "Write the reply you are tempted to send…", maxlength: 1200 }, cue: "This is a private draft. Nothing here sends a message." },
+      { text: "Rewrite it with one less accusation and one clearer request.", seconds: 20, ask: { kind: "text", key: "revisedDraft", label: "Second draft — what you actually want to say", placeholder: "When… I felt… What I would like is…", maxlength: 1200 }, cue: "Keep the truth. Change the part that makes it harder to hear." },
+      { text: "Choose what happens next. Sending is optional; waiting is a valid choice.", seconds: 10, ask: { kind: "pick", key: "nextChoice", label: "What feels like the wisest next step?", options: ["Wait and reread later", "Talk in person", "Send the revised message", "Do not send anything"] }, cue: "You remain in charge. The exercise will not send anything for you." },
+    ],
+    "Keep the revised draft here, or copy it only when you decide you are ready."
   ),
   ex(
     "overthinking-pause",
