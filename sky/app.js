@@ -383,7 +383,7 @@ export function mountChrome(active) {
     .catch(() => {});
 
   /* Global chrome: the reset switcher and the motion/storage corners. */
-  import("./ui.js?v=20261212T185707")
+  import("./ui.js?v=20261213T090000")
     .then((ui) => ui.mountUi())
     .catch(() => {});
 

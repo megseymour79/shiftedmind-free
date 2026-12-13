@@ -106,13 +106,18 @@ function mountMotionHint() {
   );
 }
 
-/* The app's own switch is the only authority. Phones ship with reduce-motion
-   settings on far more often than people realise, and inheriting one silently
-   turned the dive, the sparkles and the drifting sky off for anyone who had
-   never touched this app's settings at all — which read as "broken", not
-   "calm". Anyone who wants the quiet version can say so here, once. */
+/* Respect the device's accessibility preference unless the person has
+   explicitly chosen a setting inside ShiftedMind. An explicit app choice wins:
+   "full" remains full, and "reduced" remains reduced across every room. */
 export function motionValue() {
-  return stored() === "reduced" ? "reduced" : "full";
+  const preference = stored();
+  if (preference === "reduced") return "reduced";
+  if (preference === "full") return "full";
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
+  } catch {
+    return "full";
+  }
 }
 
 export function applyMotion(value) {
@@ -457,6 +462,16 @@ function calmArrival() {
 
 export function mountUi() {
   if (document.querySelector(".ui-tools")) return;
+  const systemMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (systemMotion) {
+    const syncSystemPreference = () => {
+      if (stored() !== null) return;
+      applyMotion(systemMotion.matches ? "reduced" : "full");
+      syncMotionChips();
+    };
+    if (systemMotion.addEventListener) systemMotion.addEventListener("change", syncSystemPreference);
+    else if (systemMotion.addListener) systemMotion.addListener(syncSystemPreference);
+  }
   applyMotion(motionValue());
   mountTapStars();
   mountDive();

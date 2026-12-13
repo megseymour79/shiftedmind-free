@@ -186,31 +186,50 @@
     import * as sky from "/sky/app.js?v=20261212T185707";
     mount();
 
-    /* The film at the top of the page. A phone can hold autoplay back until the
-       first touch, so start it again on a timer and on the first input, and
-       leave it still when the person asked for less motion. */
+    /* The banner should move only when it is visible, the tab is active,
+       and the person has not asked for reduced motion. Avoid a permanent retry
+       timer: iOS can retry after a gesture, on visibility, or when it scrolls
+       into view, without waking the page every 1.5 seconds. */
     const band = document.querySelector("[data-jfilm-video]");
     if (band) {
-      const still =
-        (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
-        document.documentElement.dataset.motion === "reduced";
-      if (!still) {
+      const mediaPreference = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      let inView = true;
+      let observer = null;
+      const shouldMove = () =>
+        document.visibilityState !== "hidden" &&
+        document.documentElement.dataset.motion !== "reduced" &&
+        !(mediaPreference && mediaPreference.matches) &&
+        inView;
+      const syncBanner = () => {
+        if (!shouldMove()) {
+          band.pause();
+          return;
+        }
         band.muted = true;
         band.defaultMuted = true;
-        const start = () => {
-          const p = band.play();
-          if (p && p.catch) p.catch(() => {});
-        };
-        start();
-        const timer = setInterval(() => {
-          if (!band.paused) return clearInterval(timer);
-          start();
-        }, 1500);
-        ["pointerdown", "touchstart", "keydown", "click"].forEach((ev) => document.addEventListener(ev, start, { passive: true }));
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) start();
-        });
+        const play = band.play();
+        if (play && typeof play.catch === "function") play.catch(() => {});
+      };
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver((entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          syncBanner();
+        }, { threshold: 0.05 });
+        observer.observe(band);
       }
+      document.addEventListener("visibilitychange", syncBanner);
+      ["pointerdown", "touchstart", "keydown"].forEach((eventName) =>
+        document.addEventListener(eventName, syncBanner, { passive: true, once: true })
+      );
+      if (mediaPreference) {
+        if (mediaPreference.addEventListener) mediaPreference.addEventListener("change", syncBanner);
+        else if (mediaPreference.addListener) mediaPreference.addListener(syncBanner);
+      }
+      new MutationObserver(syncBanner).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-motion"],
+      });
+      syncBanner();
     }
 
     /* Header counts, read once from the same local profile. */
