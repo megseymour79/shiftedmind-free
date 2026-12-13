@@ -14,23 +14,23 @@
 export const INTERACTIVE = {
   "ninety-second-reset": {
     mode: "reset",
-    hint: "Touch the picture and the light answers.",
+    hint: "Optional: touch the image to make a light ripple. Keep following the step below; touch does not change your step or timer.",
   },
   "thought-observation": {
     mode: "observatory",
-    hint: "Touch the picture and the light answers.",
+    hint: "Optional: touch a passing light to notice it, then let it move on. Touch does not change your step or timer.",
   },
   "emotional-acceptance": {
     mode: "atmosphere",
-    hint: "Glide a finger over the picture.",
+    hint: "Optional: glide a finger across the image and watch the light soften. You can also simply follow the words; touch does not change your step or timer.",
   },
   rumination: {
     mode: "pattern",
-    hint: "Tap the picture to see the light move.",
+    hint: "Optional: tap the image to see the loop open into a path. Follow the exercise steps; touch does not change your step or timer.",
   },
   "pre-conversation": {
     mode: "conversation",
-    hint: "Drag a finger across the picture.",
+    hint: "Optional: trace between the two lights. The image is a visual aid; touch does not change your step or timer.",
   },
 };
 
