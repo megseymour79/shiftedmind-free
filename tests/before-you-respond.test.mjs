@@ -14,6 +14,6 @@ test("Before you respond includes a guided, user-written first draft and rewrite
   assert.match(exercise, /key: "revisedDraft"/);
   assert.match(exercise, /key: "feeling"/);
   assert.match(exercise, /key: "nextChoice"/);
-  assert.match(exercise, /guided/);
+  assert.match(exercise, /ask: \{ kind: "pick"/);
   assert.match(exercise, /seconds:/);
 });
