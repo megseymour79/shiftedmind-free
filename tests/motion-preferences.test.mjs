@@ -91,7 +91,7 @@ test("fresh page entry reasserts top scroll after layout without overriding hash
 });
 
 
-test("journal backup restore rejects malformed state shapes before offering merge or replace", () => {
+test("journal backup restore rejects malformed state shapes before offering merge or replace", async () => {
   const journal = await read("../sky/journal.js");
   assert.match(journal, /function plainRecord\(value\)/);
   assert.match(journal, /arrays\.some\(\(key\) => key in candidate && !Array\.isArray\(candidate\[key\]\)\)/);
