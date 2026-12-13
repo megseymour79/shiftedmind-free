@@ -37,6 +37,7 @@ function syncMotionChips() {
   const reduced = motionValue() === "reduced";
   document.querySelectorAll("[data-motion]").forEach((el) => {
     el.setAttribute("aria-pressed", String(reduced));
+    el.setAttribute("aria-label", reduced ? "Turn off reduced motion" : "Turn on reduced motion");
   });
   document.querySelectorAll("[data-motion-label]").forEach((el) => {
     el.textContent = reduced ? "On" : "Off";
