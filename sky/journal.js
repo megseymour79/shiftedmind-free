@@ -365,14 +365,42 @@ function mergeInto(base, extra, depth = 0) {
   return added;
 }
 
+function plainRecord(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+/* A version number alone is not enough: malformed fields can make the journal
+   crash later when it treats a value as a list or record. Missing fields stay
+   valid for older version-2 backups; present fields must have the right shape. */
 function readPayload(payload) {
   const candidate = payload && payload.state ? payload.state : payload;
-  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return null;
-  if (candidate.version !== 2) return null;
+  if (!plainRecord(candidate) || candidate.version !== 2) return null;
+
+  const arrays = [
+    "stars", "kept", "favorites", "reflections", "practices", "interests",
+    "persp", "dialogue", "unsent", "checkins", "worksheets",
+  ];
+  if (arrays.some((key) => key in candidate && !Array.isArray(candidate[key]))) return null;
+
+  const records = ["social", "results", "room", "assessmentHistory"];
+  if (records.some((key) => key in candidate && !plainRecord(candidate[key]))) return null;
+
+  if ("profile" in candidate && candidate.profile !== null && !plainRecord(candidate.profile)) return null;
+  if ("focused" in candidate && candidate.focused !== null && typeof candidate.focused !== "string") return null;
+  if ("sign" in candidate && candidate.sign !== null && typeof candidate.sign !== "string") return null;
+  for (const key of ["weeklyIntent", "plan"]) {
+    if (key in candidate && candidate[key] !== null && !plainRecord(candidate[key])) return null;
+  }
+  if ("room" in candidate && Object.values(candidate.room).some((value) => !plainRecord(value))) return null;
+  if ("assessmentHistory" in candidate && Object.values(candidate.assessmentHistory).some((value) => !Array.isArray(value))) return null;
   return candidate;
 }
 
 async function chooseFile(file) {
+  if (Number(file && file.size) > 10 * 1024 * 1024) {
+    note("That backup is larger than 10 MB. Nothing was changed.");
+    return;
+  }
   let payload;
   try {
     payload = JSON.parse(await file.text());
