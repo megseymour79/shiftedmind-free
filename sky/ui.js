@@ -462,16 +462,8 @@ function calmArrival() {
 
 export function mountUi() {
   if (document.querySelector(".ui-tools")) return;
-  const systemMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  if (systemMotion) {
-    const syncSystemPreference = () => {
-      if (stored() !== null) return;
-      applyMotion(systemMotion.matches ? "reduced" : "full");
-      syncMotionChips();
-    };
-    if (systemMotion.addEventListener) systemMotion.addEventListener("change", syncSystemPreference);
-    else if (systemMotion.addListener) systemMotion.addListener(syncSystemPreference);
-  }
+  /* app.js sets the preference synchronously before any canvas mounts. This
+     second application keeps dynamically mounted controls in sync. */
   applyMotion(motionValue());
   mountTapStars();
   mountDive();
@@ -556,7 +548,7 @@ export function mountUi() {
       <div class="settings-row">
         <div>
           <b>Reduce motion</b>
-          <small>Keeps taps still and softens the change between pages. When off, the sky plays in full.</small>
+          <small>Starts on by default. Turn it off to enable the animated sky, practice illustrations and page transitions.</small>
         </div>
         <button class="chip" type="button" data-motion aria-pressed="false"><span data-motion-label>Off</span></button>
       </div>
