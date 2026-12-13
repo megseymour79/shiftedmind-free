@@ -746,6 +746,84 @@ export const EXERCISES = [
   ),
 ];
 
+/* Participatory guides for reflective practices.
+   Keep the original written instructions, but put the questions inside the
+   activity so people can work through them in sequence and keep their notes. */
+const PARTICIPATORY_GUIDES = {
+  "pre-conversation": [
+    { text: "Feel both feet on the floor and take a comfortable breath in and out.", seconds: 20, cue: "Let the exhale be easy. Do not force a particular breathing pattern." },
+    { text: "Choose the quality you want to bring into the conversation.", seconds: 20, ask: { kind: "text", key: "quality", label: "How do I want to show up?", placeholder: "Steady, curious, honest, respectful…", maxlength: 240 } },
+    { text: "Name one value you can act on regardless of the other person's response.", seconds: 20, ask: { kind: "text", key: "value", label: "What do I want to stay true to?", placeholder: "I can listen without abandoning my own view…", maxlength: 240 } },
+  ],
+  "five-senses": [
+    { text: "Look around slowly and name five things you can see.", seconds: 15, ask: { kind: "text", key: "see", label: "5 things I can see", placeholder: "Window, lamp, blue mug…", maxlength: 300 } },
+    { text: "Notice four points of physical contact or texture.", seconds: 15, ask: { kind: "text", key: "touch", label: "4 things I can feel", placeholder: "Feet in shoes, fabric on my arms…", maxlength: 300 } },
+    { text: "Listen for three sounds, including quiet or distant ones.", seconds: 15, ask: { kind: "text", key: "hear", label: "3 things I can hear", placeholder: "Fan, traffic, my breathing…", maxlength: 300 } },
+    { text: "Notice two smells. If you cannot smell anything, name two familiar scents.", seconds: 15, ask: { kind: "text", key: "smell", label: "2 smells", placeholder: "Coffee, soap…", maxlength: 200 } },
+    { text: "Notice one taste or the feeling inside your mouth.", seconds: 15, ask: { kind: "text", key: "taste", label: "1 taste or mouth sensation", placeholder: "Mint, water, neutral…", maxlength: 160 } },
+  ],
+  "thought-observation": [
+    { text: "Let one recurring thought come into focus without trying to solve it.", seconds: 20, ask: { kind: "text", key: "thought", label: "The thought I noticed", placeholder: "Write the thought as it appears…", maxlength: 400 } },
+    { text: "Give the thought a light label: predicting, judging, remembering, or worrying.", seconds: 20, ask: { kind: "text", key: "label", label: "What kind of thought is it?", placeholder: "Worrying / predicting / judging…", maxlength: 160 } },
+    { text: "Choose one thing you can return your attention to in the room.", seconds: 20, ask: { kind: "text", key: "anchor", label: "My anchor right now", placeholder: "The chair under me, a sound, my next task…", maxlength: 200 } },
+  ],
+  "emotional-acceptance": [
+    { text: "Name the feeling without judging it or explaining it away.", seconds: 20, ask: { kind: "text", key: "feeling", label: "What feeling is here?", placeholder: "Anger, grief, fear, relief, several at once…", maxlength: 240 } },
+    { text: "Notice where the feeling shows up physically, if you can locate it.", seconds: 20, ask: { kind: "text", key: "body", label: "Where do I notice it in my body?", placeholder: "Tight jaw, heavy chest, warm face…", maxlength: 240 } },
+    { text: "Choose one supportive response that does not require the feeling to disappear.", seconds: 20, ask: { kind: "text", key: "support", label: "What would support me right now?", placeholder: "Space, water, movement, asking for help…", maxlength: 240 } },
+  ],
+  "mindful-listening": [
+    { text: "Listen for the feeling or concern beneath the other person's words.", seconds: 20, cue: "You do not need to agree. Try to understand what matters to them." },
+    { text: "Reflect back what you heard in one sentence.", seconds: 20, ask: { kind: "text", key: "reflection", label: "What I heard them say", placeholder: "It sounds like the part that mattered most was…", maxlength: 400 } },
+    { text: "Prepare one open question that helps you understand more.", seconds: 20, ask: { kind: "text", key: "question", label: "One genuine question I can ask", placeholder: "Can you tell me more about…?", maxlength: 240 } },
+  ],
+  "transitions": [
+    { text: "Pause at the boundary between the last activity and the next.", seconds: 15, cue: "Let the previous task be finished for this moment." },
+    { text: "Name what you are carrying forward from the last hour.", seconds: 20, ask: { kind: "text", key: "carry", label: "What am I still carrying?", placeholder: "A worry, an unfinished task, a conversation…", maxlength: 300 } },
+    { text: "Choose one word for how you want to arrive in the next part of your day.", seconds: 20, ask: { kind: "text", key: "arrival", label: "How do I want to arrive?", placeholder: "Present, patient, focused, open…", maxlength: 120 } },
+  ],
+  "self-compassion": [
+    { text: "Notice the self-critical sentence without treating it as the whole truth.", seconds: 20, ask: { kind: "text", key: "critical", label: "What am I saying to myself?", placeholder: "I should have known better…", maxlength: 400 } },
+    { text: "Write what you might say to someone you care about in the same situation.", seconds: 25, ask: { kind: "text", key: "kind", label: "A kinder, still-honest response", placeholder: "This was difficult. I can take responsibility and still…", maxlength: 500 } },
+    { text: "Identify one practical need or repair step.", seconds: 20, ask: { kind: "text", key: "need", label: "What would help now?", placeholder: "Rest, an apology, asking for support, trying again…", maxlength: 240 } },
+  ],
+  "return-to-yourself": [
+    { text: "Set aside what other people expect for a moment and notice your own view.", seconds: 20, ask: { kind: "text", key: "view", label: "What do I actually think?", placeholder: "My honest view is…", maxlength: 400 } },
+    { text: "Name one agreement or yes that did not reflect what you wanted.", seconds: 20, ask: { kind: "text", key: "yes", label: "Where did I say yes when I meant something else?", placeholder: "I agreed to…", maxlength: 300 } },
+    { text: "Choose one small, respectful action that brings you back into alignment.", seconds: 20, ask: { kind: "text", key: "action", label: "One honest next step", placeholder: "Clarify, ask, pause, set a boundary…", maxlength: 240 } },
+  ],
+  "overthinking-pause": [
+    { text: "Write the scenario your mind keeps rehearsing in one sentence.", seconds: 20, ask: { kind: "text", key: "scenario", label: "What am I rehearsing?", placeholder: "The situation I keep imagining…", maxlength: 400 } },
+    { text: "Separate what you know from what you are predicting or fearing.", seconds: 25, ask: { kind: "text", key: "facts", label: "What is fact, and what is assumption or fear?", placeholder: "Fact: … Assumption: … Fear: …", maxlength: 600 } },
+    { text: "Choose one useful action, or decide when you will revisit the question.", seconds: 20, ask: { kind: "text", key: "action", label: "One next step or revisit time", placeholder: "I can ask tomorrow / check this at 3 PM…", maxlength: 240 } },
+  ],
+  "release-the-loop": [
+    { text: "Put the repeating thought or problem on the page.", seconds: 20, ask: { kind: "text", key: "loop", label: "What is the loop about?", placeholder: "Write the repeating thought…", maxlength: 500 } },
+    { text: "Identify what is genuinely unresolved, if anything.", seconds: 20, ask: { kind: "text", key: "open", label: "What is still open or actionable?", placeholder: "The one thing I can still influence is…", maxlength: 300 } },
+    { text: "Choose a physical next action and when you will do it. If there is no action, name when you will let it rest.", seconds: 25, ask: { kind: "text", key: "plan", label: "My next step or time to set this down", placeholder: "I will… at… / I will revisit this tomorrow…", maxlength: 300 } },
+  ],
+  "weather-report": [
+    { text: "Describe your inner weather without turning it into a verdict about your life.", seconds: 20, ask: { kind: "text", key: "weather", label: "What is my emotional weather?", placeholder: "Foggy, stormy, clear with some clouds…", maxlength: 200 } },
+    { text: "Notice the intensity, not whether the feeling is justified.", seconds: 15, ask: { kind: "rate", key: "intensity", label: "How intense does it feel?", min: 0, max: 10, value: 5, low: "Low", high: "Very intense" } },
+    { text: "Name what you need in the next few hours.", seconds: 20, ask: { kind: "text", key: "forecast", label: "What would help next?", placeholder: "Quiet, connection, a practical step, food, rest…", maxlength: 240 } },
+  ],
+  "moment-of-perspective": [
+    { text: "Describe the event in neutral, observable language.", seconds: 20, ask: { kind: "text", key: "event", label: "What happened?", placeholder: "The observable facts are…", maxlength: 500 } },
+    { text: "Notice the meaning or story your mind added to the event.", seconds: 20, ask: { kind: "text", key: "story", label: "What story did I add?", placeholder: "I interpreted it as…", maxlength: 400 } },
+    { text: "Choose a more balanced perspective or a useful next step without dismissing what happened.", seconds: 25, ask: { kind: "text", key: "perspective", label: "A balanced perspective or next step", placeholder: "Another possibility is… / What I can do now is…", maxlength: 400 } },
+  ],
+  "inner-safety": [
+    { text: "Imagine a place, real or imagined, where you can feel a little more settled. You can skip this if imagery is uncomfortable.", seconds: 20, cue: "Keep your eyes open and use a real safe-feeling object or place if that works better." },
+    { text: "Choose one sensory detail that makes the place feel distinct.", seconds: 20, ask: { kind: "text", key: "detail", label: "One detail I can picture or notice", placeholder: "Warm light, a familiar chair, ocean sound…", maxlength: 240 } },
+    { text: "Choose one grounding detail you can access in the room you are actually in.", seconds: 20, ask: { kind: "text", key: "anchor", label: "A real-world anchor I can use", placeholder: "My feet on the floor, a textured object, the doorway…", maxlength: 240 } },
+  ],
+};
+
+EXERCISES.forEach((exercise) => {
+  const guide = PARTICIPATORY_GUIDES[exercise.id];
+  if (guide) exercise.guided = guide;
+});
+
 /* ---------------- paced breathing -------------
 
    A breathing practice cannot be timed like a reading practice. "Inhale for
