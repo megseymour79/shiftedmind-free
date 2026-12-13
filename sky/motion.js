@@ -28,7 +28,7 @@ import {
   interactiveHint,
   mountInteractive,
   stopInteractive,
-} from "./guidedvisuals.js?v=20261212T185707";
+} from "./guidedvisuals.js?v=20261213Tpurposeful";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
