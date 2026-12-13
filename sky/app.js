@@ -1048,6 +1048,17 @@ export function mountSky({ onFocus }) {
       onFocus && onFocus();
     });
 
+    /* A system gesture or interrupted touch can cancel a pointer before
+       pointerup. Do not leave an unsaved visual position on screen. */
+    btn.addEventListener("pointercancel", () => {
+      dragging = false;
+      moved = false;
+      btn.style.left = `${star.x}%`;
+      btn.style.top = `${star.y}%`;
+      btn.dataset.side = star.x < 35 ? "left" : star.x > 65 ? "right" : "center";
+      btn.dataset.note = star.y > 62 ? "above" : "below";
+    });
+
     /* Keyboard: arrows nudge, Enter focuses. */
     btn.addEventListener("keydown", (e) => {
       const step = e.shiftKey ? 4 : 1.5;
