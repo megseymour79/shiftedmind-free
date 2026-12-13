@@ -6077,3 +6077,30 @@ main .checkin-card .state[aria-pressed="true"] b { color: #fff3df; }
 .settings-row .btn--ghost:hover {
   background: rgba(159, 198, 255, 0.28);
 }
+
+
+/* ---------------- readable control safety net ----------------
+   A few dynamically-created controls (motion toggles, guided prompts and
+   page-specific actions) do not use the shared .btn/.chip classes. On a dark
+   glass surface, the browser's default black button text can disappear.
+   Keep the established gold .btn and selected .chip treatments intact, while
+   giving every other native button a dependable foreground and focus state. */
+button:not(.btn):not(.chip):not(.btn--quiet) {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor;
+}
+button:not(.btn):not(.chip):not(.btn--quiet):disabled {
+  color: var(--ink-soft) !important;
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+button:not(.btn):not(.chip):not(.btn--quiet):focus-visible,
+[role="button"]:focus-visible,
+a.btn:focus-visible,
+a.chip:focus-visible {
+  outline: 3px solid #ffe3ae;
+  outline-offset: 3px;
+}
+button, a.btn, a.chip, [role="button"] {
+  -webkit-tap-highlight-color: rgba(255, 220, 160, 0.22);
+}
