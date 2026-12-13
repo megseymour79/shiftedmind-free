@@ -10,8 +10,8 @@ test("intention sheet contains keyboard focus and restores the opener", () => {
   assert.match(sheet, /if \(sheet\.dataset\.open !== "true"\) return/);
   assert.match(sheet, /if \(e\.key === "Escape"\)/);
   assert.match(sheet, /if \(e\.key !== "Tab"\) return/);
-  assert.match(sheet, /e\.shiftKey && document\.activeElement === first/);
-  assert.match(sheet, /!e\.shiftKey && document\.activeElement === last/);
-  assert.match(sheet, /returnFocus\.focus\(\)/);
+  assert.match(sheet, /e\.shiftKey && \(document\.activeElement === first/);
+  assert.match(sheet, /!e\.shiftKey && \(document\.activeElement === last/);
+  assert.match(sheet, /target\.focus\(\)/);
   assert.match(sheet, /text\.focus\(\)/);
 });
