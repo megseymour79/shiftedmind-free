@@ -4,9 +4,9 @@
    them. The writing in step one is deliberately not stored: it is a place to
    put something down. Only the intention at the end is kept. */
 
-import { currentWeek } from "./library.js?v=20261212T185707";
-import { playScene, speak, stopVoice } from "./audio.js?v=20261212T185707";
-import * as sky from "./app.js?v=20261212T185707";
+import { currentWeek } from "./library.js?v=20261213Tfixall";
+import { playScene, speak, stopVoice } from "./audio.js?v=20261213Tfixall";
+import * as sky from "./app.js?v=20261213Tfixall";
 
 const TOTAL = 30;
 /* Each tone has its own real breath, in seconds. The copy used to flip every
