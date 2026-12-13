@@ -87,6 +87,22 @@ export function mount() {
     render();
   });
 
+  /* Shortcuts answer the question most visitors arrive with: what kind of help
+     do I need right now? They use the same search path as typing, so filters,
+     counts and results stay in sync. */
+  document.querySelectorAll("[data-quick-search]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const search = document.querySelector("[data-search]");
+      search.value = button.getAttribute("data-quick-search") || "";
+      state.query = search.value.trim().toLowerCase();
+      state.view = "all";
+      const views = document.querySelector("[data-views]");
+      views.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-view") === "all")));
+      render();
+      search.focus({ preventScroll: true });
+    });
+  });
+
   /* Two views: the whole library, or only what you have kept. Saved practices
      used to be a dead end — a number in the header with nowhere to go. */
   const views = document.querySelector("[data-views]");
