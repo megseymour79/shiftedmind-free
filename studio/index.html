@@ -32,6 +32,9 @@
     .filter-more > summary { display: flex; align-items: center; justify-content: space-between; gap: .8rem; cursor: pointer; list-style: none; }
     .filter-more > summary::-webkit-details-marker { display: none; }
     .filter-more[open] > summary { margin-bottom: .8rem; }
+    .quick-start { margin: .8rem 0 1rem; }
+    .quick-start__choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
+    .quick-start__choices .chip { min-height: 42px; }
   </style>
 </head>
 <body>
@@ -54,6 +57,17 @@
         <span><b data-practice-count>0</b> completed</span>
       </div>
     </header>
+
+    <section class="quick-start" aria-labelledby="quick-start-title">
+      <p class="eyebrow" id="quick-start-title">Start with what you need</p>
+      <div class="quick-start__choices">
+        <button class="chip" type="button" data-quick-search="body scan">Settle into my body</button>
+        <button class="chip" type="button" data-quick-search="rumination">Quiet looping thoughts</button>
+        <button class="chip" type="button" data-quick-search="pre-conversation">Prepare for a conversation</button>
+        <button class="chip" type="button" data-quick-search="five senses">Ground through my senses</button>
+        <button class="chip" type="button" data-quick-search="tension space">Release tension</button>
+      </div>
+    </section>
 
     <section class="toolbar card">
       <label class="search">
