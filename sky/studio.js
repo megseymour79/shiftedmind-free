@@ -1,6 +1,6 @@
 /* The calm studio: a library you can actually sit inside. */
 
-import { EXERCISES, CATEGORIES, BREATHS, byExercise } from "./content.js?v=20261212T185707";
+import { EXERCISES, CATEGORIES, BREATHS, byExercise } from "./content.js?v=20261213T220000";
 import * as sky from "./app.js?v=20261212T185707";
 import { reflectMarkup } from "./visuals.js?v=20261212T185707";
 import { bodyMapMarkup, mountBodyMap } from "./bodymap.js?v=20261212T185707";
