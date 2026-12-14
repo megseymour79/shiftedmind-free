@@ -33,3 +33,10 @@ test("a second dive destination cancels the first destination's pending timer", 
   assert.match(ui, /diveTimer = window\.setTimeout\(\(\) => leave\(target\), 740\)/);
   assert.match(ui, /diveTimer = window\.setTimeout\(\(\) => leave\(target\), 1600\)/);
 });
+
+
+test("ordinary internal links are left for the cinematic Dive handler", () => {
+  const transition = app.slice(app.indexOf("function installPageTransitions()"), app.indexOf("export function mountChrome"));
+  assert.match(transition, /if \(!link\.closest\("\.settings, \.sheet, \.sound, \.ui-tools, \[data-no-dive\]"\)\) return/);
+  assert.ok(transition.indexOf("if (!link.closest") < transition.indexOf("event.preventDefault()"));
+});
