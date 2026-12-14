@@ -6,7 +6,6 @@ test("deleting a profile removes every ShiftedMind-owned local-storage key", asy
   const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
   const wipe = app.slice(app.indexOf("export function wipe()"), app.indexOf("/* ---------------- the sky"));
   for (const key of [
-    "shiftedmind.free.v2",
     "shiftedmind.motion",
     "shiftedmind.motionHint",
     "shiftedmind.sound",
@@ -15,6 +14,8 @@ test("deleting a profile removes every ShiftedMind-owned local-storage key", asy
   ]) {
     assert.ok(wipe.includes(key), `${key} is included in profile deletion`);
   }
+  assert.match(app, /const KEY\s*=\s*["\']shiftedmind\.free\.v2["\']/);
+  assert.match(wipe, /\bKEY\b/);
   assert.match(wipe, /localStorage\.removeItem\(key\)/);
 });
 
