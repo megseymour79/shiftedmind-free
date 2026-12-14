@@ -54,3 +54,12 @@ test("the Explore hub features Communication Zodiac before the topic-room direct
   assert.ok(zodiac >= 0 && rooms >= 0 && zodiac < rooms);
   assert.match(explore, /The Communication Zodiac/);
 });
+
+
+test("specialist and journal pages highlight their parent Explore tab", () => {
+  const exploreGroup = app.match(/"\/explore": \[([\s\S]*?)\n  \],/)[1];
+  assert.match(exploreGroup, /"\/zodiac"/);
+  assert.match(exploreGroup, /"\/journal"/);
+  assert.doesNotMatch(app, /"\/zodiac": \["\/zodiac"\]/);
+  assert.doesNotMatch(app, /"\/journal": \["\/journal"\]/);
+});
