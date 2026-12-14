@@ -1137,16 +1137,27 @@ export function mountSky({ onFocus }) {
       btn.dataset.note = star.y > 62 ? "above" : "below";
     });
 
-    /* Keyboard: arrows nudge, Enter focuses. */
+    /* Keyboard: arrows nudge within the same bounds as pointer dragging;
+       Enter and Space activate the star just as a tap does. */
     btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        focusStar(star.id);
+        onFocus && onFocus();
+        return;
+      }
       const step = e.shiftKey ? 4 : 1.5;
       const map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-      if (map[e.key]) {
-        e.preventDefault();
-        moveStar(star.id, parseFloat(btn.style.left) + map[e.key][0], parseFloat(btn.style.top) + map[e.key][1]);
-        btn.style.left = `${parseFloat(btn.style.left) + map[e.key][0]}%`;
-        btn.style.top = `${parseFloat(btn.style.top) + map[e.key][1]}%`;
-      }
+      if (!map[e.key]) return;
+      e.preventDefault();
+      const x = Math.min(90, Math.max(10, parseFloat(btn.style.left) + map[e.key][0]));
+      const y = Math.min(78, Math.max(12, parseFloat(btn.style.top) + map[e.key][1]));
+      moveStar(star.id, x, y);
+      btn.style.left = `${x}%`;
+      btn.style.top = `${y}%`;
+      btn.dataset.side = x < 35 ? "left" : x > 65 ? "right" : "center";
+      btn.dataset.note = y > 62 ? "above" : "below";
+      onFocus && onFocus();
     });
 
     sky.appendChild(btn);
