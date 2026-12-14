@@ -17,3 +17,13 @@ test("keyboard nudges keep the visible star inside the persisted bounds", () => 
   assert.match(sky, /btn\.dataset\.side = x < 35 \? "left" : x > 65 \? "right" : "center"/);
   assert.match(sky, /btn\.dataset\.note = y > 62 \? "above" : "below"/);
 });
+
+
+test("keyboard selection restores focus after the sky is redrawn", () => {
+  assert.match(sky, /requestAnimationFrame\(\(\) => \{\s*const replacement = \[\.\.\.document\.querySelectorAll\("\.star"\)\]\.find\(\(item\) => item\.dataset\.id === star\.id\);\s*replacement\?\.focus\(\);\s*\}\)/);
+});
+
+test("keyboard nudges do not redraw the sky and discard the focused star", () => {
+  const handler = sky.slice(sky.indexOf('if (!map[e.key]) return;'), sky.indexOf('    });', sky.indexOf('if (!map[e.key]) return;')));
+  assert.doesNotMatch(handler, /onFocus/);
+});
