@@ -6250,3 +6250,21 @@ button.btn--ghost:disabled {
   letter-spacing: 0.02em;
   text-transform: none;
 }
+
+ 
+/* Core Reset art is a feature illustration, not a thin decorative strip. */
+.motion-frame--feature {
+  min-height: 9rem;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(194, 178, 255, 0.34);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(116, 92, 190, 0.22), transparent 68%),
+    linear-gradient(135deg, rgba(15, 20, 52, 0.96), rgba(22, 16, 52, 0.92) 52%, rgba(8, 28, 48, 0.96));
+  box-shadow: inset 0 0 3.5rem rgba(117, 91, 202, 0.13), 0 0.6rem 1.8rem rgba(0, 0, 0, 0.18);
+}
+.motion-frame--feature .motion-art,
+.motion-frame--feature .motion-canvas { width: 100%; height: 100%; }
+.motion-frame--feature .motion-canvas { filter: saturate(1.22) brightness(1.12); }
+@media (min-width: 640px) {
+  .motion-frame--feature { min-height: 12rem; aspect-ratio: 16 / 7; }
+}
