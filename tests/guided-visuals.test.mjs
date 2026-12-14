@@ -10,7 +10,7 @@ const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8")
 
 test("guided exercise visuals have a distinct purposeful mode for every interactive practice", () => {
   for (const mode of ["pattern", "reset", "observatory", "atmosphere", "conversation"]) {
-    assert.match(source, new RegExp("mode: \\"" + mode + "\\""), mode + " has its own visual");
+    assert.ok(source.includes('mode: "' + mode + '"'), mode + " has its own visual");
   }
   assert.match(source, /interactiveMarkup/);
   assert.match(source, /requestAnimationFrame\(tick\)/);
@@ -26,9 +26,10 @@ test("interactive visual hints explain that touch is optional and does not contr
   assert.match(source, /Optional:/);
   assert.match(source, /does not change your step or timer/i);
   for (const id of ["ninety-second-reset", "thought-observation", "emotional-acceptance", "rumination", "pre-conversation"]) {
-    const start = source.indexOf(id);
+    const start = source.indexOf('"' + id + '"');
     assert.notEqual(start, -1, id + " exists");
-    assert.match(source.slice(start, start + 260), /hint:/, id + " has a clear hint");
+    const end = source.indexOf("\\n  },", start);
+    assert.match(source.slice(start, end > start ? end : start + 500), /hint:/, id + " has a clear hint");
   }
 });
 
