@@ -77,17 +77,16 @@ const GROUP = {
     "/three-minute-reset",
   ],
   "/studio": ["/studio", "/breathe"],
-  "/zodiac": ["/zodiac"],
   "/explore": [
     "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
+    "/zodiac", "/journal",
     "/assessments", "/quiz", "/observatory", "/signature",
-    "/outlook", "/method", "/library",
+    "/outlook", "/method",
   ],
   "/connect": [
     "/connect", "/connect/understand", "/connect/words", "/connect/practise",
     "/connect/reflect", "/communicate", "/messages", "/community", "/tone-lab",
   ],
-  "/journal": ["/journal"],
 };
 
 function navActive(active) {
@@ -326,7 +325,7 @@ export function firstName(name) {
 
 /* ---------------- chrome ---------------- */
 
-const SHELL_STYLE_VERSION = "20261213Tcontrolcontrast";
+const SHELL_STYLE_VERSION = "20261214Tnavigationclarity";
 
 function refreshShellStylesheet() {
   const link = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => {
@@ -487,27 +486,26 @@ export function mountChrome(active) {
    screen readers behave as they always did. */
 
 const DRAWER_GROUPS = [
-  ["Start here", [
-    ["/dashboard", "Home"],
-    ["/reset", "I need a reset"],
-    ["/studio", "Choose a practice"],
-    ["/connect", "Work on a conversation"],
-    ["/journal", "My journal"],
+  ["Explore and reflect", [
+    ["/zodiac", "Communication Zodiac", "A reflective guide to communication styles and this week's conversation theme."],
+    ["/assessments", "Self-reflections", "Structured questions to help you notice patterns and preferences."],
+    ["/quiz", "Quizzes", "Short interactive ways to explore a topic."],
+    ["/observatory", "Observatory", "Look more closely at themes and patterns."],
+    ["/signature", "Writing worksheets", "Longer guided writing tools and personal exercises."],
+    ["/outlook", "Weekly outlook", "A broader view of the themes for the week."],
   ]],
-  ["Explore and understand", [
-    ["/explore", "Explore all topics"],
-    ["/assessments", "Self-reflections"],
-    ["/signature", "Writing worksheets"],
-    ["/zodiac", "Communication Zodiac"],
-    ["/method", "How ShiftedMind works"],
+  ["Your notes", [
+    ["/journal", "My journal", "Return to reflections you have chosen to keep on this device."],
+    ["/messages", "Notes", "Read the saved notes and messages area."],
   ]],
-  ["More", [
-    ["/outlook", "This week's outlook"],
-    ["/tone-lab", "Tone lab"],
-    ["/community", "Community examples"],
-    ["/messages", "Notes"],
-    ["/privacy", "Privacy"],
-    ["/terms", "Terms"],
+  ["Conversation tools", [
+    ["/tone-lab", "Tone lab", "Explore how wording and tone can change a message."],
+    ["/community", "Community examples", "Read examples and perspectives from the community area."],
+  ]],
+  ["About and help", [
+    ["/method", "How ShiftedMind works", "Understand the approach and how the app is organized."],
+    ["/privacy", "Privacy", "See what stays on this device and how local data works."],
+    ["/terms", "Terms", "Read the terms for using ShiftedMind."],
   ]],
 ];
 
@@ -534,25 +532,32 @@ function mountDrawer(profileHtml = "") {
           <input type="search" data-drawer-search placeholder="Search rooms and tools" autocomplete="off" />
         </label>
         <div class="drawer-tools" data-drawer-tools>
-          <p class="drawer-label">Tools</p>
+          <p class="drawer-label">Your profile and settings</p>
           ${profileHtml}
         </div>
-        <nav class="drawer-nav" data-drawer-nav aria-label="All rooms">
+        <div class="drawer-guidance">
+          <b>Main areas</b>
+          <p>Use the five buttons along the bottom to move between Home, Reset, Studio, Connect and Explore. This menu is for the extra rooms and tools within those areas.</p>
+        </div>
+        <nav class="drawer-nav" data-drawer-nav aria-label="Additional rooms and tools">
           ${DRAWER_GROUPS.map(
             ([group, links]) => `
             <div class="drawer-group">
               <p class="drawer-label">${group}</p>
               ${links
                 .map(
-                  ([href, label]) =>
-                    `<a href="${href}"><span>${label}</span><span class="drawer-arrow" aria-hidden="true">→</span></a>`
+                  ([href, label, description]) =>
+                    `<a href="${href}" data-nav-description="${description.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">
+                      <span class="drawer-link-copy"><span class="drawer-link-title">${label}</span><span class="drawer-link-description">${description}</span></span>
+                      <span class="drawer-arrow" aria-hidden="true">→</span>
+                    </a>`
                 )
                 .join("")}
             </div>`
           ).join("")}
           <p class="drawer-empty" data-drawer-empty hidden>No room matches that word.</p>
         </nav>
-        <p class="drawer-tag">Pause · Understand · Shift · Connect</p>
+        <p class="drawer-tag">The bottom navigation takes you between the main areas. Choose a room here when you want a more specific tool.</p>
       </aside>`;
     document.body.appendChild(drawer);
   }
@@ -615,7 +620,8 @@ function mountDrawer(profileHtml = "") {
     drawer.querySelectorAll(".drawer-group").forEach((group) => {
       let inGroup = 0;
       group.querySelectorAll("a").forEach((a) => {
-        const hit = !q || a.textContent.toLowerCase().includes(q);
+        const haystack = (a.textContent + " " + (a.dataset.navDescription || "") + " " + a.getAttribute("href")).toLowerCase();
+        const hit = !q || haystack.includes(q);
         a.hidden = !hit;
         if (hit) inGroup += 1;
       });
@@ -626,10 +632,11 @@ function mountDrawer(profileHtml = "") {
   });
 }
 
-/* One bar, five places, drawn once and kept at the bottom of the screen where
-   a thumb already is. It is a real <nav> with real links, so browser back,
-   keyboard focus and screen readers behave exactly as they did with the top
-   row — only the position changed. */
+/* One bar, five plain-language destinations. Explore is the directory for
+   specialist tools such as the Communication Zodiac; the drawer stays focused
+   on those secondary rooms instead of repeating the main destinations. */
+const MAIN_DESTINATIONS = ["/dashboard", "/reset", "/studio", "/connect", "/explore"];
+
 function mountTabbar(current) {
   let bar = document.querySelector("[data-tabbar]");
   if (!bar) {
@@ -637,10 +644,9 @@ function mountTabbar(current) {
     bar.className = "nav tabbar";
     bar.setAttribute("data-tabbar", "");
     bar.setAttribute("aria-label", "Main");
-    /* Five places in the bar, as in the picture: Home, Reset, Studio, Connect
-       and More. More opens the menu, where every other room still has its own
-       address, so nothing moved out of reach. */
-    const barItems = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"]
+    /* Keep the main areas consistent on every page. Specialist destinations
+       remain available from their parent hub and the secondary-room menu. */
+    const barItems = MAIN_DESTINATIONS
       .map((href) => NAV.find(([h]) => h === href))
       .filter(Boolean);
     bar.innerHTML =
@@ -657,7 +663,7 @@ function mountTabbar(current) {
       ""
     document.body.appendChild(bar);
   }
-  const inBar = ["/dashboard", "/reset", "/studio", "/connect", "/zodiac"].includes(current);
+  const inBar = MAIN_DESTINATIONS.includes(current);
   bar.querySelectorAll("a").forEach((a) => {
     if (a.getAttribute("href") === current) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

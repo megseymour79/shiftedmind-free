@@ -6196,3 +6196,57 @@ button.btn--ghost:disabled {
   -webkit-text-fill-color: var(--ink-soft);
   opacity: 1;
 }
+
+
+/* Navigation clarity pass: the bottom bar is the five-area map; the drawer
+   explains that map and gives secondary rooms a useful one-line description. */
+.drawer-guidance {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(246, 205, 130, 0.24);
+  border-radius: 0.9rem;
+  background: rgba(246, 205, 130, 0.07);
+}
+.drawer-guidance b {
+  display: block;
+  color: var(--gold-pale);
+  font-size: 0.84rem;
+  margin-bottom: 0.18rem;
+}
+.drawer-guidance p {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.drawer-nav { gap: 1.05rem; }
+.drawer-group { gap: 0.22rem; }
+.drawer-nav a {
+  align-items: center;
+  min-height: 54px;
+  padding: 0.55rem 0.15rem;
+}
+.drawer-link-copy {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+.drawer-link-title {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+.drawer-link-description {
+  color: var(--ink-mute);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.drawer-nav a:hover .drawer-link-title,
+.drawer-nav a:focus-visible .drawer-link-title { color: var(--gold); }
+.drawer-tag {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
