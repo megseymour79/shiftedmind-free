@@ -1144,6 +1144,12 @@ export function mountSky({ onFocus }) {
         e.preventDefault();
         focusStar(star.id);
         onFocus && onFocus();
+        /* The page refresh redraws the stars; return keyboard focus to the
+           same intention so the next key press continues where it began. */
+        requestAnimationFrame(() => {
+          const replacement = [...document.querySelectorAll(".star")].find((item) => item.dataset.id === star.id);
+          replacement?.focus();
+        });
         return;
       }
       const step = e.shiftKey ? 4 : 1.5;
@@ -1157,7 +1163,6 @@ export function mountSky({ onFocus }) {
       btn.style.top = `${y}%`;
       btn.dataset.side = x < 35 ? "left" : x > 65 ? "right" : "center";
       btn.dataset.note = y > 62 ? "above" : "below";
-      onFocus && onFocus();
     });
 
     sky.appendChild(btn);
