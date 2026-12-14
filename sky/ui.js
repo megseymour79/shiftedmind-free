@@ -849,7 +849,7 @@ function mountFeedback() {
       <p class="small feedback-done" data-fb-done hidden></p>
       <div class="feedback-actions">
         <button class="btn--quiet" type="button" data-fb-close>Not now</button>
-        <button class="btn btn--small" type="button" data-fb-save>Send feedback</button>
+        <button class="btn btn--small" type="button" data-fb-save>Save feedback</button>
       </div>
     </div>`;
   document.body.appendChild(sheet);
