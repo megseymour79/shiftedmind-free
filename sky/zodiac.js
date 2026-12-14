@@ -225,8 +225,10 @@ function open(id, { scroll = true, remember = true } = {}) {
     a.setAttribute("aria-current", String(a.getAttribute("data-grid-sign") === id))
   );
   paintCore(sign);
-  if (remember && history.replaceState) {
-    history.replaceState(null, "", `/zodiac?sign=${id}#reading`);
+  if (remember && history.pushState) {
+    /* Keep the wheel as a real history entry: Back should close a selected
+       sign (or return to the previous sign), not leave the Zodiac page. */
+    history.pushState(null, "", `/zodiac?sign=${id}#reading`);
   }
   if (scroll) {
     const top = host.getBoundingClientRect().top + window.scrollY - 16;
