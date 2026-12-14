@@ -118,7 +118,11 @@ function audio() {
       /* not every engine needs it */
     }
   }
-  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(() => {
+      /* Audio may remain locked until a user gesture; playScene retries there. */
+    });
+  }
   return ctx;
 }
 
