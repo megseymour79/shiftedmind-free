@@ -182,12 +182,12 @@ test("first launch starts in reduced motion before any canvas or scene mounts", 
   assert.match(css, /transition: none !important;/);
 });
 
-test("the rejected release dot-cluster illustration is replaced by a luminous spiral motion scene", async () => {
+test("the release drawing uses a luminous spiral with layered curves and the shared palette", async () => {
   const scenes = await read("../sky/motionlib.js");
-  const release = scenes.slice(scenes.indexOf("  release(ctx, w, h, s) {"), scenes.indexOf("  bloom(ctx, w, h, s) {"));
+  const release = scenes.slice(scenes.indexOf("function drawReleaseFragments"), scenes.indexOf("function drawBreathChamber"));
   assert.match(release, /spiral/i);
   assert.match(release, /bezierCurveTo/);
-  assert.match(release, /C\.amber/);
-  assert.match(release, /C\.teal/);
-  assert.doesNotMatch(release, /for \(let k = 0; k < 34/);
+  assert.match(release, /C\\.amber/);
+  assert.match(release, /C\\.teal/);
+  assert.match(release, /glow\\(ctx/);
 });
