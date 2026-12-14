@@ -1,10 +1,10 @@
 /* ShiftedMind — the sound room.
 
-   Everything here is synthesised in this browser: no audio files, no streams,
-   no licensed recordings. What plays is a small generative engine rather than
-   a loop — noise is shaped into weather, and every scene shares one tuning and
-   one slow chord cycle, so moving between them sounds like a movement change
-   rather than a new track.
+   Seven scenes are synthesised in this browser. Low voices is the one exception:
+   a short recording bundled with the app and loaded only when selected. There
+   are no streams or third-party audio services. The generative scenes shape
+   noise into weather, and share one tuning and one slow chord cycle, so moving
+   between them sounds like a movement change rather than a new track.
 
    Rules the engine keeps:
    - nothing plays until a person presses play;
