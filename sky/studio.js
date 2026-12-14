@@ -19,7 +19,7 @@ import {
 } from "./audio.js?v=20261212T185707";
 
 import { bindGuidedAutoPause } from "./visibility.js?v=20261214Tguidedautopause";
-import { guidedClockTick } from "./guided-clock.js?v=20261214Tclockdrift";
+import { guidedClockTick, guidedClockPause } from "./guided-clock.js?v=20261214Tpauseprecision";
 
 const esc = sky.escapeHtml;
 const DURATIONS = [1, 3, 5, 10, 15];
@@ -1112,9 +1112,20 @@ function startGuided() {
 
 function toggleGuided() {
   if (!guided.running) return;
+  const now = Date.now();
+  const step = state.open && state.open.guided ? state.open.guided[guided.index] : null;
+  if (!guided.paused && step && !step.ask) {
+    const boundary = guidedClockPause({
+      lastTickAt: guided.lastTickAt,
+      now,
+      remaining: guided.left,
+    });
+    guided.left = boundary.remaining;
+    guided.elapsed += boundary.elapsed;
+  }
   guided.paused = !guided.paused;
   /* Reset the baseline on both sides of a pause: time spent paused never counts. */
-  guided.lastTickAt = guided.paused ? null : Date.now();
+  guided.lastTickAt = guided.paused ? null : now;
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = guided.paused ? "Resume" : "Pause";
   const cue = document.querySelector("[data-g-cue]");
