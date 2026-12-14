@@ -8,3 +8,12 @@ export function guidedClockTick({ lastTickAt, now, remaining }) {
     complete: nextRemaining <= 0,
   };
 }
+
+/* A pause tap is itself a clock boundary; account for time since the last
+   interval callback, but never charge time while a reflection is waiting. */
+export function guidedClockPause({ lastTickAt, now, remaining, waiting = false }) {
+  if (waiting || lastTickAt === null || lastTickAt === undefined) {
+    return { elapsed: 0, remaining, complete: false };
+  }
+  return guidedClockTick({ lastTickAt, now, remaining });
+}
