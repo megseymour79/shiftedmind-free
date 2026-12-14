@@ -38,7 +38,7 @@ test("the studio imports the updated guided visual hint module with a fresh cach
 
 test("all three-minute reset scenes use a substantial feature frame, never the thin strip", () => {
   for (const scene of ["release", "wave", "cosmicpath"]) {
-    assert.match(resetPage, new RegExp('data-motion-scene="' + scene + '"[^>]*class="motion-frame motion-frame--feature"'));
+    assert.match(resetPage, new RegExp('class="motion-frame motion-frame--feature"[^>]*data-motion-scene="' + scene + '"'));
   }
   assert.doesNotMatch(resetPage, /motion-frame--thin/);
   assert.match(css, /\.motion-frame--feature[^{]*\{[^}]*min-height:\s*9rem/s);
