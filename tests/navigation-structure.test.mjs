@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, access } from "node:fs/promises";
 
 const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
@@ -34,4 +34,23 @@ test("drawer destinations explain what each room is for and search includes that
 test("the drawer explains the relationship between the bottom navigation and secondary rooms", () => {
   assert.match(app, /Main areas/);
   assert.match(app, /bottom navigation/);
+});
+
+
+test("every secondary menu destination has a real page entry point", async () => {
+  const block = app.match(/const DRAWER_GROUPS = \[([\s\S]*?)\n\];/)[1];
+  const paths = [...block.matchAll(/\["(\/[a-z0-9-]+)"/g)].map((match) => match[1]);
+  assert.ok(paths.length > 0, "secondary destinations are present");
+  for (const path of paths) {
+    await access(new URL(\`..\${path}/index.html\`, import.meta.url));
+  }
+  assert.ok(!paths.includes("/library"), "do not show a menu link without a page");
+});
+
+test("the Explore hub features Communication Zodiac before the topic-room directory", async () => {
+  const explore = await readFile(new URL("../explore/index.html", import.meta.url), "utf8");
+  const zodiac = explore.indexOf('class="zodiac-band" href="/zodiac"');
+  const rooms = explore.indexOf('aria-labelledby="rooms"');
+  assert.ok(zodiac >= 0 && rooms >= 0 && zodiac < rooms);
+  assert.match(explore, /The Communication Zodiac/);
 });
