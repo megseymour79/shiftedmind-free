@@ -344,7 +344,7 @@ function renderDetail() {
         : ""
     }
 
-    <div class="split">"
+    <div class="split">
       <div>
         <p class="eyebrow">The steps</p>
         <ol class="step-list" data-steps>
