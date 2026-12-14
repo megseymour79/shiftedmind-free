@@ -55,3 +55,34 @@ test("static same-site navigation links resolve to published pages or files", as
   }
   assert.deepEqual(broken, [], `broken same-site links:\n${broken.join("\n")}`);
 });
+
+
+test("static same-site media sources and posters resolve to published assets", async () => {
+  const pages = await htmlFiles(root);
+  const broken = [];
+  for (const page of pages) {
+    const html = await readFile(page, "utf8");
+    const sources = [...html.matchAll(/\b(?:src|poster)\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]);
+    for (const source of sources) {
+      if (!source.startsWith("/") || source.startsWith("//") || source.includes("${")) continue;
+      let pathname;
+      try {
+        pathname = decodeURIComponent(new URL(source, "https://shiftedmind.invalid").pathname);
+      } catch {
+        continue;
+      }
+      const relative = pathname.replace(/^\/+/, "");
+      const candidates = pathname.endsWith("/")
+        ? [join(root, relative, "index.html")]
+        : extname(relative)
+          ? [join(root, relative)]
+          : [join(root, relative), join(root, relative, "index.html")];
+      let found = false;
+      for (const candidate of candidates) {
+        if (await exists(candidate)) { found = true; break; }
+      }
+      if (!found) broken.push(`${page.slice(root.length + 1)} → ${source}`);
+    }
+  }
+  assert.deepEqual(broken, [], `broken same-site media assets:\n${broken.join("\n")}`);
+});
