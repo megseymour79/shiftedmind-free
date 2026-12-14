@@ -81,7 +81,7 @@ const GROUP = {
   "/explore": [
     "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
     "/assessments", "/quiz", "/observatory", "/signature",
-    "/outlook", "/method", "/library",
+    "/outlook", "/method",
   ],
   "/connect": [
     "/connect", "/connect/understand", "/connect/words", "/connect/practise",
@@ -494,7 +494,6 @@ const DRAWER_GROUPS = [
     ["/observatory", "Observatory", "Look more closely at themes and patterns."],
     ["/signature", "Writing worksheets", "Longer guided writing tools and personal exercises."],
     ["/outlook", "Weekly outlook", "A broader view of the themes for the week."],
-    ["/library", "Reading library", "Browse the app's reference and learning material."],
   ]],
   ["Your notes", [
     ["/journal", "My journal", "Return to reflections you have chosen to keep on this device."],
