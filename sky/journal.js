@@ -434,7 +434,7 @@ async function chooseFile(file) {
   summary.querySelector("[data-restore-replace]").addEventListener("click", () => {
     const warn = summary.querySelector("[data-restore-warn]");
     warn.hidden = false;
-    warn.innerHTML = `This deletes everything currently in this browser and puts the backup in its place. It cannot be undone. <button class="chip" type="button" data-restore-confirm>Yes, replace it all</button>`;
+    warn.innerHTML = `This replaces the current profile, stars, journal entries and reflections with the backup. Your sound, voice and motion preferences are not changed. It cannot be undone. <button class="chip" type="button" data-restore-confirm>Yes, replace it all</button>`;
     warn.querySelector("[data-restore-confirm]").addEventListener("click", doReplace);
   });
 }
