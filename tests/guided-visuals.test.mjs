@@ -28,7 +28,7 @@ test("interactive visual hints explain that touch is optional and does not contr
   for (const id of ["ninety-second-reset", "thought-observation", "emotional-acceptance", "rumination", "pre-conversation"]) {
     const start = source.indexOf('"' + id + '"') >= 0 ? source.indexOf('"' + id + '"') : source.indexOf(id + ":");
     assert.notEqual(start, -1, id + " exists");
-    const end = source.indexOf("\\n  },", start);
+    const end = source.indexOf("\n  },", start);
     assert.match(source.slice(start, end > start ? end : start + 500), /hint:/, id + " has a clear hint");
   }
 });
