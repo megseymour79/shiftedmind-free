@@ -936,23 +936,51 @@ export function mountChapters() {
   if (!mountChapters.listening) {
     mountChapters.listening = true;
     window.addEventListener("hashchange", revealHash);
-    /* Turning a phone sideways (or a window growing) returns the space those
-       rows were saving, so every folded collection opens back up. */
+    /* Reapply the phone layout in both directions. Without the narrow
+       branch, a page opened wide and then returned to a phone stayed expanded
+       and lost the compact chapter index until it was reloaded. */
     const wide = window.matchMedia("(min-width: 640px)");
     wide.addEventListener("change", (event) => {
-      if (!event.matches) return;
-      document.querySelectorAll("details.chapter[data-hub-fold]").forEach((fold) => {
-        fold.open = true;
-      });
-      /* A page folded only for a phone gives its blocks straight back: a wide
-         screen has the room, and a row there would just be a lid. */
-      document.querySelectorAll("details.chapter[data-phone-fold]").forEach((fold) => {
-        [...fold.children].forEach((child) => {
-          if (child.tagName === "SUMMARY") return;
-          fold.parentNode.insertBefore(child, fold);
+      if (event.matches) {
+        document.querySelectorAll("details.chapter[data-hub-fold]").forEach((fold) => {
+          fold.open = true;
         });
-        fold.remove();
+        /* A page folded only for a phone gives its blocks straight back: a wide
+           screen has the room, and a row there would just be a lid. */
+        document.querySelectorAll("details.chapter[data-phone-fold]").forEach((fold) => {
+          [...fold.children].forEach((child) => {
+            if (child.tagName === "SUMMARY") return;
+            fold.parentNode.insertBefore(child, fold);
+          });
+          fold.remove();
+        });
+        return;
+      }
+
+      /* The collections already wrapped on wide screens become compact again. */
+      document.querySelectorAll("details.chapter[data-hub-fold]").forEach((fold) => {
+        fold.open = false;
       });
+
+      const mobileKeep = HUB_FOLD_MOBILE[path];
+      const keep = typeof mobileKeep === "number" ? mobileKeep : HUB_FOLD[path];
+      if (typeof keep === "number" && root) {
+        [...root.querySelectorAll("section.hub-block")]
+          .slice(keep)
+          .forEach((section) => foldSection(section, { plain: true, cards: true }));
+      }
+      document.querySelectorAll("main > section.card.hub-close").forEach((section) => {
+        foldSection(section, { plain: true, words: true });
+      });
+
+      const selector = PHONE_FOLD[path];
+      if (selector) {
+        const nested = Boolean(PHONE_FOLD_NESTED[path]);
+        document.querySelectorAll(selector).forEach((block) => {
+          foldSection(block, { plain: true, words: true, phoneOnly: true, brief: true, nested });
+        });
+      }
+      revealHash();
     });
   }
 }
