@@ -127,6 +127,28 @@ function drawReleaseFragments(ctx, w, h, s) {
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
   glow(ctx, cx, cy, unit * 0.42, C.violet, 0.22 * s.i);
+  /* A broad uncoiling spiral gives the release a clear direction: held close,
+     then opening outward. Three coloured filaments add depth without clutter. */
+  for (let strand = 0; strand < 3; strand += 1) {
+    const radius = unit * (0.18 + strand * 0.045);
+    const startX = cx - radius * 0.82;
+    const startY = cy + radius * 0.18;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.bezierCurveTo(cx - radius * 1.12, cy - radius * 0.9,
+      cx + radius * 1.14, cy - radius * 0.98,
+      cx + radius * 0.84, cy + radius * 0.18);
+    ctx.bezierCurveTo(cx + radius * 0.54, cy + radius * 0.92,
+      cx - radius * 0.6, cy + radius * 0.72,
+      cx - radius * 0.3, cy + radius * 0.08);
+    ctx.strokeStyle = tint(strand === 1 ? C.teal : C.amber,
+      (0.38 - strand * 0.07) * s.i * (1 - progress * 0.22));
+    ctx.lineWidth = Math.max(1.4, unit * (0.012 - strand * 0.002));
+    ctx.shadowColor = tint(strand === 1 ? C.teal : C.amber, 0.65);
+    ctx.shadowBlur = unit * 0.045;
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
   for (let i = 0; i < 9; i += 1) {
     const angle = (i / 9) * TAU + s.t * 0.045;
     const drift = 0.72 + 0.28 * Math.sin(s.t * 0.32 + i * 1.7);
