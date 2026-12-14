@@ -27,3 +27,11 @@ test("settings restore describes replacing the saved sky, not all browser prefer
   assert.match(ui, /Your current profile, stars, notes and reflections will be replaced/);
   assert.doesNotMatch(ui, /Everything currently in this browser will be replaced/);
 });
+
+test("privacy inventory names locally stored quiz results and practice personal-best scores", async () => {
+  const privacy = await readFile(new URL("../privacy/index.html", import.meta.url), "utf8");
+  assert.match(privacy, /Communication Archetype results/);
+  assert.match(privacy, /personal-best scores/);
+  assert.match(privacy, /dismissed hints/);
+  assert.match(privacy, /Last updated 14 December 2026/);
+});
