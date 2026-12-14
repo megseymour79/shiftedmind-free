@@ -19,6 +19,7 @@ import {
 } from "./audio.js?v=20261212T185707";
 
 import { bindGuidedAutoPause } from "./visibility.js?v=20261214Tguidedautopause";
+import { guidedClockTick } from "./guided-clock.js?v=20261214Tclockdrift";
 
 const esc = sky.escapeHtml;
 const DURATIONS = [1, 3, 5, 10, 15];
@@ -48,7 +49,7 @@ const state = {
 let tick = null;
 let guidedTick = null;
 let releaseGuidedVisibility = null;
-const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, answers: {}, renderedAsk: null };
+const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, answers: {}, renderedAsk: null, lastTickAt: null };
 /* The step of a plain practice the voice last read, so a new one is only
    spoken when the timer actually moves on to it. */
 let lastStep = -1;
@@ -1070,6 +1071,7 @@ function startGuided() {
   guided.running = true;
   guided.total = ex.guided.reduce((sum, step) => sum + step.seconds, 0);
   guided.left = ex.guided[0].seconds;
+  guided.lastTickAt = Date.now();
   guided.answers = {};
   guided.renderedAsk = null;
   const recap = host.querySelector("[data-g-recap]");
@@ -1090,10 +1092,20 @@ function startGuided() {
     if (!guided.running || guided.paused) return;
     /* A step that asks something waits for the answer instead of ticking. */
     const asking = state.open && state.open.guided && state.open.guided[guided.index].ask;
-    if (asking) return;
-    guided.left -= 1;
-    guided.elapsed += 1;
-    if (guided.left <= 0) advanceGuided();
+    if (asking) {
+      guided.lastTickAt = null;
+      return;
+    }
+    const now = Date.now();
+    if (guided.lastTickAt === null) {
+      guided.lastTickAt = now;
+      return;
+    }
+    const tick = guidedClockTick({ lastTickAt: guided.lastTickAt, now, remaining: guided.left });
+    guided.lastTickAt = now;
+    guided.left = tick.remaining;
+    guided.elapsed += tick.elapsed;
+    if (tick.complete) advanceGuided();
     else paintGuided();
   }, 1000);
 }
@@ -1101,6 +1113,8 @@ function startGuided() {
 function toggleGuided() {
   if (!guided.running) return;
   guided.paused = !guided.paused;
+  /* Reset the baseline on both sides of a pause: time spent paused never counts. */
+  guided.lastTickAt = guided.paused ? null : Date.now();
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = guided.paused ? "Resume" : "Pause";
   const cue = document.querySelector("[data-g-cue]");
@@ -1129,6 +1143,7 @@ function advanceGuided() {
   if (ex.guided[guided.index].ask) guided.elapsed += ex.guided[guided.index].seconds || 0;
   guided.index += 1;
   guided.left = ex.guided[guided.index].seconds;
+  guided.lastTickAt = Date.now();
   guided.renderedAsk = null;
   guided.paused = false;
   const pause = document.querySelector("[data-g-pause]");
@@ -1210,6 +1225,7 @@ function stopGuided() {
   guidedTick = null;
   guided.running = false;
   guided.paused = false;
+  guided.lastTickAt = null;
   setOrb(false);
   const orbIdle = orbNode();
   if (orbIdle) markStage(orbIdle, -1);
