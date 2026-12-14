@@ -11,6 +11,9 @@ test("deleting a profile removes every ShiftedMind-owned local-storage key", asy
     "shiftedmind.sound",
     "shiftedmind.voice",
     "shiftedmind.feedback.v1",
+    "shiftedmind.startHidden",
+    "shiftedmind.free.archetype",
+    "sm-gym-best",
   ]) {
     assert.ok(wipe.includes(key), `${key} is included in profile deletion`);
   }

@@ -247,6 +247,9 @@ export function wipe() {
     "shiftedmind.sound",
     "shiftedmind.voice",
     "shiftedmind.feedback.v1",
+    "shiftedmind.startHidden",
+    "shiftedmind.free.archetype",
+    "sm-gym-best",
   ];
   try {
     keys.forEach((key) => localStorage.removeItem(key));
