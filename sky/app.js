@@ -663,18 +663,24 @@ function mountTabbar(current) {
       ""
     document.body.appendChild(bar);
   }
-  const inBar = MAIN_DESTINATIONS.includes(current);
   bar.querySelectorAll("a").forEach((a) => {
     if (a.getAttribute("href") === current) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-    /* Tapping the tab you are already in returns to the top of the page
-       instead of reloading it: the fastest way out of a long scroll. */
-    a.addEventListener("click", (event) => {
-      if (a.getAttribute("href") !== current) return;
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
   });
+
+  /* mountChrome can run more than once in the single-page test harness. Bind
+     each persistent tab once, and consult its live aria-current state rather
+     than closing over the page that happened to mount it first. */
+  if (bar.dataset.bound !== "1") {
+    bar.dataset.bound = "1";
+    bar.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", (event) => {
+        if (a.getAttribute("aria-current") !== "page") return;
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
 
   /* Other destinations remain available from the header menu. */
 }
