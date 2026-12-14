@@ -116,97 +116,103 @@ const glow = (ctx, x, y, r, c, a) => {
    Every one draws inside the canvas's own CSS-pixel box and leaves the
    background alone: the page's sky is already there. */
 
-const DRAW = {
-  release(ctx, w, h, s) {
-    /* A luminous spiral loosens into open space. This is deliberately a
-       celestial, illustrated form—not the sparse cluster of loose dots that
-       previously sat in this exercise. Its layered filaments echo the
-       nebulae, orbital paths and glowing ribbons in the practice-picture set. */
-    const C = readPalette();
-    const cx = w * 0.5;
-    const cy = h * 0.5;
-    const unit = Math.min(w, h);
-    const progress = clamp(s.p, 0, 1);
-    const breath = 1 + Math.sin(s.t * 0.42) * 0.035;
-    const radius = unit * (0.24 + progress * 0.19) * breath;
-    const rotation = s.t * 0.075 + progress * 0.42;
-    const fade = 1 - progress * 0.34;
 
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    glow(ctx, cx, cy, radius * 0.82, C.violet, 0.2 * s.i * fade);
-    glow(ctx, cx + Math.cos(rotation) * radius * 0.48,
-      cy + Math.sin(rotation) * radius * 0.28,
-      radius * 0.38, C.teal, 0.12 * s.i);
-
-    /* Three curved filaments make one layered, hand-drawn spiral. */
-    for (let strand = 0; strand < 3; strand += 1) {
-      const offset = strand * 0.11;
-      const r = radius * (1 - strand * 0.17);
-      const alpha = (0.52 - strand * 0.11) * s.i * fade;
-      const startX = cx - r * (0.76 - offset);
-      const startY = cy + r * (0.18 + offset);
-      const endX = cx + r * (0.9 - offset);
-      const endY = cy - r * (0.08 + offset);
-      const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
-      gradient.addColorStop(0, tint(C.teal, alpha * 0.12));
-      gradient.addColorStop(0.48, tint(strand === 1 ? C.violet : C.amber, alpha));
-      gradient.addColorStop(1, tint(C.amber, alpha * 0.2));
-      ctx.beginPath();
-      ctx.moveTo(startX, startY);
-      ctx.bezierCurveTo(
-        cx - r * (1.02 - offset), cy - r * (0.82 - offset),
-        cx + r * (1.12 - offset), cy - r * (0.98 - offset),
-        cx + r * (0.82 - offset), cy + r * (0.16 + offset)
-      );
-      ctx.bezierCurveTo(
-        cx + r * (0.56 - offset), cy + r * (0.9 - offset),
-        cx - r * (0.54 - offset), cy + r * (0.76 - offset),
-        cx - r * (0.34 - offset), cy + r * (0.12 + offset)
-      );
-      ctx.bezierCurveTo(
-        cx - r * (0.15 - offset), cy - r * (0.5 - offset),
-        cx + r * (0.55 - offset), cy - r * (0.48 - offset),
-        cx + r * (0.48 - offset), cy + r * (0.02 + offset)
-      );
-      ctx.strokeStyle = gradient;
-      ctx.lineWidth = Math.max(1, unit * (0.012 - strand * 0.002));
-      ctx.lineCap = "round";
-      ctx.shadowColor = tint(strand === 1 ? C.violet : C.amber, 0.7);
-      ctx.shadowBlur = unit * (0.055 - strand * 0.008);
-      ctx.stroke();
-    }
-
-    /* A fine outer orbit and a bright core give the scene the luminous,
-       dimensional finish used by the other celestial practice illustrations. */
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = tint(C.teal, 0.3 * s.i * fade);
-    ctx.lineWidth = 1;
+/* Full-frame compositions for the core Reset. Release shows a held cluster
+   loosening into individual lights; Shift gives the breath a spacious chamber. */
+function drawReleaseFragments(ctx, w, h, s) {
+  const C = readPalette();
+  const cx = w * 0.5, cy = h * 0.5, unit = Math.min(w, h);
+  const progress = clamp(s.p, 0, 1);
+  const spread = 0.28 + progress * 0.34;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  glow(ctx, cx, cy, unit * 0.42, C.violet, 0.22 * s.i);
+  for (let i = 0; i < 9; i += 1) {
+    const angle = (i / 9) * TAU + s.t * 0.045;
+    const drift = 0.72 + 0.28 * Math.sin(s.t * 0.32 + i * 1.7);
+    const x = cx + Math.cos(angle) * unit * spread * drift;
+    const y = cy + Math.sin(angle) * unit * spread * 0.56 * drift;
+    const size = unit * (0.018 + (i % 3) * 0.007);
+    const color = i % 3 === 0 ? C.amber : i % 3 === 1 ? C.violet : C.teal;
+    const alpha = (0.68 - progress * 0.22) * s.i;
+    const tailX = cx + Math.cos(angle - 0.22) * unit * spread * 0.48;
+    const tailY = cy + Math.sin(angle - 0.22) * unit * spread * 0.28;
     ctx.beginPath();
-    ctx.ellipse(cx, cy, radius * 0.94, radius * 0.52, rotation * 0.35, 0, TAU);
+    ctx.moveTo(tailX, tailY);
+    ctx.quadraticCurveTo(cx + Math.cos(angle) * unit * 0.12,
+      cy + Math.sin(angle) * unit * 0.08, x, y);
+    ctx.strokeStyle = tint(color, alpha * 0.5);
+    ctx.lineWidth = Math.max(1.5, unit * 0.012);
+    ctx.shadowColor = tint(color, 0.7);
+    ctx.shadowBlur = unit * 0.055;
     ctx.stroke();
-    glow(ctx, cx + radius * 0.1, cy - radius * 0.05,
-      unit * 0.12, C.amber, 0.58 * s.i);
-    ctx.fillStyle = tint(C.ink, 0.9 * s.i);
+    glow(ctx, x, y, size * 3.2, color, alpha * 0.6);
+    ctx.fillStyle = tint(C.ink, alpha * 0.92);
     ctx.beginPath();
-    ctx.arc(cx + radius * 0.1, cy - radius * 0.05, Math.max(1.8, unit * 0.018), 0, TAU);
+    ctx.arc(x, y, size, 0, TAU);
     ctx.fill();
-
-    /* A small four-point glint travels along the uncoiling end of the spiral. */
-    const headX = cx + Math.cos(rotation + 1.3) * radius * (0.78 + progress * 0.16);
-    const headY = cy + Math.sin(rotation + 1.3) * radius * 0.42;
-    const glint = unit * 0.045;
-    ctx.strokeStyle = tint(C.amber, 0.86 * s.i * fade);
-    ctx.lineWidth = 1.2;
+  }
+  ctx.shadowBlur = 0;
+  for (let ring = 0; ring < 3; ring += 1) {
+    const radius = unit * (0.12 + ring * 0.105 + (Math.sin(s.t * 0.55 + ring) + 1) * 0.018);
     ctx.beginPath();
-    ctx.moveTo(headX - glint, headY);
-    ctx.lineTo(headX + glint, headY);
-    ctx.moveTo(headX, headY - glint);
-    ctx.lineTo(headX, headY + glint);
+    ctx.ellipse(cx, cy, radius * 1.34, radius * 0.64, -0.12 + ring * 0.1, 0, TAU);
+    ctx.strokeStyle = tint(ring === 1 ? C.teal : C.violet, (0.28 - ring * 0.045) * s.i);
+    ctx.lineWidth = Math.max(1.2, unit * 0.006);
     ctx.stroke();
-    glow(ctx, headX, headY, glint * 2.8, C.amber, 0.42 * s.i * fade);
-    ctx.restore();
-  },
+  }
+  glow(ctx, cx, cy, unit * 0.105, C.amber, 0.46 * s.i * (1 - progress * 0.25));
+  ctx.fillStyle = tint(C.ink, 0.9 * s.i);
+  ctx.beginPath();
+  ctx.arc(cx, cy, unit * 0.025, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBreathChamber(ctx, w, h, s) {
+  const C = readPalette();
+  const cx = w * 0.5, cy = h * 0.5, unit = Math.min(w, h);
+  const inhale = 0.5 + 0.5 * Math.sin(s.t * 0.72);
+  const radius = unit * (0.17 + inhale * 0.12 + s.lvl * 0.035);
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  glow(ctx, cx, cy, radius * 2.6, C.teal, 0.2 * s.i);
+  glow(ctx, cx, cy, radius * 1.55, C.violet, 0.18 * s.i);
+  for (let i = 0; i < 5; i += 1) {
+    const r = radius * (0.58 + i * 0.34);
+    const phase = s.t * 0.48 - i * 0.22;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 1.48, r * 0.72, Math.sin(phase) * 0.08, 0, TAU);
+    ctx.strokeStyle = tint(i % 2 ? C.teal : C.azure, (0.38 - i * 0.045) * s.i);
+    ctx.lineWidth = Math.max(1.3, unit * (0.009 - i * 0.0007));
+    ctx.shadowColor = tint(C.teal, 0.5);
+    ctx.shadowBlur = unit * 0.035;
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  for (let band = 0; band < 3; band += 1) {
+    const y = cy + (band - 1) * unit * 0.2;
+    const amp = unit * (0.025 + inhale * 0.025);
+    ctx.beginPath();
+    for (let x = -unit * 0.5; x <= unit * 0.5; x += 4) {
+      const yy = y + Math.sin(x / unit * 5 + s.t * 0.58 + band * 0.8) * amp;
+      if (x === -unit * 0.5) ctx.moveTo(cx + x, yy);
+      else ctx.lineTo(cx + x, yy);
+    }
+    ctx.strokeStyle = tint(band === 1 ? C.amber : C.teal, (0.28 - band * 0.035) * s.i);
+    ctx.lineWidth = Math.max(1.2, unit * 0.007);
+    ctx.stroke();
+  }
+  glow(ctx, cx, cy, radius * 0.9, C.amber, 0.34 * s.i);
+  ctx.fillStyle = tint(C.ink, 0.86 * s.i);
+  ctx.beginPath();
+  ctx.arc(cx, cy, unit * 0.022, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+const DRAW = {
+  release(ctx, w, h, s) { drawReleaseFragments(ctx, w, h, s); },
 
   bloom(ctx, w, h, s) {
     const C = readPalette();
@@ -361,43 +367,7 @@ const DRAW = {
     ctx.globalCompositeOperation = "source-over";
   },
 
-  wave(ctx, w, h, s) {
-    const C = readPalette();
-    const lvl = clamp(s.lvl, 0, 1);
-    const cy = h * 0.62 - lvl * h * 0.1;
-    const amp = h * (0.045 + lvl * 0.1);
-    const len = Math.max(w * 0.7, 220);
-
-    ctx.globalCompositeOperation = "lighter";
-    glow(ctx, w / 2, cy, Math.min(w, h) * (0.24 + lvl * 0.16), C.teal, 0.1 * s.i);
-
-    for (let line = 0; line < 3; line += 1) {
-      const off = line * h * 0.055;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 4) {
-        const y =
-          cy +
-          off +
-          Math.sin((x / len) * TAU + s.t * (0.5 + line * 0.06) + line * 0.9) * amp * (1 - line * 0.18);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = tint(line === 0 ? C.teal : C.azure, (0.45 - line * 0.1) * s.i);
-      ctx.lineWidth = line === 0 ? 1.8 : 1;
-      ctx.stroke();
-    }
-
-    /* A ring that shares the same level, so the eye has an edge to follow when
-       the wave itself is nearly flat. */
-    const r = Math.min(w, h) * (0.08 + lvl * 0.24);
-    ctx.strokeStyle = tint(C.amber, 0.2 * s.i);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.arc(w / 2, cy, r, 0, TAU);
-    ctx.stroke();
-    glow(ctx, w / 2, cy, r * 0.7, C.amber, 0.1 * s.i);
-    ctx.globalCompositeOperation = "source-over";
-  },
+  wave(ctx, w, h, s) { drawBreathChamber(ctx, w, h, s); },
 
   infinity(ctx, w, h, s) {
     const C = readPalette();
