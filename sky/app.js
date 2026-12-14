@@ -359,6 +359,10 @@ function installPageTransitions() {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reduce()) return;
     const link = event.target.closest && event.target.closest("a[href]");
     if (!link || link.target || link.hasAttribute("download") || link.dataset.noTransition !== undefined) return;
+    /* Normal internal links belong to the cinematic Dive handler in ui.js.
+       The page fade is only the fallback for controls that explicitly opt out
+       of Dive (for example, links inside the sound/settings chrome). */
+    if (!link.closest(".settings, .sheet, .sound, .ui-tools, [data-no-dive]")) return;
     let url;
     try { url = new URL(link.href, location.href); } catch { return; }
     if (url.origin !== location.origin || url.pathname === location.pathname && url.search === location.search) return;
