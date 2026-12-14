@@ -17,3 +17,10 @@ test("page transitions respect the app's reduced-motion setting", () => {
   assert.match(css, /html\[data-motion="reduced"\] body\.sm-page-enter/);
   assert.match(css, /html\[data-motion="reduced"\] body\.sm-page-leave/);
 });
+
+
+test("a second internal navigation replaces the pending transition destination", () => {
+  assert.match(app, /let transitionTimer = null/);
+  assert.match(app, /if \(transitionTimer\) window\.clearTimeout\(transitionTimer\)/);
+  assert.match(app, /transitionTimer = window\.setTimeout\(\(\) => \{ location\.assign\(url\.href\); \}, 190\)/);
+});

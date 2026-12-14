@@ -346,6 +346,7 @@ function refreshShellStylesheet() {
    the duration of the outgoing fade. Hash jumps, downloads, external links,
    modified clicks and new-tab links are left alone. */
 let pageTransitionsInstalled = false;
+let transitionTimer = null;
 function installPageTransitions() {
   if (pageTransitionsInstalled || typeof document === "undefined") return;
   pageTransitionsInstalled = true;
@@ -365,7 +366,10 @@ function installPageTransitions() {
     event.preventDefault();
     document.body.classList.remove("sm-page-enter");
     document.body.classList.add("sm-page-leave");
-    window.setTimeout(() => { location.assign(url.href); }, 190);
+    /* A second tap during the fade chooses the newer destination instead of
+       leaving two delayed navigations racing each other. */
+    if (transitionTimer) window.clearTimeout(transitionTimer);
+    transitionTimer = window.setTimeout(() => { location.assign(url.href); }, 190);
   }, true);
 }
 
