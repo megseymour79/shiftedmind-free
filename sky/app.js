@@ -77,9 +77,9 @@ const GROUP = {
     "/three-minute-reset",
   ],
   "/studio": ["/studio", "/breathe"],
-  "/zodiac": ["/zodiac"],
   "/explore": [
     "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
+    "/zodiac", "/journal",
     "/assessments", "/quiz", "/observatory", "/signature",
     "/outlook", "/method",
   ],
@@ -87,7 +87,6 @@ const GROUP = {
     "/connect", "/connect/understand", "/connect/words", "/connect/practise",
     "/connect/reflect", "/communicate", "/messages", "/community", "/tone-lab",
   ],
-  "/journal": ["/journal"],
 };
 
 function navActive(active) {
