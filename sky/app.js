@@ -238,7 +238,21 @@ export function signOut() {
 }
 
 export function wipe() {
-  localStorage.removeItem(KEY);
+  /* Remove every ShiftedMind-owned local-storage record, not just the main
+     profile. Preferences and locally saved feedback live under separate keys. */
+  const keys = [
+    KEY,
+    "shiftedmind.motion",
+    "shiftedmind.motionHint",
+    "shiftedmind.sound",
+    "shiftedmind.voice",
+    "shiftedmind.feedback.v1",
+  ];
+  try {
+    keys.forEach((key) => localStorage.removeItem(key));
+  } catch {
+    /* Storage can be disabled by the browser; never crash the delete flow. */
+  }
 }
 
 /* ---------------- the sky ---------------- */

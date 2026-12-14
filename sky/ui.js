@@ -790,7 +790,7 @@ export function mountUi() {
     const stars = state.stars.length;
     const when = state.profile && state.profile.name ? `the sky of ${state.profile.name}` : "a sky";
     const go = window.confirm(
-      `Load ${when}? The file holds ${stars} star${stars === 1 ? "" : "s"}. Everything currently in this browser will be replaced, and this cannot be undone.`
+      `Load ${when}? The file holds ${stars} star${stars === 1 ? "" : "s"}. Your current profile, stars, notes and reflections will be replaced, and this cannot be undone.`
     );
     if (!go) {
       say("Nothing changed.");
