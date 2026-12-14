@@ -715,11 +715,13 @@ export function mountScene(host, kind, options = {}) {
   };
 
   let ro = null;
+  let fallbackResize = false;
   if (typeof ResizeObserver !== "undefined") {
     ro = new ResizeObserver(resize);
     ro.observe(canvas);
   } else {
     window.addEventListener("resize", resize);
+    fallbackResize = true;
   }
 
   /* Off screen means stopped. A page can hold a dozen drawings and only the
@@ -794,6 +796,7 @@ export function mountScene(host, kind, options = {}) {
       live.delete(sc);
       ro?.disconnect();
       io?.disconnect();
+      if (fallbackResize) window.removeEventListener("resize", resize);
       host.innerHTML = "";
       host.classList.remove("motion-frame");
     },
