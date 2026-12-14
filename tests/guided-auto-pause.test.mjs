@@ -44,9 +44,15 @@ test("returning to the app does not automatically resume a guided practice", () 
 
 test("pagehide also pauses a guided practice when the app is backgrounded or unloaded", () => {
   const doc = fakeDocument();
+  const listeners = new Set();
+  doc.defaultView = {
+    addEventListener(type, fn) { if (type === "pagehide") listeners.add(fn); },
+    removeEventListener(type, fn) { if (type === "pagehide") listeners.delete(fn); },
+    emit(type) { if (type === "pagehide") for (const fn of listeners) fn(); },
+  };
   let pauses = 0;
   bindGuidedAutoPause(doc, () => pauses++);
-  doc.emit("pagehide");
+  doc.defaultView.emit("pagehide");
   assert.equal(pauses, 1);
 });
 
