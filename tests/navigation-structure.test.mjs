@@ -63,3 +63,10 @@ test("specialist and journal pages highlight their parent Explore tab", () => {
   assert.doesNotMatch(app, /"\/zodiac": \["\/zodiac"\]/);
   assert.doesNotMatch(app, /"\/journal": \["\/journal"\]/);
 });
+
+
+test("tab bar listeners are bound once and read the current active tab at click time", () => {
+  assert.match(app, /if \(bar\.dataset\.bound !== "1"\)/);
+  assert.match(app, /bar\.dataset\.bound = "1"/);
+  assert.match(app, /a\.getAttribute\("aria-current"\) === "page"/);
+});
