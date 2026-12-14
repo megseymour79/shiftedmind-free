@@ -79,9 +79,12 @@ test("quick-start search phrases match the real practice catalog", () => {
 });
 
 
-test("Communication Zodiac is a persistent destination in the bottom navigation", () => {
-  assert.match(app, /const barItems = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
-  assert.match(app, /const inBar = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/zodiac"\]/);
+test("Explore is the primary hub and Communication Zodiac remains linked from it", async () => {
+  assert.match(app, /const MAIN_DESTINATIONS = \["\/dashboard", "\/reset", "\/studio", "\/connect", "\/explore"\]/);
+  assert.match(app, /\["\/zodiac", "Communication Zodiac"/);
+  const explore = await read("../explore/index.html");
+  assert.match(explore, /class="zodiac-band" href="\/zodiac"/);
+  assert.match(explore, /The Communication Zodiac/);
 });
 
 
