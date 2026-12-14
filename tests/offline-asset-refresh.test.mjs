@@ -19,6 +19,6 @@ test("every offline precache entry resolves to a file in the published site", as
   assert.equal(new Set(paths).size, paths.length, "precache paths should be unique");
   for (const path of paths) {
     const relative = path === "/" ? "../index.html" : path.endsWith("/") ? `../${path.slice(1)}index.html` : `..${path}`;
-    await assert.doesNotReject(access(new URL(relative, import.meta.url)), `missing offline asset: ${path}`);
+    await access(new URL(relative, import.meta.url)).catch(() => assert.fail(`missing offline asset: ${path}`));
   }
 });
