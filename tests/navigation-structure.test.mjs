@@ -42,7 +42,7 @@ test("every secondary menu destination has a real page entry point", async () =>
   const paths = [...block.matchAll(/\["(\/[a-z0-9-]+)"/g)].map((match) => match[1]);
   assert.ok(paths.length > 0, "secondary destinations are present");
   for (const path of paths) {
-    await access(new URL(\`..\${path}/index.html\`, import.meta.url));
+    await access(new URL(".." + path + "/index.html", import.meta.url));
   }
   assert.ok(!paths.includes("/library"), "do not show a menu link without a page");
 });
