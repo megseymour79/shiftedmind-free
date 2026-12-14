@@ -1057,9 +1057,13 @@ function unlockFilms() {
 export function setFilm(orb, on) {
   const video = orb && orb.querySelector("video[data-film]");
   if (!video) return;
-  /* The picture keeps breathing whether the practice is running or not: it is
-     the calm thing you look at while you decide to start. A pause in the
-     practice must not turn the window back into a photograph. */
+  /* The film follows the practice clock: pause and reset hold the frame, and
+     resume starts it again. This avoids motion continuing after the practice
+     itself has stopped. */
+  if (!on) {
+    video.pause();
+    return;
+  }
   keepFilmAlive(video);
 }
 
