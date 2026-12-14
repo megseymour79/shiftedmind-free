@@ -157,7 +157,10 @@ export function mountCelestial() {
   canvas.setAttribute("aria-hidden", "true");
   document.body.prepend(canvas);
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
   /* Shots are painted on their own layer, then the boxes are punched out of
      it, then the layer is laid over the stars. A trail therefore stops at a
      card or pill edge and starts again on the far side: it goes behind. */
@@ -297,6 +300,9 @@ export function mountCelestial() {
     ctx.clearRect(0, 0, w, h);
     const t = now / 1000;
     stars.forEach((s) => drawStar(s, t));
+    /* Keep the stars alive if the browser cannot allocate the secondary
+       trail canvas. Comets are optional; a failed layer must not break RAF. */
+    if (!shotCtx) return;
     if (now > nextShot) spawnShot(now);
     if (now > nextComet) spawnComet(now);
     if (!shots.length) return;
