@@ -187,7 +187,7 @@ test("the release drawing uses a luminous spiral with layered curves and the sha
   const release = scenes.slice(scenes.indexOf("function drawReleaseFragments"), scenes.indexOf("function drawBreathChamber"));
   assert.match(release, /spiral/i);
   assert.match(release, /bezierCurveTo/);
-  assert.match(release, /C\\.amber/);
-  assert.match(release, /C\\.teal/);
-  assert.match(release, /glow\\(ctx/);
+  assert.ok(release.includes("C.amber"));
+  assert.ok(release.includes("C.teal"));
+  assert.ok(release.includes("glow(ctx"));
 });
