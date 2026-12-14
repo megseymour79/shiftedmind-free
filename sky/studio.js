@@ -18,6 +18,8 @@ import {
   VOICE_STYLES,
 } from "./audio.js?v=20261212T185707";
 
+import { bindGuidedAutoPause } from "./visibility.js?v=20261214Tguidedautopause";
+
 const esc = sky.escapeHtml;
 const DURATIONS = [1, 3, 5, 10, 15];
 
@@ -45,6 +47,7 @@ const state = {
 
 let tick = null;
 let guidedTick = null;
+let releaseGuidedVisibility = null;
 const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, answers: {}, renderedAsk: null };
 /* The step of a plain practice the voice last read, so a new one is only
    spoken when the timer actually moves on to it. */
@@ -55,6 +58,11 @@ let breath = null;
 let bodyMap = null;
 
 export function mount() {
+  if (!releaseGuidedVisibility) {
+    releaseGuidedVisibility = bindGuidedAutoPause(document, () => {
+      if (guided.running && !guided.paused) toggleGuided();
+    });
+  }
   sky.mountChrome("/studio");
   sky.mountFooter();
   const s = store();
@@ -1369,6 +1377,8 @@ function stopTimer() {
    sound a room change is supposed to keep. A normal page load never calls
    this, because the whole document is going away anyway. */
 export function dispose() {
+  if (releaseGuidedVisibility) releaseGuidedVisibility();
+  releaseGuidedVisibility = null;
   releaseGuide();
   if (tick) clearInterval(tick);
   if (guidedTick) clearInterval(guidedTick);
