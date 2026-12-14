@@ -74,8 +74,8 @@ test("tab bar listeners are bound once and read the current active tab at click 
 
 test("Communication Zodiac selections create history entries so Back returns to the wheel or prior sign", async () => {
   const zodiac = await readFile(new URL("../sky/zodiac.js", import.meta.url), "utf8");
-  assert.match(zodiac, /window\.addEventListener\("popstate"/);
-  assert.match(zodiac, /if \(remember && history\.pushState\)/);
-  assert.match(zodiac, /history\.pushState\(null, "", `\/zodiac\?sign=\$\{id\}#reading`)/);
-  assert.doesNotMatch(zodiac, /history\.replaceState\(null, "", `\/zodiac\?sign=\$\{id\}#reading`)/);
+  assert.ok(zodiac.includes('window.addEventListener("popstate"'));
+  assert.ok(zodiac.includes("if (remember && history.pushState)"));
+  assert.ok(zodiac.includes('history.pushState(null, "", `/zodiac?sign=${id}#reading`)'));
+  assert.ok(!zodiac.includes('history.replaceState(null, "", `/zodiac?sign=${id}#reading`)'));
 });
