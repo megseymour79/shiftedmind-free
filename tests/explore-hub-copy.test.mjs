@@ -10,3 +10,13 @@ test("Explore's room heading does not undercount the five topic destinations", (
   assert.match(explore, /Explore by topic/);
   assert.doesNotMatch(explore, /Four rooms|Four ways in/);
 });
+
+test("Explore metadata describes the current page without the stale four-ways claim", () => {
+  const description = explore.match(/<meta name="description" content="([^"]+)"/)?.[1] || "";
+  assert.ok(description, "Explore should have a search description");
+  assert.doesNotMatch(description, /four ways/i);
+  assert.equal(
+    description,
+    "Explore your thoughts, emotions, patterns, and the ideas behind them."
+  );
+});
