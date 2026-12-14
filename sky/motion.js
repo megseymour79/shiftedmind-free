@@ -952,6 +952,10 @@ export function releaseGuide() {
     sky.destroy();
     sky = null;
   }
+  /* A released practice no longer owns its film. Pause it before its card is
+     removed or the room is disposed; ambient sound belongs to the room and
+     deliberately continues. */
+  filmsOnPage().forEach((video) => video.pause());
   stopInteractive();
   stopFilmWatchdog();
   if (filmObserver) {
