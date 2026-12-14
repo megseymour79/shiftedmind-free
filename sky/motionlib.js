@@ -605,6 +605,10 @@ const wantsMotion = () => document.documentElement.dataset.motion !== "reduced";
 
 function loop(ts) {
   frame = 0;
+  if (document.hidden) {
+    lastTs = 0;
+    return;
+  }
   if (!wantsMotion()) {
     live.forEach((sc) => sc.paint());
     return;
@@ -631,13 +635,19 @@ function loop(ts) {
 }
 
 function wake() {
-  if (!frame) frame = requestAnimationFrame(loop);
+  if (document.hidden || frame) return;
+  frame = requestAnimationFrame(loop);
 }
 
-/* One listener for the whole page: a hidden tab should not animate either. */
+/* One listener for the whole page: stop the shared frame loop while hidden. */
 if (typeof document !== "undefined") {
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) return;
+    if (document.hidden) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      lastTs = 0;
+      return;
+    }
     lastTs = 0;
     wake();
   });
