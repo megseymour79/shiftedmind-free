@@ -302,19 +302,24 @@ export function mountTapStars() {
    dive ends by changing the room instead of loading a page. Every other build
    leaves this unset and behaves exactly as before. */
 let navigate = null;
+let diveTimer = null;
 export function useNavigator(fn) {
   navigate = fn;
 }
 
 function leave(target) {
+  if (diveTimer) window.clearTimeout(diveTimer);
+  diveTimer = null;
   if (navigate && navigate(target)) return;
   location.href = target;
 }
 
 export function diveTo(target, origin) {
-  /* A dive already in flight means the second tap just wants to get on with
-     it, whatever the motion preference. */
+  /* A dive already in flight means the second tap chooses the new destination
+     immediately. Cancel the first destination's delayed leave before going. */
   if (document.querySelector(".dive")) {
+    if (diveTimer) window.clearTimeout(diveTimer);
+    diveTimer = null;
     leave(target);
     return;
   }
@@ -352,7 +357,7 @@ export function diveTo(target, origin) {
       ],
       { duration: 700, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }
     );
-    setTimeout(() => leave(target), 740);
+    diveTimer = window.setTimeout(() => leave(target), 740);
     return;
   }
 
@@ -368,7 +373,7 @@ export function diveTo(target, origin) {
   document.body.appendChild(overlay);
   document.documentElement.classList.add("diving");
   requestAnimationFrame(() => overlay.classList.add("go"));
-  setTimeout(() => leave(target), 1600);
+  diveTimer = window.setTimeout(() => leave(target), 1600);
 }
 
 /* Which taps dive: every link or [data-dive] that stays inside this site, on
@@ -420,6 +425,8 @@ export function mountDive() {
      frozen over it, so clear the well on the way in from back or forward. */
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
+    if (diveTimer) window.clearTimeout(diveTimer);
+    diveTimer = null;
     document.querySelectorAll(".dive").forEach((node) => node.remove());
     document.documentElement.classList.remove("diving");
     document.querySelectorAll(".page").forEach((node) => node.getAnimations().forEach((a) => a.cancel()));

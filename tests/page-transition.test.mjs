@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const app = await readFile(new URL("../sky/app.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
+const ui = await readFile(new URL("../sky/ui.js", import.meta.url), "utf8");
 
 test("internal page navigation has a real enter and leave transition", () => {
   assert.match(app, /installPageTransitions\(\)/);
@@ -23,4 +24,12 @@ test("a second internal navigation replaces the pending transition destination",
   assert.match(app, /let transitionTimer = null/);
   assert.match(app, /if \(transitionTimer\) window\.clearTimeout\(transitionTimer\)/);
   assert.match(app, /transitionTimer = window\.setTimeout\(\(\) => \{ location\.assign\(url\.href\); \}, 190\)/);
+});
+
+
+test("a second dive destination cancels the first destination's pending timer", () => {
+  assert.match(ui, /let diveTimer = null/);
+  assert.match(ui, /if \(diveTimer\) window\.clearTimeout\(diveTimer\)/);
+  assert.match(ui, /diveTimer = window\.setTimeout\(\(\) => leave\(target\), 740\)/);
+  assert.match(ui, /diveTimer = window\.setTimeout\(\(\) => leave\(target\), 1600\)/);
 });
