@@ -12,7 +12,7 @@ test("Explore exposes the integrated guided reflection library", () => {
 });
 
 test("all distinct attached reflection exercises are represented", () => {
-  for (const id of ["zoom-out", "weigh-thought", "friend-eyes", "thought-detective", "shifting-perspectives", "releasing-control", "private-self"]) {
+  for (const id of ["zoom-out", "weigh-thought", "friend-eyes", "thought-detective", "shifting-perspectives", "releasing-control", "private-self", "name-it", "chosen-journey"]) {
     assert.match(page, new RegExp('id:"' + id + '"'));
   }
 });
