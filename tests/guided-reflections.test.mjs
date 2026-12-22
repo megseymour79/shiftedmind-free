@@ -13,7 +13,7 @@ test("Explore exposes the integrated guided reflection library", () => {
 });
 
 test("all distinct attached reflection exercises are represented", () => {
-  for (const id of ["zoom-out", "weigh-thought", "friend-eyes", "thought-detective", "shifting-perspectives", "releasing-control", "private-self", "name-it", "chosen-journey", "word-alchemy"]) {
+  for (const id of ["zoom-out", "weigh-thought", "friend-eyes", "thought-detective", "shifting-perspectives", "releasing-control", "private-self", "name-it", "chosen-journey", "word-alchemy", "release-shift-let-go"]) {
     assert.match(page, new RegExp('id:"' + id + '"'));
   }
 });
@@ -27,7 +27,7 @@ test("the reflection experience saves locally and supports export", () => {
 
 test("the reflection experience includes progress, back, skip, completion and reduced motion support", () => {
   for (const marker of ['id="progressFill"', 'id="back"', 'id="skip"', 'id="finish"', 'id="summary"']) assert.ok(page.includes(marker), marker);
-  assert.match(page, /prefers-reduced-motion:reduce/);
+  assert.match(page, /prefers-reduced-motion:reduce/);\n  assert.match(page, /releaseVisual/);\n  assert.match(page, /Release · Unwind/);\n  assert.match(page, /Settle · Return to now/);
 });
 
 test("the new reflection route is included in the offline page manifest", () => {
