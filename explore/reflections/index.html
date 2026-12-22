@@ -39,7 +39,7 @@ let current=null,step=0,answers={},stepList=[];
 const storeKey=id=>"shiftedmind-guided-reflection:"+id;
 function cardMarkup(e){return '<a class="card room-card exercise-card" href="#'+e.id+'" data-open="'+e.id+'"><span class="meta">'+e.category+' · '+e.time+'</span><h2 class="display h2">'+esc(e.title)+'</h2><p>'+esc(e.desc)+'</p><span class="room-card__go">Begin reflection →</span></a>'}
 $("library").innerHTML=E.map(cardMarkup).join("");
-function flatten(e){return e.sections.flatMap((s,si)=>s.questions.map((q,qi)=>({...q,section:s.title,si,qi})))}
+function flatten(e){return e.sections.flatMap((s,si)=>s[1].map((q,qi)=>({...q,section:s[0],si,qi})))}
 function start(id){current=E.find(x=>x.id===id);if(!current)return;answers=JSON.parse(localStorage.getItem(storeKey(id))||"{}");stepList=flatten(current);step=0;$("library").classList.add("hidden");$("finish").classList.add("hidden");$("work").classList.remove("hidden");$("exerciseName").textContent=current.title;render();window.scrollTo({top:0,behavior:"auto"});}
 function persist(){try{localStorage.setItem(storeKey(current.id),JSON.stringify(answers));$("saveStatus").textContent="Saved on this device."}catch{$("saveStatus").textContent="Could not save in this browser. You can download your answers when finished."}}
 function render(){const q=stepList[step];if(!q){finish();return}const done=step; $("progressText").textContent="PROMPT "+(step+1)+" OF "+stepList.length;$("progressFill").style.width=((step+1)/stepList.length*100)+"%";$("sectionName").textContent=q.section;$("promptTitle").textContent=q.q;$("back").disabled=step===0;$("next").textContent=step===stepList.length-1?"Finish →":"Continue →";let v=answers[step]??(q.type==="multi"?[]:"");let html="";
