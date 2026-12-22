@@ -27,7 +27,10 @@ test("the reflection experience saves locally and supports export", () => {
 
 test("the reflection experience includes progress, back, skip, completion and reduced motion support", () => {
   for (const marker of ['id="progressFill"', 'id="back"', 'id="skip"', 'id="finish"', 'id="summary"']) assert.ok(page.includes(marker), marker);
-  assert.match(page, /prefers-reduced-motion:reduce/);\n  assert.match(page, /releaseVisual/);\n  assert.match(page, /Release · Unwind/);\n  assert.match(page, /Settle · Return to now/);
+  assert.match(page, /prefers-reduced-motion:reduce/);
+  assert.match(page, /releaseVisual/);
+  assert.match(page, /Release · Unwind/);
+  assert.match(page, /Settle · Return to now/);
 });
 
 test("the new reflection route is included in the offline page manifest", () => {
