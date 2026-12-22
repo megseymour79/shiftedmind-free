@@ -9,5 +9,7 @@ test("reflection resume handles blocked or malformed local storage without crash
   assert.match(page, /try\s*\{[^}]*localStorage\.getItem\(storeKey\(id\)\)/s);
   assert.match(page, /catch\s*\{\s*return\s*\{\s*\}\s*\}/);
   assert.match(page, /answers=loadAnswers\(id\)/);
-  assert.doesNotMatch(page, /answers=JSON\.parse\(localStorage\.getItem\(storeKey\(id\)\)\|\|\"\{\}\"\)/);
-  assert.match(page, /function persist\\(\\)[^}]*return true/s);\n  assert.match(page, /This browser blocked local saving/);\n});\n
+  assert.doesNotMatch(page, /answers=JSON\.parse\(localStorage\.getItem\(storeKey\(id\)\)\|\|"\{\}"\)/);
+  assert.match(page, /function persist\(\)[^}]*return true/s);
+  assert.match(page, /This browser blocked local saving/);
+});
