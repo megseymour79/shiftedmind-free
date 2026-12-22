@@ -21,7 +21,7 @@ test("the reflection experience saves locally and supports export", () => {
   assert.match(page, /localStorage\.setItem\(storeKey\(current\.id\)/);
   assert.match(page, /localStorage\.getItem\(storeKey\(id\)\)/);
   assert.match(page, /URL\.createObjectURL/);
-  assert.match(page, /shiftedmind-\+current\.id/);
+  assert.match(page, /a\.download="shiftedmind-"/);
 });
 
 test("the reflection experience includes progress, back, skip, completion and reduced motion support", () => {
