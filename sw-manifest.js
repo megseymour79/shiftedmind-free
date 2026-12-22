@@ -13,6 +13,7 @@ self.__PRECACHE = [
   "/connect/understand/",
   "/connect/words/",
   "/explore/",
+  "/explore/reflections/",
   "/explore/self-awareness/",
   "/explore/emotions/",
   "/explore/perspective/",
