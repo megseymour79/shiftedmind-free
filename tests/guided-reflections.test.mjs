@@ -8,7 +8,8 @@ const precache = await readFile(new URL("../sw-manifest.js", import.meta.url), "
 
 test("Explore exposes the integrated guided reflection library", () => {
   assert.match(explore, /href="\/explore\/reflections"/);
-  assert.match(page, /Guided Reflections/);\n  assert.match(page, /href="\\/studio\\?ex=five-senses"/);
+  assert.match(page, /Guided Reflections/);
+  assert.match(page, /href="\/studio\?ex=five-senses"/);
 });
 
 test("all distinct attached reflection exercises are represented", () => {
