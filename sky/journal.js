@@ -353,8 +353,12 @@ function mergeInto(base, extra, depth = 0) {
     return added;
   }
   if (base && extra && typeof base === "object" && typeof extra === "object" && depth < 4) {
+    // Imported backups are untrusted data. Never traverse inherited properties
+    // or assign prototype-related keys while merging nested records.
+    const blockedKeys = new Set(["__proto__", "prototype", "constructor"]);
     for (const [key, value] of Object.entries(extra)) {
-      if (!(key in base) || base[key] == null) {
+      if (blockedKeys.has(key)) continue;
+      if (!Object.hasOwn(base, key) || base[key] == null) {
         base[key] = value;
         added += 1;
       } else {
