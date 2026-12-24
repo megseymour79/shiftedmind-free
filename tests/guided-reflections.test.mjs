@@ -12,6 +12,13 @@ test("Explore exposes the integrated guided reflection library", () => {
   assert.match(page, /href="\/exercises\/original\/five-senses\.html"/);
 });
 
+test("guided reflection cards launch only their original interactive exercise pages", () => {
+  assert.match(page, /const ORIGINAL=/);
+  assert.match(page, /E\.filter\(e=>ORIGINAL\[e\.id\]\)/);
+  assert.match(page, /href="\+esc\(ORIGINAL\[e\.id\]\)/);
+  assert.doesNotMatch(page, /Begin reflection →/);
+});
+
 test("all distinct attached reflection exercises are represented", () => {
   for (const id of ["zoom-out", "weigh-thought", "friend-eyes", "thought-detective", "shifting-perspectives", "releasing-control", "private-self", "name-it", "chosen-journey", "word-alchemy", "release-shift-let-go"]) {
     assert.match(page, new RegExp('id:"' + id + '"'));
