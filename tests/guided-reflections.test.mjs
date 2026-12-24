@@ -15,7 +15,7 @@ test("Explore exposes the integrated guided reflection library", () => {
 test("guided reflection cards launch only their original interactive exercise pages", () => {
   assert.match(page, /const ORIGINAL=/);
   assert.match(page, /E\.filter\(e=>ORIGINAL\[e\.id\]\)/);
-  assert.match(page, /href="\+esc\(ORIGINAL\[e\.id\]\)/);
+  assert.match(page, /href=\x27\+esc\(ORIGINAL\[e\.id\]\)\+\x27/);
   assert.doesNotMatch(page, /Begin reflection →/);
 });
 
