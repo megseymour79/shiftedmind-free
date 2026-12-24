@@ -9,7 +9,7 @@ const precache = await readFile(new URL("../sw-manifest.js", import.meta.url), "
 test("Explore exposes the integrated guided reflection library", () => {
   assert.match(explore, /href="\/explore\/reflections"/);
   assert.match(page, /Guided Reflections/);
-  assert.match(page, /href="\/studio\?ex=five-senses"/);
+  assert.match(page, /href="\/exercises\/original\/five-senses\.html"/);
 });
 
 test("all distinct attached reflection exercises are represented", () => {
@@ -28,7 +28,8 @@ test("the reflection experience saves locally and supports export", () => {
 test("the reflection experience includes progress, back, skip, completion and reduced motion support", () => {
   for (const marker of ['id="progressFill"', 'id="back"', 'id="skip"', 'id="finish"', 'id="summary"']) assert.ok(page.includes(marker), marker);
   assert.match(page, /prefers-reduced-motion:reduce/);
-  assert.match(page, /releaseVisual/);
+  assert.match(page, /id="originalExperience"/);
+  assert.match(page, /"release-shift-let-go":"\/exercises\/original\/release-shift-let-go\.html"/);
   assert.match(page, /Release · Unwind/);
   assert.match(page, /Settle · Return to now/);
 });
