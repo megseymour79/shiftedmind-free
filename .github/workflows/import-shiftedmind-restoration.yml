@@ -2,6 +2,11 @@ name: Import ShiftedMind restoration package
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/original-attached-animated-exercises
+    paths:
+      - .github/workflows/import-shiftedmind-restoration.yml
 
 permissions:
   contents: write
@@ -20,27 +25,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for part in 1 2 3; do
-            file="restoration-upload/ShiftedMind_Restoration_Part_${part}_of_3.zip"
-            test -s "$file" || { echo "Missing required archive: $file"; exit 1; }
-            unzip -t "$file"
-          done
           rm -rf /tmp/shiftedmind-restoration
           mkdir -p /tmp/shiftedmind-restoration
           for part in 1 2 3; do
-            unzip -oq "restoration-upload/ShiftedMind_Restoration_Part_${part}_of_3.zip" -d /tmp/shiftedmind-restoration
+            file="ShiftedMind_Restoration_Part_${part}_of_3.zip"
+            test -s "$file" || { echo "Missing required archive at repository root: $file"; exit 1; }
+            unzip -t "$file"
+            unzip -oq "$file" -d /tmp/shiftedmind-restoration
           done
-          test "$(find /tmp/shiftedmind-restoration/exercises/original -maxdepth 1 -name '*.html' | wc -l)" -eq 10
-          test "$(find /tmp/shiftedmind-restoration/assets/37-motion-graphics/GIF -maxdepth 1 -name '*.gif' | wc -l)" -eq 37
-          test "$(find /tmp/shiftedmind-restoration/assets/37-motion-graphics/PNG -maxdepth 1 -name '*.png' | wc -l)" -eq 37
+          root=/tmp/shiftedmind-restoration
+          if [ ! -d "$root/exercises/original" ]; then
+            candidate=$(find "$root" -type d -path '*/exercises/original' -print -quit)
+            test -n "$candidate" || { echo "Could not locate exercises/original in extracted archives"; exit 1; }
+            root="${candidate%/exercises/original}"
+          fi
+          test "$(find "$root/exercises/original" -maxdepth 1 -name '*.html' | wc -l)" -eq 10
+          test "$(find "$root/assets/37-motion-graphics/GIF" -maxdepth 1 -name '*.gif' | wc -l)" -eq 37
+          test "$(find "$root/assets/37-motion-graphics/PNG" -maxdepth 1 -name '*.png' | wc -l)" -eq 37
           mkdir -p exercises/original assets/37-motion-graphics tests
-          cp -a /tmp/shiftedmind-restoration/exercises/original/. exercises/original/
-          cp -a /tmp/shiftedmind-restoration/assets/37-motion-graphics/. assets/37-motion-graphics/
-          cp -a /tmp/shiftedmind-restoration/tests/. tests/
-          cp /tmp/shiftedmind-restoration/RESTORATION-AUDIT.md ./RESTORATION-AUDIT.md
-          cp /tmp/shiftedmind-restoration/RESTORATION-AUDIT.json ./RESTORATION-AUDIT.json
-          cp /tmp/shiftedmind-restoration/README.md ./RESTORATION-README.md
-          cp /tmp/shiftedmind-restoration/NODE-TEST-RESULT.txt ./RESTORATION-NODE-TEST-RESULT.txt
+          cp -a "$root/exercises/original/." exercises/original/
+          cp -a "$root/assets/37-motion-graphics/." assets/37-motion-graphics/
+          cp -a "$root/tests/." tests/
+          cp "$root/RESTORATION-AUDIT.md" ./RESTORATION-AUDIT.md
+          cp "$root/RESTORATION-AUDIT.json" ./RESTORATION-AUDIT.json
+          cp "$root/README.md" ./RESTORATION-README.md
+          cp "$root/NODE-TEST-RESULT.txt" ./RESTORATION-NODE-TEST-RESULT.txt
 
       - name: Run restoration regression test
         run: node --test tests/original-animated-exercises.test.mjs
