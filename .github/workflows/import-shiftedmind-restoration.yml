@@ -29,7 +29,10 @@ jobs:
           mkdir -p /tmp/shiftedmind-restoration
           for part in 1 2 3; do
             file="ShiftedMind_Restoration_Part_${part}_of_3.zip"
-            test -s "$file" || { echo "Missing required archive at repository root: $file"; exit 1; }
+            if [ ! -s "$file" ]; then
+              file="restoration-upload/ShiftedMind_Restoration_Part_${part}_of_3.zip"
+            fi
+            test -s "$file" || { echo "Missing required archive: ShiftedMind_Restoration_Part_${part}_of_3.zip"; exit 1; }
             unzip -t "$file"
             unzip -oq "$file" -d /tmp/shiftedmind-restoration
           done
