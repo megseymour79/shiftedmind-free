@@ -1,0 +1,247 @@
+{
+  "original_exercises": [
+    {
+      "file": "thought-detective.html",
+      "bytes": 27612,
+      "sha256": "91fa9d152c3bc39fa608b2baabdc66ba5ed15bbd782f3562b7baf46d0eb57b09",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "name-it-to-tame-it.html",
+      "bytes": 25398,
+      "sha256": "42d58e6792647803bf20b9c19441807e9ba9d51693e972328e0ec927d1d40d16",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "through-a-friends-eyes.html",
+      "bytes": 23844,
+      "sha256": "8d88bc2fa5d85aa84719dd288361ac8f725932d2e3b6a31f038f85e2543c262c",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "five-senses.html",
+      "bytes": 21805,
+      "sha256": "4e34d4c73467a58ab8aa7ea3cd1e9836714e1ae237d51d4d408cef29132e840d",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 1,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "physiological-sigh.html",
+      "bytes": 13575,
+      "sha256": "540966ae6bfa5b2a8f1fbb549676795130d4859a2e3a60a58cfdc28aa3d49d63",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 1,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "release-shift-let-go.html",
+      "bytes": 20649,
+      "sha256": "a61d1f6afc406e256e61910dc4979093b0b31c68a179e591d48e131e673e4a62",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 1,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "reset-shift-anchor.html",
+      "bytes": 15643,
+      "sha256": "8d2cc4597f204065fc4a407b982e356195d9286cad778e4d508a635a0b057139",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 1,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "weigh-the-thought.html",
+      "bytes": 26907,
+      "sha256": "609a0cb8e1908ec243b0108766a1580e93ce2df1b576f6c29fbea5c79e50715d",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "word-alchemy.html",
+      "bytes": 26342,
+      "sha256": "ca73ae5a62cf1bac87fe05de0073295410d7e18ec66464b1336f91e8805ef7a1",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    },
+    {
+      "file": "zoom-out.html",
+      "bytes": 25078,
+      "sha256": "4458075ecd2d8de80c1f77a859bdcaa421109d724ea54413ea06ea0fb60fbeff",
+      "canvas": true,
+      "requestAnimationFrame": true,
+      "scripts": 2,
+      "audio": true,
+      "external_refs": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      ]
+    }
+  ],
+  "script_syntax_checks": [
+    {
+      "file": "thought-detective.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "thought-detective.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "name-it-to-tame-it.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "name-it-to-tame-it.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "through-a-friends-eyes.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "through-a-friends-eyes.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "five-senses.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "physiological-sigh.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "release-shift-let-go.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "reset-shift-anchor.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "weigh-the-thought.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "weigh-the-thought.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "word-alchemy.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "word-alchemy.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "zoom-out.html",
+      "script": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "file": "zoom-out.html",
+      "script": 2,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "gif_count": 37,
+  "gif_dimensions": [
+    [
+      1200,
+      1000
+    ]
+  ],
+  "gif_frame_counts": [
+    2
+  ],
+  "gif_durations": [
+    [
+      300,
+      300
+    ]
+  ],
+  "gif_loops": [
+    0
+  ],
+  "gif_frame_difference_range": [
+    0.879,
+    1.734
+  ],
+  "node_test_exit_code": 0,
+  "node_test_output": "TAP version 13\n# Subtest: all original animated exercise pages retain canvas and script code\nok 1 - all original animated exercise pages retain canvas and script code\n  ---\n  duration_ms: 9.315507\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.901264\n"
+}

@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Five senses</title>
+<meta name="claude:search" content="Interactive 5-4-3-2-1 grounding exercise. A meditating figure sits inside five colored petals for sight, touch, hearing, smell and taste. Tap through each sense at your own pace while its icon animates and a constellation of light connects them. Soft night ambience and sound cues. From ShiftedMind.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: five petals around a meditating figure fill the upper canvas; sense label, prompt, tally dots and controls sit low. */
+:root{
+  color-scheme:dark;
+  --night:#06081c;
+  --gold:#f4c95d;
+  --mist:#d4d6f4;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 18px;box-sizing:border-box;max-width:560px;margin:0 auto;pointer-events:none}
+.ui button{pointer-events:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.chip{font:inherit;font-size:.78rem;letter-spacing:.08em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(212,214,244,.25);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.bottom{margin-top:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+#label{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.2em}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.4rem,5.4vw,1.95rem);line-height:1.2;margin:0;max-width:20em;text-wrap:balance;transition:opacity .35s}
+#sub{font-size:.9rem;line-height:1.45;opacity:.75;margin:0;max-width:26em;min-height:2.6em;transition:opacity .35s}
+.dots{display:flex;gap:10px;min-height:14px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(244,201,93,.55);transition:all .4s}
+.dots i.on{background:var(--gold);box-shadow:0 0 10px rgba(244,201,93,.8)}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+#go{font:inherit;font-weight:400;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 30px;cursor:pointer;transition:background .2s}
+#go:hover{background:rgba(244,201,93,.22)}
+#skip{font:inherit;font-size:.8rem;letter-spacing:.1em;color:var(--mist);background:none;border:none;opacity:.6;cursor:pointer;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+
+<canvas id="c" aria-label="Five senses: sight, touch, hearing, smell and taste" role="img"></canvas>
+<main class="ui">
+  <div class="top">
+    <span class="brand">ShiftedMind</span>
+    <button class="chip" id="snd" aria-pressed="true">Sound on</button>
+  </div>
+  <div class="bottom">
+    <div id="label"></div>
+    <p id="cue" aria-live="polite">Return to the present, one sense at a time. Move at your own pace.</p>
+    <p id="sub">Tap each sense petal to revisit it, or use the button to move along.</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="row">
+      <button id="go">Begin</button>
+      <button id="skip" hidden>Skip this sense</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,S=1,CX=0,CY=0,dpr=1;
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);S=Math.min(W*0.38,H*0.17);CX=W/2;CY=H*0.33}
+addEventListener('resize',resize);resize();
+
+const sm=x=>x*x*(3-2*x),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const SENSES=[
+ {k:'see',label:'See',n:5,col:[60,130,250],col2:[130,205,255],cue:'Notice five things you can see.',sub:'Let your eyes rest on each one for a moment.'},
+ {k:'feel',label:'Feel',n:4,col:[245,160,30],col2:[255,220,120],cue:'Notice four things you can feel.',sub:'Your feet, your seat, the air on your skin.'},
+ {k:'hear',label:'Hear',n:3,col:[235,120,40],col2:[255,185,100],cue:'Notice three things you can hear.',sub:'Near, far, and the quiet between.'},
+ {k:'smell',label:'Smell',n:2,col:[50,180,105],col2:[130,230,160],cue:'Notice two things you can smell.',sub:'Or call to mind a scent you love.'},
+ {k:'taste',label:'Taste',n:1,col:[160,70,215],col2:[215,140,255],cue:'Notice one thing you can taste.',sub:'Rest your attention in your mouth.'}
+];
+const ANG=[-90,-18,54,126,198].map(d=>d*Math.PI/180);
+const IR=0.78,PX=ANG.map(a=>Math.cos(a)*IR),PY=ANG.map(a=>Math.sin(a)*IR);
+
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:140},()=>({x:rnd(),y:rnd(),r:0.4+rnd()*1.1,ph:rnd()*6.28}));
+
+/* ---------- state ---------- */
+let step=-1;const counts=[0,0,0,0,0],done=[false,false,false,false,false],actT=[0,0,0,0,0],doneT=[9,9,9,9,9],link=[0,0,0,0,0];
+let starA=0,time=0,last=performance.now(),tint=[40,50,120];
+
+/* ---------- icons (upright, centred at 0,0, half-size ~0.2) ---------- */
+function iconEye(o,c){
+  const w=0.2,h=0.11*Math.max(0.05,o);
+  ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*2,w,0);ctx.quadraticCurveTo(0,h*2,-w,0);ctx.closePath();ctx.fill();
+  if(o>0.2){
+    ctx.save();ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*2,w,0);ctx.quadraticCurveTo(0,h*2,-w,0);ctx.clip();
+    ctx.fillStyle=rgba(c,1);ctx.beginPath();ctx.arc(0,0,0.085,0,6.283);ctx.fill();
+    ctx.fillStyle='#071030';ctx.beginPath();ctx.arc(0,0,0.04,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(0.03,-0.03,0.015,0,6.283);ctx.fill();ctx.restore();
+  }
+}
+function iconHand(){
+  ctx.lineCap='round';ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=0.036;
+  [[-0.06,0.16],[-0.02,0.2],[0.02,0.19],[0.06,0.14]].forEach(([x,h])=>{ctx.beginPath();ctx.moveTo(x,0.0);ctx.lineTo(x,-h);ctx.stroke()});
+  ctx.beginPath();ctx.moveTo(-0.08,0.06);ctx.lineTo(-0.15,-0.03);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,0.06,0.09,0.09,0,0,6.283);ctx.fill();
+}
+function iconEar(c){
+  ctx.beginPath();ctx.moveTo(0.02,0.17);
+  ctx.bezierCurveTo(-0.12,0.17,-0.15,0.02,-0.15,-0.05);ctx.bezierCurveTo(-0.15,-0.19,0,-0.21,0.08,-0.15);
+  ctx.bezierCurveTo(0.16,-0.1,0.14,0.0,0.06,0.04);ctx.bezierCurveTo(0,0.08,0.02,0.12,0.02,0.17);ctx.fill();
+  ctx.strokeStyle=rgba(c,0.9);ctx.lineWidth=0.02;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-0.07,0.0);ctx.bezierCurveTo(-0.08,-0.1,0.02,-0.12,0.04,-0.06);ctx.stroke();
+}
+function iconNose(c){
+  ctx.beginPath();ctx.moveTo(0,-0.18);ctx.bezierCurveTo(0.06,-0.05,0.09,0.05,0.14,0.1);ctx.bezierCurveTo(0.12,0.16,0.05,0.16,0,0.12);
+  ctx.bezierCurveTo(-0.05,0.16,-0.12,0.16,-0.14,0.1);ctx.bezierCurveTo(-0.09,0.05,-0.06,-0.05,0,-0.18);ctx.fill();
+  ctx.fillStyle=rgba(c,0.9);[-1,1].forEach(s=>{ctx.beginPath();ctx.ellipse(s*0.055,0.1,0.025,0.017,s*0.4,0,6.283);ctx.fill()});
+}
+function iconLips(c){
+  ctx.beginPath();ctx.moveTo(-0.18,0);ctx.bezierCurveTo(-0.1,-0.11,-0.03,-0.1,0,-0.05);ctx.bezierCurveTo(0.03,-0.1,0.1,-0.11,0.18,0);
+  ctx.bezierCurveTo(0.1,0.13,-0.1,0.13,-0.18,0);ctx.fill();
+  ctx.strokeStyle=rgba(c,0.95);ctx.lineWidth=0.016;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-0.17,0);ctx.quadraticCurveTo(0,0.035,0.17,0);ctx.stroke();
+}
+
+/* ---------- drawing ---------- */
+function petal(i,state,pulse){
+  const c=SENSES[i].col,c2=SENSES[i].col2;
+  const a=state==='active'?0.78+0.14*pulse:state==='done'?0.5:0.17;
+  ctx.save();ctx.rotate(ANG[i]);
+  ctx.beginPath();ctx.moveTo(0.3,0);ctx.bezierCurveTo(0.55,-0.4,1.0,-0.42,1.2,0);ctx.bezierCurveTo(1.0,0.42,0.55,0.4,0.3,0);
+  const g=ctx.createLinearGradient(0.3,0,1.2,0);g.addColorStop(0,rgba(c,a*0.55));g.addColorStop(1,rgba(c2,a));
+  ctx.fillStyle=g;
+  if(state==='active'){ctx.shadowColor=rgba(c2,0.9);ctx.shadowBlur=24*dpr}
+  ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle=state==='done'?'rgba(244,201,93,.6)':rgba(c2,state==='active'?0.9:0.25);ctx.lineWidth=1.2/S;ctx.stroke();
+  ctx.restore();
+}
+function icon(i,state){
+  const c=SENSES[i].col,x=PX[i],y=PY[i];
+  const br=state==='active'?1:state==='done'?0.9:0.4;
+  ctx.save();ctx.translate(x,y);
+  const sc=state==='active'?1.12+0.04*Math.sin(time*2):1;ctx.scale(sc,sc);
+  ctx.fillStyle=`rgba(255,255,255,${br})`;
+  const t=actT[i];
+  if(i===0)iconEye(state==='active'?sm(cl(t/1.4)):state==='done'?1:0.1,c);
+  else if(i===1)iconHand();
+  else if(i===2)iconEar(c);
+  else if(i===3)iconNose(c);
+  else iconLips(c);
+  ctx.restore();
+}
+function senseFx(i,state){
+  const c2=SENSES[i].col2,x=PX[i],y=PY[i];
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  if(state==='active'){
+    const t=actT[i];
+    if(i===0){
+      const o=sm(cl((t-0.4)/1.2));
+      for(let r=0;r<12;r++){const a=r/12*6.283+time*0.1,r0=0.26,r1=0.26+0.1*(0.5+0.5*Math.sin(time*2+r));
+        ctx.strokeStyle=rgba(c2,0.55*o);ctx.lineWidth=1.2/S;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);ctx.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);ctx.stroke()}
+    }else if(i===1){
+      for(let j=0;j<2;j++){const p=((t/1.8)+j*0.5)%1;ctx.strokeStyle=`rgba(255,215,110,${(1-p)*0.75})`;ctx.lineWidth=2.5/S;ctx.beginPath();ctx.arc(x,y,0.16+p*0.34,0,6.283);ctx.stroke()}
+      const gl=ctx.createRadialGradient(x,y,0,x,y,0.3);gl.addColorStop(0,`rgba(255,215,110,${0.3+0.25*Math.sin(t*3.5)})`);gl.addColorStop(1,'rgba(255,215,110,0)');ctx.fillStyle=gl;ctx.fillRect(x-0.3,y-0.3,0.6,0.6);
+    }else if(i===2){
+      const out=ANG[2];
+      for(let j=0;j<3;j++){const p=((time*0.55)+j/3)%1,r=0.2+p*0.36;ctx.strokeStyle=rgba(c2,(1-p)*0.85);ctx.lineWidth=2.2/S;ctx.beginPath();ctx.arc(x,y,r,out-0.75,out+0.75);ctx.stroke()}
+    }else if(i===3){
+      for(let j=0;j<26;j++){
+        const u=((time*0.16+j/26)%1),a=u*6.283*1.6+j*0.9,rr=0.12+0.2*u+0.04*Math.sin(a*2+j);
+        const px=x+Math.cos(a)*rr*1.15,py=y+Math.sin(a)*rr*0.8;
+        ctx.fillStyle=rgba(c2,Math.sin(u*3.1416)*0.8);ctx.beginPath();ctx.arc(px,py,(1.2+1.6*Math.sin(u*3.1416))/S,0,6.283);ctx.fill();
+      }
+    }else{
+      const gl=ctx.createRadialGradient(x,y,0,x,y,0.32);const k=0.3+0.25*Math.sin(t*2.2);
+      gl.addColorStop(0,`rgba(230,140,255,${k+0.15})`);gl.addColorStop(1,'rgba(200,100,255,0)');ctx.fillStyle=gl;ctx.fillRect(x-0.34,y-0.34,0.68,0.68);
+      for(let j=0;j<6;j++){const a=j*1.05+time*0.5,r=0.22+0.04*Math.sin(time*2+j);ctx.fillStyle=`rgba(240,190,255,${0.3+0.3*Math.sin(time*3+j)})`;ctx.beginPath();ctx.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,1.6/S,0,6.283);ctx.fill()}
+    }
+  }else if(state==='done'){
+    const p=doneT[i];
+    if(p<1.4){ctx.strokeStyle=`rgba(244,201,93,${(1-p/1.4)*0.8})`;ctx.lineWidth=2/S;ctx.beginPath();ctx.arc(x,y,0.2+p*0.3,0,6.283);ctx.stroke()}
+    const gl=ctx.createRadialGradient(x,y,0,x,y,0.28);gl.addColorStop(0,'rgba(244,201,93,0.28)');gl.addColorStop(1,'rgba(244,201,93,0)');ctx.fillStyle=gl;ctx.fillRect(x-0.3,y-0.3,0.6,0.6);
+  }
+  ctx.restore();
+}
+function silhouette(a){
+  const gl=ctx.createRadialGradient(0,0,0,0,0,0.5+0.35*a);
+  gl.addColorStop(0,`rgba(255,200,90,${0.25+0.5*a})`);gl.addColorStop(1,'rgba(255,170,60,0)');
+  ctx.fillStyle=gl;ctx.fillRect(-1,-1,2,2);
+  ctx.save();ctx.translate(0,0.02);
+  ctx.fillStyle='#2a1708';ctx.strokeStyle=`rgba(255,205,110,${0.5+0.4*a})`;ctx.lineWidth=1.4/S;
+  ctx.shadowColor='rgba(255,190,80,.8)';ctx.shadowBlur=(8+14*a)*dpr;
+  ctx.beginPath();ctx.arc(0,-0.12,0.065,0,6.283);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-0.1,-0.03);ctx.quadraticCurveTo(-0.14,0.08,-0.11,0.12);ctx.lineTo(0.11,0.12);ctx.quadraticCurveTo(0.14,0.08,0.1,-0.03);ctx.quadraticCurveTo(0,-0.07,-0.1,-0.03);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,0.15,0.17,0.05,0,0,6.283);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+function constellation(){
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  const seg=(i,j,p,al,w)=>{
+    if(p<=0)return;const x0=PX[i],y0=PY[i],x1=x0+(PX[j]-x0)*p,y1=y0+(PY[j]-y0)*p;
+    ctx.strokeStyle=`rgba(255,225,150,${al*0.3})`;ctx.lineWidth=w*3/S;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,235,185,${al})`;ctx.lineWidth=w/S;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+  };
+  for(let i=0;i<5;i++)seg(i,(i+1)%5,link[i],0.85,1.5);
+  if(starA>0)for(let i=0;i<5;i++)seg(i,(i+2)%5,starA,0.45,1);
+  for(let i=0;i<5;i++)if(done[i]){
+    const tw=0.6+0.4*Math.sin(time*1.6+i*1.3);
+    ctx.fillStyle=`rgba(255,240,200,${tw})`;ctx.beginPath();ctx.arc(PX[i],PY[i],2.6/S,0,6.283);ctx.fill();
+  }
+  ctx.restore();
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#04061a');bg.addColorStop(1,'#0b0c30');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const tg=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*0.7);tg.addColorStop(0,rgba(tint,0.22));tg.addColorStop(1,rgba(tint,0));ctx.fillStyle=tg;ctx.fillRect(0,0,W,H);
+  for(const s of stars){const tw=reduce?0.7:0.5+0.5*Math.sin(time*0.8+s.ph);ctx.fillStyle=`rgba(220,225,255,${0.2+0.5*tw})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+  ctx.setTransform(dpr*S,0,0,dpr*S,dpr*CX,dpr*CY);
+  const pulse=0.5+0.5*Math.sin(time*2.2);
+  const states=SENSES.map((_,i)=>i===step?'active':done[i]?'done':'dormant');
+  for(let i=0;i<5;i++)petal(i,states[i],pulse);
+  const dc=done.filter(Boolean).length;
+  silhouette(dc/5);
+  if(step===5){ctx.save();ctx.rotate(time*0.1);ctx.strokeStyle='rgba(244,201,93,.35)';ctx.lineWidth=1/S;ctx.setLineDash([0.02,0.05]);ctx.beginPath();ctx.arc(0,0,0.34,0,6.283);ctx.stroke();ctx.restore()}
+  constellation();
+  for(let i=0;i<5;i++){icon(i,states[i]);senseFx(i,states[i])}
+}
+
+/* ---------- audio ---------- */
+let ac=null,master=null,echo=null,soundOn=true,noiseBuf=null,nextTw=0;
+function initAudio(){
+  if(ac){ac.resume();master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,0.8);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,1.2);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;lp.connect(master);
+  [98,130.81,196,261.63].forEach((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*6;g.gain.value=0.045/(1+i*0.4);
+    const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=0.04+i*0.025;lg.gain.value=g.gain.value*0.6;lf.connect(lg);lg.connect(g.gain);lf.start();
+    o.connect(g);g.connect(lp);o.start();
+  });
+  const dl=ac.createDelay(1);dl.delayTime.value=0.34;const fb=ac.createGain();fb.gain.value=0.42;const ef=ac.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2400;
+  echo=ac.createGain();echo.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);ef.connect(master);
+  noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function ping(f,t0,dur,vol,dest,type){
+  const t=ac.currentTime+t0;
+  [[1,1],[2.01,0.2]].forEach(([m,v])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.1);
+  });
+}
+function swell(freqs,dur,vol){
+  const t=ac.currentTime;
+  freqs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*0.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.1)});
+}
+function cueSound(i){
+  if(!ac)return;
+  swell([196,246.94,329.63],2.8,0.035);
+  if(i===0){ping(659.25,0.2,3,0.12);ping(987.77,0.4,3,0.07)}
+  else if(i===1){[0.2,0.9].forEach(d=>{const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=196;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.25);g.gain.exponentialRampToValueAtTime(0.0001,t+1.1);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.2)})}
+  else if(i===2){[0,0.45,0.9].forEach((d,j)=>ping(783.99,0.2+d,1.6,0.1-j*0.02,echo))}
+  else if(i===3){const t=ac.currentTime+0.1,s=ac.createBufferSource();s.buffer=noiseBuf;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(1500,t+3);
+    const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.07,t+1.4);g.gain.linearRampToValueAtTime(0,t+3);s.connect(bp);bp.connect(g);g.connect(master);s.start(t);s.stop(t+3.1)}
+  else{ping(293.66,0.2,2,0.16);ping(587.33,0.25,1.2,0.05,null,'triangle')}
+}
+const PENT=[523.25,587.33,659.25,783.99,880];
+function noticed(n){if(ac)ping(PENT[(n-1)%5],0,1.8,0.09)}
+function finaleSound(){if(!ac)return;swell([261.63,329.63,392,523.25],5,0.05);ping(1046.5,0.8,4,0.08);ping(1318.5,1.2,4,0.05)}
+
+/* ---------- ui ---------- */
+const label=$('label'),cue=$('cue'),sub=$('sub'),dots=$('dots'),go=$('go'),skip=$('skip'),snd=$('snd');
+let swapT=0;
+function setText(l,c,s){clearTimeout(swapT);cue.style.opacity=0;sub.style.opacity=0;swapT=setTimeout(()=>{label.textContent=l;cue.textContent=c;sub.textContent=s;cue.style.opacity=1;sub.style.opacity=0.75},300)}
+function renderDots(){
+  dots.innerHTML='';
+  if(step<0||step>4)return;
+  for(let j=0;j<SENSES[step].n;j++){const d=document.createElement('i');if(j<counts[step])d.className='on';dots.appendChild(d)}
+}
+function buttonText(){
+  if(step===-1)return'Begin';
+  if(step===5)return'Begin again';
+  const s=SENSES[step];
+  if(counts[step]<s.n)return'I noticed one';
+  return step<4?'Next: '+SENSES[step+1].label:'Finish';
+}
+function activate(i){
+  step=i;actT[i]=0;
+  setText(SENSES[i].label+' · '+SENSES[i].n,SENSES[i].cue,SENSES[i].sub);
+  renderDots();go.textContent=buttonText();skip.hidden=false;cueSound(i);
+}
+function markDone(i){if(!done[i]){done[i]=true;doneT[i]=0}}
+function advance(){
+  markDone(step);
+  if(step<4){
+    const nxt=done.findIndex(d=>!d);
+    activate(nxt>=0?nxt:step+1>4?4:step+1);
+    if(nxt<0&&done.every(Boolean))finish();
+  }else finish();
+}
+function finish(){
+  step=5;setText('Present','You are here. Right now, this is enough.','Take one more slow breath before you go on.');
+  renderDots();go.textContent='Begin again';skip.hidden=true;finaleSound();
+}
+function reset(){
+  for(let i=0;i<5;i++){counts[i]=0;done[i]=false;link[i]=0;doneT[i]=9;actT[i]=0}
+  starA=0;step=-1;setText('','Return to the present, one sense at a time. Move at your own pace.','Tap each sense petal to revisit it, or use the button to move along.');
+  renderDots();go.textContent='Begin';skip.hidden=true;
+}
+go.addEventListener('click',()=>{
+  if(step===-1){initAudio();activate(0);return}
+  if(step===5){reset();return}
+  const s=SENSES[step];
+  if(counts[step]<s.n){counts[step]++;noticed(counts[step]);renderDots();go.textContent=buttonText()}
+  else advance();
+});
+skip.addEventListener('click',()=>{if(step>=0&&step<5){if(counts[step]<SENSES[step].n)counts[step]=SENSES[step].n;advance()}});
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);snd.textContent=soundOn?'Sound on':'Sound off';if(ac)master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,0.4)});
+cv.addEventListener('pointerdown',e=>{
+  if(step<0||step>4)return;
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-CX)/S,y=(e.clientY-r.top-CY)/S;
+  for(let i=0;i<5;i++)if(Math.hypot(x-PX[i],y-PY[i])<0.34&&i!==step){activate(i);break}
+});
+
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;
+  if(step>=0&&step<5)actT[step]+=dt;
+  for(let i=0;i<5;i++)doneT[i]+=dt;
+  for(let i=0;i<5;i++){const tgt=done[i]&&done[(i+1)%5]?1:0;link[i]+=(tgt-link[i])*Math.min(1,dt*1.6)}
+  starA+=((step===5?1:0)-starA)*Math.min(1,dt*0.8);
+  const tc=step>=0&&step<5?SENSES[step].col:step===5?[244,201,93]:[40,50,120];
+  for(let k=0;k<3;k++)tint[k]+=(tc[k]-tint[k])*Math.min(1,dt*1.2);
+  if(ac&&soundOn&&step>=0&&time>nextTw){ping([1318.5,1567.98,1760,2093][Math.floor(Math.random()*4)],0,3,0.012,echo);nextTw=time+6+Math.random()*6}
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,252 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Physiological sigh</title>
+<meta name="claude:search" content="Animated breathing exercise with glowing lungs and a golden lotus under a night sky. Guides a double inhale and a long exhale for about two and a half minutes, with soft synthesized tones and golden particles. Calming meditation visual from ShiftedMind.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: full-bleed canvas stage; lungs and lotus centered high, guidance and controls pinned low. */
+:root{
+  color-scheme:dark;
+  --night:#070a1f;
+  --indigo:#1b1553;
+  --teal:#2fb8ac;
+  --gold:#f4c95d;
+  --mist:#cfd3f3;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 20px;box-sizing:border-box;max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.chip{font:inherit;font-size:.78rem;letter-spacing:.08em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(207,211,243,.25);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.bottom{margin-top:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:1.25;min-height:2.6em;margin:0;max-width:22em;text-wrap:balance;transition:opacity .35s}
+#meta{font-size:.8rem;letter-spacing:.12em;opacity:.7;font-variant-numeric:tabular-nums}
+.bar{width:min(260px,70%);height:2px;background:rgba(207,211,243,.18);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#go{font:inherit;font-weight:400;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 34px;cursor:pointer;transition:background .2s}
+#go:hover{background:rgba(244,201,93,.22)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui">
+  <div class="top">
+    <span class="brand">ShiftedMind</span>
+    <button class="chip" id="snd" aria-pressed="true">Sound on</button>
+  </div>
+  <div class="bottom">
+    <p id="cue" aria-live="polite">Find a comfortable position. When you are ready, begin.</p>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div id="meta">12 breaths · about 2½ minutes</div>
+    <button id="go">Begin</button>
+  </div>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,S=1,CX=0,CY=0,dpr=1;
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);S=Math.min(W*0.46,H*0.27);CX=W/2;CY=H*0.38}
+addEventListener('resize',resize);resize();
+
+/* ---------- geometry ---------- */
+function lungPath(k){
+  ctx.beginPath();
+  ctx.moveTo(k*0.1,-0.22);
+  ctx.bezierCurveTo(k*0.18,-0.5,k*0.42,-0.64,k*0.58,-0.52);
+  ctx.bezierCurveTo(k*0.8,-0.32,k*0.9,0.28,k*0.82,0.55);
+  ctx.bezierCurveTo(k*0.78,0.68,k*0.5,0.66,k*0.2,0.5);
+  ctx.bezierCurveTo(k*0.1,0.36,k*0.08,0.1,k*0.1,-0.22);
+  ctx.closePath();
+}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const segs=[],paths=[];
+function grow(x,y,a,l,d,trail){
+  const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l,tr=trail.concat([[x2,y2]]);
+  segs.push([x,y,x2,y2,d]);
+  if(d===0){paths.push(tr);return}
+  const sp=0.38+rnd()*0.3;
+  grow(x2,y2,a-sp,l*(0.74+rnd()*0.08),d-1,tr);
+  grow(x2,y2,a+sp*0.9,l*(0.74+rnd()*0.08),d-1,tr);
+  if(d>2&&rnd()<0.5)grow(x2,y2,a+(rnd()-0.5)*0.4,l*0.6,d-2,tr);
+}
+grow(0.3,-0.04,1.15,0.2,5,[[0.3,-0.04]]);
+function along(path,t){
+  const n=path.length-1,f=Math.max(0,Math.min(0.9999,t))*n,i=Math.floor(f),u=f-i;
+  return [path[i][0]+(path[i+1][0]-path[i][0])*u,path[i][1]+(path[i+1][1]-path[i][1])*u];
+}
+const parts=Array.from({length:110},(_,i)=>({p:Math.floor(rnd()*paths.length),t:rnd(),sp:0.7+rnd()*0.8,sz:0.8+rnd()*1.6,k:i%2?1:-1}));
+const stars=Array.from({length:130},()=>({x:rnd(),y:rnd(),r:0.4+rnd()*1.1,ph:rnd()*6.28}));
+
+/* ---------- breath timing ---------- */
+const CYC=12,N=12;
+const sm=x=>x*x*(3-2*x);
+function env(t){
+  if(t<3.5)return[0.75*sm(t/3.5),0];
+  if(t<5)return[0.75+0.25*sm((t-3.5)/1.5),1];
+  if(t<11)return[1-sm((t-5)/6),2];
+  return[0,3];
+}
+const CUES=["Inhale gently.","Take a second, smaller breath in.","Slowly release through a comfortable, extended exhale.","Breathe naturally."];
+
+/* ---------- drawing ---------- */
+function drawLung(k,e,time){
+  const cx=k*0.45,cy=0.08;
+  ctx.save();
+  ctx.translate(cx,cy);ctx.scale(1+e*0.11,1+e*0.08);ctx.translate(-cx,-cy);
+  lungPath(k);
+  const a=0.3+0.32*e,g=ctx.createLinearGradient(k*0.9,-0.6,k*0.1,0.6);
+  if(k<0){g.addColorStop(0,`rgba(255,150,60,${a})`);g.addColorStop(.5,`rgba(236,92,160,${a})`);g.addColorStop(1,`rgba(138,92,246,${a})`)}
+  else{g.addColorStop(0,`rgba(70,190,205,${a})`);g.addColorStop(.5,`rgba(110,100,240,${a})`);g.addColorStop(1,`rgba(170,90,240,${a})`)}
+  ctx.fillStyle=g;ctx.fill();
+  ctx.shadowColor='rgba(255,225,245,0.9)';ctx.shadowBlur=(10+14*e)*dpr;
+  ctx.strokeStyle='rgba(255,240,250,0.92)';ctx.lineWidth=2/S;ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.clip();
+  ctx.lineCap='round';
+  for(const s of segs){
+    ctx.strokeStyle=`rgba(255,238,215,${0.45+0.4*e})`;ctx.lineWidth=(0.7+s[4]*0.5)/S;
+    ctx.beginPath();ctx.moveTo(s[0]*k,s[1]);ctx.lineTo(s[2]*k,s[3]);ctx.stroke();
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(const q of parts){
+    if(q.k!==k)continue;
+    const [x,y]=along(paths[q.p],q.t);
+    const r=q.sz*3/S,gl=ctx.createRadialGradient(x*k,y,0,x*k,y,r*2.2);
+    gl.addColorStop(0,'rgba(255,214,110,0.95)');gl.addColorStop(1,'rgba(255,190,70,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x*k,y,r*2.2,0,6.283);ctx.fill();
+  }
+  ctx.restore();
+}
+function petal(len,wid){ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(wid,-len*0.5,0,-len);ctx.quadraticCurveTo(-wid,-len*0.5,0,0)}
+function drawLotus(e,time){
+  ctx.save();ctx.translate(0,1.0);
+  const gl=ctx.createRadialGradient(0,-0.1,0,0,-0.1,0.6);
+  gl.addColorStop(0,`rgba(244,201,93,${0.14+0.42*e})`);gl.addColorStop(1,'rgba(244,201,93,0)');
+  ctx.fillStyle=gl;ctx.fillRect(-0.8,-0.8,1.6,1.4);
+  for(let i=0;i<3;i++){
+    const ph=(time*0.12+i/3)%1;
+    ctx.save();ctx.translate(0,0.04);ctx.scale(1,0.22);
+    ctx.strokeStyle=`rgba(244,201,93,${(1-ph)*(0.12+0.3*e)})`;ctx.lineWidth=1.5/S;
+    ctx.beginPath();ctx.arc(0,0,0.14+ph*0.5,0,6.283);ctx.stroke();ctx.restore();
+  }
+  const L=[{n:7,len:0.27,w:0.075,sp:1.9,a:0.5},{n:5,len:0.21,w:0.07,sp:1.5,a:0.75},{n:3,len:0.15,w:0.06,sp:0.9,a:1}];
+  for(const l of L){
+    for(let i=0;i<l.n;i++){
+      const f=i/(l.n-1)-0.5;
+      ctx.save();ctx.rotate(f*l.sp*(1+0.2*e));ctx.scale(1,1+0.1*e);
+      petal(l.len,l.w);
+      const g=ctx.createLinearGradient(0,0,0,-l.len),al=l.a*(0.55+0.45*e);
+      g.addColorStop(0,`rgba(214,150,40,${al})`);g.addColorStop(1,`rgba(255,240,190,${al})`);
+      ctx.fillStyle=g;ctx.shadowColor='rgba(244,201,93,.9)';ctx.shadowBlur=(6+16*e)*dpr;ctx.fill();
+      ctx.shadowBlur=0;ctx.strokeStyle=`rgba(255,246,210,${0.5*al})`;ctx.lineWidth=1/S;ctx.stroke();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+function draw(e,time){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#05071a');bg.addColorStop(.6,'#0d0c33');bg.addColorStop(1,'#12123f');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(const s of stars){
+    const tw=reduce?0.7:0.5+0.5*Math.sin(time*0.8+s.ph);
+    ctx.fillStyle=`rgba(220,225,255,${0.25+0.5*tw})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill();
+  }
+  ctx.setTransform(dpr*S,0,0,dpr*S,dpr*CX,dpr*CY);
+  const nL=ctx.createRadialGradient(-0.9,0,0,-0.9,0,1.1);nL.addColorStop(0,`rgba(255,130,70,${0.18+0.2*e})`);nL.addColorStop(1,'rgba(255,130,70,0)');
+  const nR=ctx.createRadialGradient(0.9,0,0,0.9,0,1.1);nR.addColorStop(0,`rgba(50,170,200,${0.16+0.2*e})`);nR.addColorStop(1,'rgba(50,170,200,0)');
+  ctx.fillStyle=nL;ctx.fillRect(-2.5,-1.5,3,3);ctx.fillStyle=nR;ctx.fillRect(-0.5,-1.5,3,3);
+  // trachea and bronchi
+  const tg=ctx.createLinearGradient(-0.05,0,0.05,0);tg.addColorStop(0,'rgba(210,170,130,.9)');tg.addColorStop(.5,'rgba(255,240,215,1)');tg.addColorStop(1,'rgba(210,170,130,.9)');
+  ctx.fillStyle=tg;ctx.fillRect(-0.045,-0.78,0.09,0.48);
+  ctx.strokeStyle='rgba(120,80,50,.55)';ctx.lineWidth=1/S;
+  for(let y=-0.76;y<-0.3;y+=0.034){ctx.beginPath();ctx.moveTo(-0.045,y);ctx.lineTo(0.045,y);ctx.stroke()}
+  ctx.lineCap='round';
+  for(const k of[-1,1]){
+    ctx.strokeStyle='rgba(255,240,215,.95)';ctx.lineWidth=6/S;
+    ctx.beginPath();ctx.moveTo(0,-0.3);ctx.quadraticCurveTo(k*0.04,-0.12,k*0.3,-0.04);ctx.stroke();
+  }
+  drawLung(-1,e,time);drawLung(1,e,time);
+  drawLotus(e,time);
+}
+
+/* ---------- audio ---------- */
+let ac=null,master=null,soundOn=true,padNodes=[];
+function initAudio(){
+  if(ac){ac.resume();master.gain.setTargetAtTime(soundOn?0.8:0,ac.currentTime,0.8);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  master.gain.setTargetAtTime(soundOn?0.8:0,ac.currentTime,1.2);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(master);
+  [110,164.81,220,277.18].forEach((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*7;
+    g.gain.value=0.05/(1+i*0.5);
+    const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=0.05+i*0.03;lg.gain.value=g.gain.value*0.6;lfo.connect(lg);lg.connect(g.gain);lfo.start();
+    o.connect(g);g.connect(lp);o.start();
+  });
+}
+function tone(f0,f1,dur,vol){
+  if(!ac)return;const t=ac.currentTime;
+  [[1,1],[2,0.18]].forEach(([m,v])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+    o.frequency.setValueAtTime(f0*m,t);o.frequency.linearRampToValueAtTime(f1*m,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+Math.min(0.9,dur*0.3));g.gain.linearRampToValueAtTime(0,t+dur+0.9);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+1);
+  });
+}
+function sound(p){
+  if(p===0)tone(392,400,3.4,0.16);
+  else if(p===1)tone(523.25,532,1.4,0.15);
+  else if(p===2)tone(329.63,246.94,6,0.2);
+}
+
+/* ---------- state ---------- */
+const cue=$('cue'),meta=$('meta'),prog=$('prog'),go=$('go'),snd=$('snd');
+let running=false,t0=0,phase=-1,e=0.04,last=performance.now(),time=0,cueT=0;
+function setCue(t){clearTimeout(cueT);cue.style.opacity=0;cueT=setTimeout(()=>{cue.textContent=t;cue.style.opacity=1},300)}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function start(){initAudio();running=true;t0=performance.now();phase=-1;go.textContent='End early';}
+function finish(done){
+  running=false;phase=-1;go.textContent=done?'Breathe again':'Begin';prog.style.width='0';
+  if(ac)master.gain.setTargetAtTime(0.25,ac.currentTime,1);
+  setCue(done?'Notice how you feel. Let your breath return to its own rhythm.':'Find a comfortable position. When you are ready, begin.');
+  meta.textContent='12 breaths · about 2½ minutes';
+}
+go.addEventListener('click',()=>{running?finish(false):start()});
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);snd.textContent=soundOn?'Sound on':'Sound off';if(ac)master.gain.setTargetAtTime(soundOn?0.8:0,ac.currentTime,0.4)});
+
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;
+  let dir=0.05;
+  if(running){
+    const el=(now-t0)/1000,cyc=Math.floor(el/CYC);
+    if(cyc>=N){finish(true)}
+    else{
+      const [ev,p]=env(el%CYC);e=ev;
+      if(p!==phase){phase=p;setCue(CUES[p]);sound(p)}
+      dir=p===2?-0.55:p===3?-0.1:0.9;
+      prog.style.width=(el/(N*CYC)*100)+'%';
+      meta.textContent=`Breath ${cyc+1} of ${N} · ${fmt(N*CYC-el)} left`;
+    }
+  }else{e=0.05+0.04*Math.sin(time*0.9)}
+  for(const q of parts){
+    q.t+=dir*q.sp*dt*0.4;
+    if(q.t>1)q.t-=1;if(q.t<0)q.t+=1;
+  }
+  draw(e,time);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

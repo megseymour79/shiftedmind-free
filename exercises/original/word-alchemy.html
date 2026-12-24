@@ -1,0 +1,398 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Word alchemy</title>
+<meta name="claude:search" content="Language reframing exercise. Type a harsh sentence you say to yourself and watch its heavy red words shake, dissolve and transform into lighter gold ones: should becomes could, can't becomes haven't yet, always becomes sometimes. Edit the new sentence, then keep it as a star in a growing garden of reframes. Animated typography, chimes, optional voice guide. Cognitive defusion.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--night:#06081c;--gold:#f4c95d;--mist:#d6d6f4;--rose:#f08a8a;--teal:#5fd0c4;--display:"Cormorant Garamond",Georgia,serif;--ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 16px;box-sizing:border-box;max-width:560px;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.tools{display:flex;gap:8px}
+.chip{font:inherit;font-size:.76rem;letter-spacing:.06em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(214,214,244,.25);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.panel{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;padding-top:16px}
+.label{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.1em}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.4rem,5.4vw,1.95rem);line-height:1.2;margin:0;max-width:21em;text-wrap:balance;transition:opacity .35s}
+#sub{font-size:.93rem;line-height:1.45;opacity:.78;margin:0;max-width:27em;text-wrap:pretty;transition:opacity .35s}
+.field{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;font-weight:300;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(214,214,244,.28);border-radius:14px;padding:12px 14px;resize:none;line-height:1.4}
+.field::placeholder{color:rgba(214,214,244,.5)}
+.field:focus{outline:2px solid var(--gold);outline-offset:1px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sug{font:inherit;font-size:.82rem;color:var(--mist);background:rgba(255,255,255,.05);border:1px solid rgba(214,214,244,.22);border-radius:999px;padding:7px 12px;cursor:pointer}
+.sug.on{color:#1a1030;background:var(--gold);border-color:var(--gold)}
+.steps{display:flex;gap:7px;min-height:9px}
+.steps i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(244,201,93,.5)}
+.steps i.on{background:var(--gold);box-shadow:0 0 8px rgba(244,201,93,.8)}
+.steps i.done{background:rgba(244,201,93,.45)}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:400;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 28px;cursor:pointer;transition:background .2s}
+.btn:hover:not(:disabled){background:rgba(244,201,93,.22)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn.ghost{background:none;border-color:rgba(214,214,244,.3);color:var(--mist);padding:11px 20px;font-size:.8rem}
+.note{font-size:.72rem;opacity:.5;margin:0}
+.rate{width:100%;display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.rate input{width:100%;accent-color:var(--gold)}
+.rate output{color:var(--gold);font-variant-numeric:tabular-nums}
+.sugs.scroll{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sugs.scroll::-webkit-scrollbar{display:none}
+.sugs.scroll .sug{white-space:nowrap;flex:0 0 auto;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.intro{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:16px;text-align:left}
+.intro .kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(2.1rem,10vw,3rem);line-height:1.02;margin:0}
+.intro p{margin:0;font-size:.98rem;line-height:1.5;opacity:.9;text-wrap:pretty}
+.intro ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85}
+.intro li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.intro li b{width:20px;height:20px;border-radius:50%;border:1px solid rgba(244,201,93,.6);color:var(--gold);font-size:.72rem;font-weight:400;display:grid;place-items:center;margin-top:1px}
+.intro .btn{align-self:stretch;text-align:center}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui">
+  <div class="top"><span class="brand">ShiftedMind</span>
+    <div class="tools"><button class="chip" id="voice" aria-pressed="false">Voice off</button><button class="chip" id="snd" aria-pressed="true">Sound on</button></div></div>
+  <section class="intro" id="intro">
+    <div class="kick">Language · about 3 minutes</div>
+    <h1>Word alchemy</h1>
+    <p>Words like “should”, “can’t” and “always” add pressure and close doors. See how small changes in wording can lighten a thought without pretending it away.</p>
+    <ol>
+      <li><b>1</b><span>Type a harsh sentence you say to yourself, or tap an example.</span></li>
+      <li><b>2</b><span>Watch the heavy words dissolve and transform.</span></li>
+      <li><b>3</b><span>Edit the new sentence, then keep it as a star in your garden.</span></li>
+    </ol>
+    <button class="btn" id="begin">Begin</button>
+  </section>
+  <div class="panel" hidden>
+    <div class="label" id="label"></div>
+    <p id="cue" aria-live="polite">Type a harsh thing you say to yourself.</p>
+    <p id="sub">Type your exact words, or tap an example. Sentences with should, can't, always, never or have to transform best.</p>
+    <textarea class="field" id="ta" rows="2" maxlength="110" aria-label="Your sentence" placeholder="e.g. I should be further along by now"></textarea>
+    <div class="sugs scroll" id="sugs" aria-label="Examples"></div>
+    <div id="out" hidden style="display:flex;flex-direction:column;gap:6px;font-family:var(--display);font-style:italic;font-size:1.1rem;color:#ffe9a8"></div>
+    <div class="steps" id="steps"></div>
+    <div class="row"><button class="btn" id="go" disabled>Transform</button><button class="btn ghost" id="fin" hidden>I'm finished</button></div>
+    <p class="note" id="note">Nothing you type leaves this page.</p>
+  </div>
+</main>
+<script>
+(()=>{
+const SM=window.SM={};
+const $=SM.$=id=>document.getElementById(id);
+SM.sm=x=>x*x*(3-2*x);
+SM.cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+SM.lerp=(a,b,t)=>a+(b-a)*t;
+SM.rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+SM.mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+SM.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=9;SM.rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:140},()=>({x:SM.rnd(),y:SM.rnd(),r:.4+SM.rnd()*1.1,ph:SM.rnd()*6.28}));
+SM.W=0;SM.H=0;SM.dpr=1;SM.time=0;SM._vh=300;
+
+/* canvas loop */
+SM.run=function(draw){
+  const cv=$('c'),ctx=SM.ctx=cv.getContext('2d');
+  function resize(){const d=Math.min(window.devicePixelRatio||1,2);SM.dpr=d;SM.W=cv.clientWidth;SM.H=cv.clientHeight;cv.width=Math.round(SM.W*d);cv.height=Math.round(SM.H*d)}
+  addEventListener('resize',resize);resize();
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;SM.time+=dt;
+    ctx.setTransform(SM.dpr,0,0,SM.dpr,0,0);
+    draw(ctx,dt,SM.time);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+};
+/* height of the free area above the control panel, smoothed */
+SM.visH=function(dt){
+  const p=document.querySelector('.intro:not([hidden]),.panel:not([hidden])');
+  const t=p?Math.max(200,p.getBoundingClientRect().top-6):SM.H*.5;
+  SM._vh+=(t-SM._vh)*Math.min(1,dt*7);
+  return SM._vh;
+};
+SM.bg=function(ctx,tint,fx,fy){
+  const W=SM.W,H=SM.H;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04061a');g.addColorStop(.6,'#0d0c33');g.addColorStop(1,'#0a1233');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const x=fx==null?W/2:fx,y=fy==null?H*.35:fy;
+  const tg=ctx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.75);tg.addColorStop(0,SM.rgba(tint,.28));tg.addColorStop(1,SM.rgba(tint,0));
+  ctx.fillStyle=tg;ctx.fillRect(0,0,W,H);
+  for(const s of stars){const tw=SM.reduce?.7:.5+.5*Math.sin(SM.time*.8+s.ph);ctx.fillStyle=`rgba(220,225,255,${.2+.5*tw})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+};
+SM.wrap=function(ctx,text,maxW){
+  const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);return lines;
+};
+
+/* guidance text + steps */
+let ct=0;
+SM.cue=function(text,sub,label){
+  const c=$('cue'),s=$('sub'),l=$('label');
+  clearTimeout(ct);c.style.opacity=0;s.style.opacity=0;
+  ct=setTimeout(()=>{c.textContent=text;s.textContent=sub||'';if(l)l.textContent=label||'';c.style.opacity=1;s.style.opacity=.78},280);
+  SM.say(text+' '+(sub||''));
+};
+SM.steps=function(n,i){
+  const e=$('steps');if(!e)return;e.innerHTML='';
+  for(let k=0;k<n;k++){const d=document.createElement('i');d.className=k<i?'done':k===i?'on':'';e.appendChild(d)}
+};
+
+/* start screen */
+SM.intro=function(cb){
+  const i=$('intro'),p=document.querySelector('.panel'),b=$('begin');if(!i||!b)return;
+  b.addEventListener('click',()=>{SM.initAudio();i.hidden=true;p.hidden=false;SM.say($('cue').textContent+' '+$('sub').textContent);if(cb)cb()});
+};
+/* tap-to-use example chips */
+SM.chips=function(box,list,onPick){
+  box.innerHTML='';
+  (list||[]).forEach(t=>{const b=document.createElement('button');b.className='sug';b.textContent=t;b.addEventListener('click',()=>onPick(t));box.appendChild(b)});
+  box.scrollLeft=0;
+};
+
+/* voice */
+SM.voiceOn=false;
+SM.say=function(t){
+  if(!SM.voiceOn)return;
+  try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.86;u.pitch=1;s.speak(u)}catch(e){}
+};
+SM.wire=function(){
+  const snd=$('snd'),vo=$('voice');
+  if(snd)snd.addEventListener('click',()=>{SM.setSound(!SM.soundOn);snd.setAttribute('aria-pressed',SM.soundOn);snd.textContent=SM.soundOn?'Sound on':'Sound off'});
+  if(vo)vo.addEventListener('click',()=>{SM.voiceOn=!SM.voiceOn;vo.setAttribute('aria-pressed',SM.voiceOn);vo.textContent=SM.voiceOn?'Voice on':'Voice off';
+    if(SM.voiceOn)SM.say($('cue').textContent+' '+$('sub').textContent);else{try{speechSynthesis.cancel()}catch(e){}}});
+};
+
+/* audio */
+SM.soundOn=true;
+SM.initAudio=function(){
+  if(SM.ac){SM.ac.resume();SM.master.gain.setTargetAtTime(SM.soundOn?.9:0,SM.ac.currentTime,.6);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ac=SM.ac=new AC(),m=SM.master=ac.createGain();
+  m.gain.value=0;m.connect(ac.destination);m.gain.setTargetAtTime(SM.soundOn?.9:0,ac.currentTime,1);
+  const lp=SM.padLP=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.connect(m);
+  SM.padOsc=[110,164.81,220,277.18].map((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*7;g.gain.value=.05/(1+i*.4);
+    const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.05+i*.03;lg.gain.value=g.gain.value*.6;lf.connect(lg);lg.connect(g.gain);lf.start();
+    o.connect(g);g.connect(lp);o.start();return o;
+  });
+  const dl=ac.createDelay(1);dl.delayTime.value=.37;const fb=ac.createGain();fb.gain.value=.4;
+  const ef=ac.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2600;
+  const e=SM.echo=ac.createGain();e.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);ef.connect(m);
+  SM.noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+  const d=SM.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+};
+SM.setSound=function(on){SM.soundOn=on;if(SM.ac)SM.master.gain.setTargetAtTime(on?.9:0,SM.ac.currentTime,.3)};
+SM.setPad=function(freqs,tc,bright){
+  if(!SM.ac)return;const t=SM.ac.currentTime;
+  SM.padOsc.forEach((o,i)=>o.frequency.setTargetAtTime(freqs[i%freqs.length],t,tc||1.5));
+  if(bright)SM.padLP.frequency.setTargetAtTime(bright,t,tc||1.5);
+};
+SM.ping=function(f,delay,vol,dur,echo){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime+(delay||0),v=vol==null?.1:vol,d=dur||2.6;
+  [[1,1],[2.01,.2],[3.9,.06]].forEach(([m,a])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(SM.master);if(echo!==false)g.connect(SM.echo);o.start(t);o.stop(t+d+.1);
+  });
+};
+SM.swell=function(freqs,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||4,v=vol||.05;
+  freqs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.1)});
+};
+SM.glide=function(f0,f1,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||2.5,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.06,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d+.4);
+  o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.5);
+};
+SM.thud=function(vol,pitch){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,v=vol||.25,p=pitch||1;
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140*p,t);o.frequency.exponentialRampToValueAtTime(45,t+.25);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(SM.master);o.start(t);o.stop(t+.45);
+  const s=ac.createBufferSource();s.buffer=SM.noise;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=500;
+  const ng=ac.createGain();ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.15);
+  s.connect(f);f.connect(ng);ng.connect(SM.master);s.start(t);s.stop(t+.2);
+};
+})();
+</script>
+<script>
+(()=>{
+SM.wire();SM.intro();
+const {$,sm,cl,lerp,rgba,mix}=SM;
+const ta=$('ta'),go=$('go'),fin=$('fin'),sugs=$('sugs'),out=$('out');
+const EX=['I should be further along by now','I can\u2019t handle this','I always mess things up','I have to be perfect','I\u2019m such a mess','I never do anything right','I must not disappoint anyone','I\u2019m such an idiot for doing that','Nobody understands me'];
+const HEAVY=[214,86,86],LIGHT=[255,238,196];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const RULES=[
+ {re:/\b(should|ought to|must)\b/i,rep:()=>'could',why:'\u201cShould\u201d adds pressure. \u201cCould\u201d puts you back in choice.'},
+ {re:/\bhave to\b/i,rep:()=>'choose to',why:'\u201cHave to\u201d feels like force. \u201cChoose to\u201d gives your agency back.'},
+ {re:/\b(can't|can\u2019t|cannot|can not)\b/i,rep:()=>'haven\u2019t figured out how to',yet:true,why:'\u201cCan\u2019t\u201d closes the door. \u201cHaven\u2019t yet\u201d leaves it open.'},
+ {re:/\balways\b/i,rep:()=>'sometimes',why:'\u201cAlways\u201d and \u201cnever\u201d are rarely true. \u201cSometimes\u201d usually is.'},
+ {re:/\bnever\b/i,rep:()=>'sometimes don\u2019t',why:'\u201cAlways\u201d and \u201cnever\u201d are rarely true. \u201cSometimes\u201d usually is.'},
+ {re:/\b(?:I'm|I\u2019m|I am)\s+(?:such\s+)?(a|an)\s+([^.!?]+)([.!?]*)$/i,full:m=>`I\u2019m a person who feels like ${m[1]} ${m[2].trim()} right now${m[3]}`,why:'A label fuses you with the problem. Describing a feeling lets you see it from outside.'}
+];
+function reframe(t){
+  let s=t.trim(),why=null,yet=false;
+  for(const r of RULES){
+    const m=s.match(r.re);if(!m)continue;
+    if(r.full){s=s.replace(r.re,()=>r.full(m))}
+    else s=s.replace(r.re,(x,a,off)=>off===0?cap(r.rep()):r.rep());
+    why=why||r.why;if(r.yet)yet=true;
+  }
+  if(why){if(yet)s=s.replace(/[.!?]*$/,' yet.');return{text:s,why}}
+  let b=t.trim().replace(/[.!?]+$/,'');if(!/^I\b/.test(b))b=b.charAt(0).toLowerCase()+b.slice(1);
+  return{text:`I\u2019m noticing the thought that ${b}.`,why:'Saying \u201cI\u2019m noticing the thought that\u2026\u201d creates distance. A thought is an event in your mind, not a fact.'};
+}
+
+/* ---- state ---- */
+let phase='enter',main=[],ghosts=[],sparks=[],flyers=[],garden=[],shake=0,orig='',result=null,timers=[];
+const fs=()=>Math.max(22,Math.min(34,SM.W*.078));
+const FONT=w=>`${w} ${fs()}px "Cormorant Garamond",Georgia,serif`;
+const cyText=()=>SM.H*.27;
+
+function layout(tokens){
+  const ctx=SM.ctx;ctx.font=FONT(500);const sp=ctx.measureText(' ').width,maxW=SM.W*.86,lines=[];let cur=[],w=0;
+  tokens.forEach((t,i)=>{const tw=ctx.measureText(t).width;if(cur.length&&w+sp+tw>maxW){lines.push({it:cur,w});cur=[];w=0}cur.push({tw,i});w+=(cur.length>1?sp:0)+tw});
+  if(cur.length)lines.push({it:cur,w});
+  const lh=fs()*1.35,y0=cyText()-(lines.length-1)*lh/2,out=[];
+  lines.forEach((L,li)=>{let x=SM.W/2-L.w/2;L.it.forEach(o=>{out[o.i]={x:x+o.tw/2,y:y0+li*lh};x+=o.tw+sp})});
+  return out;
+}
+const toks=t=>t.split(/\s+/).filter(Boolean);
+function setSentence(text,tone){
+  const tk=toks(text),pos=layout(tk);
+  tk.forEach((t,i)=>{
+    let w=main[i];
+    if(!w)w=main[i]={x:pos[i].x,y:pos[i].y+18,a:0,tone,sc:1,seed:Math.random()*9};
+    Object.assign(w,{t,tx:pos[i].x,ty:pos[i].y,ta:1,tt:tone,tsc:1});
+  });
+  for(let i=tk.length;i<main.length;i++)main[i].ta=0;
+}
+function burst(x,y,col,n,up){for(let i=0;i<n;i++)sparks.push({x,y,vx:(Math.random()-.5)*60,vy:up?-(20+Math.random()*60):(10+Math.random()*50),life:1,c:col})}
+const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+
+function morph(oldText,newText){
+  const o=toks(oldText),n=toks(newText);
+  let p=0;while(p<o.length&&p<n.length&&o[p]===n[p])p++;
+  let q=0;while(q<o.length-p&&q<n.length-p&&o[o.length-1-q]===n[n.length-1-q])q++;
+  const nPos=layout(n),nm=[];
+  n.forEach((t,j)=>{
+    if(j<p)nm[j]=main[j];
+    else if(j>=n.length-q)nm[j]=main[o.length-(n.length-j)];
+    else nm[j]={x:nPos[j].x,y:nPos[j].y,a:0,ta:0,tone:0,tt:0,sc:.5,tsc:1,seed:Math.random()*9,tx:nPos[j].x,ty:nPos[j].y};
+    nm[j].t=t;
+  });
+  const mid=[];for(let i=p;i<o.length-q;i++)mid.push(main[i]);
+  shake=1;SM.initAudio();
+  if(SM.ac)SM.setPad([73.42,110,146.83,174.61],1,380);
+  mid.forEach(w=>ghosts.push(w));
+  later(1100,()=>{
+    mid.forEach(w=>{w.ta=0;w.ty+=70;burst(w.x,w.y,[230,90,80],10,false)});
+    shake=0;if(SM.ac)SM.thud(.2,.7);
+  });
+  later(1900,()=>{nm.forEach((w,j)=>{if(w.ta===1||w.a>.5){w.tx=nPos[j].x;w.ty=nPos[j].y}})});
+  later(2300,()=>{nm.forEach(w=>w.tt=1);if(SM.ac)SM.setPad([130.81,196,261.63,329.63],2,950)});
+  later(2800,()=>{
+    nm.forEach((w,j)=>{if(j>=p&&j<n.length-q){w.ta=1;w.tsc=1;burst(w.tx,w.ty,[255,225,150],14,true)}});
+    if(SM.ac)[523.25,659.25,783.99,1046.5].forEach((f,i)=>SM.ping(f,i*.22,.1,3));
+  });
+  later(4700,()=>{main=nm;ghosts=[];toPhase('edit')});
+  main=nm;
+  return nm;
+}
+
+/* ---- phases and ui ---- */
+function renderList(){
+  out.innerHTML='';
+  garden.slice(-4).forEach(g=>{const d=document.createElement('div');d.textContent=g.text;out.appendChild(d)});
+}
+function toPhase(p){
+  phase=p;
+  ta.hidden=!(p==='enter'||p==='edit');sugs.hidden=p!=='enter';out.hidden=p!=='finish';fin.hidden=p!=='kept';$('note').hidden=p!=='enter';
+  if(p==='enter'){go.textContent='Transform';go.disabled=ta.value.trim().length<3;SM.steps(4,0)}
+  if(p==='morph'){go.textContent='Watching\u2026';go.disabled=true;SM.steps(4,1)}
+  if(p==='edit'){go.textContent='Keep it';go.disabled=false;SM.steps(4,2);SM.cue('Make it yours.',result.why+' Read it aloud and notice your chest.','The new sentence');ta.value=result.text}
+  if(p==='kept'){go.textContent='Another sentence';go.disabled=false;SM.steps(4,3);const n=garden.length+flyers.length;SM.cue('Added to your garden.',`${n} reframe${n===1?'':'s'} so far. Each star is a sentence you can return to.`,'Kept')}
+  if(p==='finish'){go.textContent='Start over';go.disabled=false;SM.steps(4,4);renderList();SM.cue('Your garden of reframes.','Come back to these when the old words return.','')}
+}
+sugs.innerHTML='';EX.forEach(t=>{const b=document.createElement('button');b.className='sug';b.textContent=t;b.addEventListener('click',()=>{ta.value=t;onInput()});sugs.appendChild(b)});
+function onInput(){
+  if(phase==='enter'){go.disabled=ta.value.trim().length<3;setSentence(ta.value.trim()||' ',0);if(!ta.value.trim())main.forEach(w=>w.ta=0)}
+  else if(phase==='edit'&&ta.value.trim())setSentence(ta.value.trim(),1);
+}
+ta.addEventListener('input',onInput);
+go.addEventListener('click',()=>{
+  if(phase==='enter'){
+    SM.initAudio();orig=ta.value.trim();result=reframe(orig);ta.blur();
+    setSentence(orig,0);toPhase('morph');SM.cue('Notice the weight in these words.','Watch what happens when they are softened.','Before');
+    if(SM.ac)SM.setPad([73.42,110,146.83,174.61],1,380);
+    later(900,()=>morph(orig,result.text));
+  }else if(phase==='edit'){
+    const text=ta.value.trim()||result.text;const cy=cyText();
+    flyers.push({x:SM.W/2,y:cy,t:0,text,k:garden.length+flyers.length});
+    main.forEach(w=>w.ta=0);if(SM.ac){SM.ping(880,0,.1,3);SM.glide(300,900,1.4,.05)}
+    ta.blur();toPhase('kept');
+  }else if(phase==='kept'){ta.value='';main.forEach(w=>w.ta=0);SM.cue('Type another harsh sentence.','Use your exact words.','');toPhase('enter');if(SM.ac)SM.setPad([73.42,110,146.83,174.61],2,380)}
+  else if(phase==='finish'){garden=[];flyers=[];ta.value='';main=[];SM.cue('Type a harsh thing you say to yourself.','Use your exact words. Sentences with should, can\u2019t, always, never or have to transform best.','');toPhase('enter')}
+});
+fin.addEventListener('click',()=>{toPhase('finish');if(SM.ac){SM.swell([261.63,329.63,392,523.25],5,.05)}});
+toPhase('enter');
+
+/* ---- drawing ---- */
+function gardenPos(k){const f=((k*.618)+.13)%1;return{x:SM.W*(.1+.8*f),y:66+(k%3)*13}}
+SM.run((ctx,dt,time)=>{
+  const W=SM.W,H=SM.H;
+  // tone average for tint
+  let ta_=0,c=0;main.forEach(w=>{if(w.ta>0){ta_+=w.tone;c++}});const avg=c?ta_/c:.4;
+  SM.bg(ctx,mix([200,75,85],[244,201,93],avg*.75),W/2,cyText());
+  // garden
+  const fin_=phase==='finish';
+  garden.forEach((g,i)=>{
+    const p=gardenPos(i),tw=.6+.4*Math.sin(time*1.4+i*1.7),r=fin_?4:3;
+    if(fin_&&i>0){const q=gardenPos(i-1);ctx.strokeStyle='rgba(255,225,150,.3)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
+    const gl=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,18);gl.addColorStop(0,`rgba(255,225,150,${.7*tw})`);gl.addColorStop(1,'rgba(255,200,100,0)');ctx.fillStyle=gl;ctx.fillRect(p.x-18,p.y-18,36,36);
+    ctx.fillStyle='#fff3cf';ctx.beginPath();ctx.arc(p.x,p.y,r*tw+1,0,6.283);ctx.fill();
+  });
+  // words
+  const lerpRate=Math.min(1,dt*5);
+  ghosts=ghosts.filter(w=>w.a>.02);
+  for(const w of main.concat(ghosts)){
+    w.x+=(w.tx-w.x)*lerpRate;w.y+=(w.ty-w.y)*lerpRate;w.a+=(w.ta-w.a)*Math.min(1,dt*3.2);w.tone+=(w.tt-w.tone)*Math.min(1,dt*1.4);w.sc+=(w.tsc-w.sc)*Math.min(1,dt*4);
+  }
+  if(phase!=='morph')main=main.filter(w=>w.ta>0||w.a>.02);
+  const draw=w=>{
+    if(w.a<.02)return;
+    const tone=cl(w.tone),amp=SM.reduce?0:(1-tone)*(1.4+shake*2.6);
+    const x=w.x+Math.sin(time*21+w.seed)*amp,y=w.y+Math.cos(time*17+w.seed*2)*amp+(1-tone)*3-tone*(1.5+1.5*Math.sin(time*.9+w.seed));
+    const col=mix(HEAVY,LIGHT,tone);
+    ctx.save();ctx.translate(x,y);ctx.scale(w.sc,w.sc);ctx.font=FONT(tone>.5?500:700);ctx.textAlign='center';ctx.textBaseline='middle';
+    if(tone>.25){ctx.shadowColor=rgba([255,215,120],.9);ctx.shadowBlur=(6+14*tone)*SM.dpr}
+    else{ctx.shadowColor=rgba([220,70,70],.7);ctx.shadowBlur=8*SM.dpr}
+    ctx.fillStyle=rgba(col,w.a);ctx.fillText(w.t,0,0);ctx.restore();
+  };
+  ghosts.forEach(draw);main.forEach(draw);
+  // sparks
+  for(let i=sparks.length-1;i>=0;i--){
+    const s=sparks[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=(s.c[0]>240?-8:40)*dt;s.life-=dt*.9;if(s.life<=0){sparks.splice(i,1);continue}
+    ctx.fillStyle=rgba(s.c,s.life*.9);ctx.beginPath();ctx.arc(s.x,s.y,1+s.life*1.6,0,6.283);ctx.fill();
+  }
+  // flyers to garden
+  for(let i=flyers.length-1;i>=0;i--){
+    const f=flyers[i];f.t+=dt/1.3;const e=sm(cl(f.t)),p=gardenPos(f.k);
+    const x=lerp(f.x,p.x,e),y=lerp(f.y,p.y,e)-Math.sin(e*3.1416)*40;
+    const gl=ctx.createRadialGradient(x,y,0,x,y,22);gl.addColorStop(0,'rgba(255,240,190,.9)');gl.addColorStop(1,'rgba(255,200,100,0)');ctx.fillStyle=gl;ctx.fillRect(x-22,y-22,44,44);
+    if(f.t>=1){garden.push({text:f.text});flyers.splice(i,1);if(SM.ac)SM.ping(1046.5,0,.07,2.5)}
+  }
+});
+})();
+</script>
+
+</body></html>
