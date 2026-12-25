@@ -1,4 +1,32 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* Small-screen readability and safe-area corrections for the standalone exercise. */
+html, body { min-height: 100%; height: auto; }
+body { overflow-x: hidden; overflow-y: auto; }
+.ui {
+  width: 100%;
+  min-height: 100svh;
+  height: auto;
+  max-height: none;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+.panel { width: 100%; min-width: 0; gap: clamp(10px, 2.5vh, 16px); }
+#cue { width: 100%; max-width: 22ch; font-size: clamp(1.35rem, 5.4vw, 2rem); line-height: 1.22; overflow-wrap: anywhere; }
+#sub { width: 100%; max-width: 32ch; line-height: 1.55; overflow-wrap: anywhere; }
+.field { min-width: 0; max-width: 100%; }
+.row, .sugs, .tools { max-width: 100%; }
+button, a, input, textarea { max-width: 100%; }
+@media (max-height: 680px) {
+  .panel { margin-top: 12px; padding-top: 8px; }
+  .ui { padding-block: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head><body>
 <title>Name it to tame it</title>
 <meta name="claude:search" content="Emotion labeling exercise. Rate how strong a feeling is, pick an emotion family on a color wheel, narrow it to the exact word with short definitions, then breathe with a glowing orb and check in again. A foggy, jagged orb sharpens into a clear glowing one as you name the feeling, and the music moves from minor to open to major. Tap-to-use examples, sound and optional voice guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
