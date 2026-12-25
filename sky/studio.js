@@ -734,6 +734,8 @@ function startBreathRuntime(spec) {
     stage: -1,
     frame: null,
     lastClock: -1,
+    waitingForSpeech: false,
+    waitStartedAt: null,
   };
   lastStep = -1;
   paintBreath(now, true);
@@ -741,8 +743,22 @@ function startBreathRuntime(spec) {
   setFilm(orbNode(), true);
   /* The tap is the moment a phone lets speech start, so the first cue goes out
      inside it — the inhale begins with the word, not after it. */
-  speak(spec.phases[0].say, { delay: 0, immediate: true });
-  breath.frame = requestAnimationFrame(breathFrame);
+  speakBreathCue(spec.phases[0].say, { immediate: true });
+}
+
+function speakBreathCue(text, { immediate = false } = {}) {
+  if (!breath) return;
+  breath.waitingForSpeech = true;
+  breath.waitStartedAt = performance.now();
+  speak(text, { delay: 0, immediate, onComplete: () => {
+    if (!breath || breath.paused || !breath.waitingForSpeech) return;
+    const waited = Math.max(0, performance.now() - breath.waitStartedAt);
+    breath.phaseStart += waited;
+    breath.clockStart += waited;
+    breath.waitingForSpeech = false;
+    breath.waitStartedAt = null;
+    breath.frame = requestAnimationFrame(breathFrame);
+  }});
 }
 
 function paintBreath(now, fresh = false) {
@@ -795,7 +811,7 @@ function paintBreath(now, fresh = false) {
 }
 
 function breathFrame(now) {
-  if (!breath || breath.paused) return;
+  if (!breath || breath.paused || breath.waitingForSpeech) return;
   const phase = breath.spec.phases[breath.index];
   if (now - breath.phaseStart >= phase.seconds * 1000) {
     nextBreathPhase(now);
@@ -831,7 +847,7 @@ function nextBreathPhase(now) {
   const dot = orb && orb.querySelector(".pv-breath");
   if (dot && motionReduced()) dot.style.offsetDistance = `${(breath.to * 100).toFixed(2)}%`;
   paintBreath(now, true);
-  speak(spec.phases[index].say, { delay: 0, immediate: true });
+  speakBreathCue(spec.phases[index].say, { immediate: true });
 }
 
 function toggleBreathPause() {
@@ -845,11 +861,17 @@ function toggleBreathPause() {
     state.timer.paused = false;
     if (pause) pause.textContent = "Pause";
     setFilm(orbNode(), true);
-    speak(breath.spec.phases[breath.index].say, { delay: 0, immediate: true });
-    breath.frame = requestAnimationFrame(breathFrame);
+    speakBreathCue(breath.spec.phases[breath.index].say, { immediate: true });
     return;
   }
   setFilm(orbNode(), false);
+  if (breath.waitingForSpeech && breath.waitStartedAt !== null) {
+    const spokenBeforePause = Math.max(0, now - breath.waitStartedAt);
+    breath.phaseStart += spokenBeforePause;
+    breath.clockStart += spokenBeforePause;
+    breath.waitingForSpeech = false;
+    breath.waitStartedAt = null;
+  }
   breath.paused = true;
   breath.pausedAt = now;
   state.timer.paused = true;
