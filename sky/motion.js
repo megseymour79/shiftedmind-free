@@ -890,7 +890,7 @@ export function visualMarkup(id) {
      words of each step sit under the card, where they can be read. */
   const breathImage = BREATH_ART[id];
   const breathArt = guide.breath && breathImage
-    ? `<span class="pv-breath-art" aria-hidden="true"><img src="/assets/37-motion-graphics/PNG/${breathImage}" alt="" loading="lazy" decoding="async"><span class="pv-breath-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Breathe")}</span></span>`
+    ? `<span class="pv-breath-art" aria-hidden="true"><img src="/assets/37-motion-graphics/PNG/${breathImage}" alt="" loading="lazy" decoding="async"><span class="pv-breath-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Breathe")}</span><span class="pv-breath-stages">${guide.stages.map(([label], i) => `<i data-at="${i}" data-label="${esc(label)}"></i>`).join("")}</span></span>`
     : "";
   const stages = guide.stages
     .map(([label], i) => {
