@@ -6362,3 +6362,30 @@ body {
 html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
   transform: scale(calc(.88 + var(--pv-fill, 0) * .18));
 }
+
+
+/* Supplied, exercise-specific artwork with a restrained motion signature.
+   The image is unique per practice; the highlighted cue advances from the same
+   stage index as the spoken instruction and the guided timer. */
+.pv-practice-art { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; border-radius:inherit; isolation:isolate; }
+.pv-art-image { width:100%; height:100%; object-fit:contain; display:block; transform-origin:50% 50%; filter:saturate(1.04) drop-shadow(0 0 12px rgba(176,120,255,.18)); }
+.pv-art-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(7,8,25,.04),transparent 52%,rgba(7,8,25,.42)); }
+.pv-art-phase { position:absolute; left:50%; bottom:13%; transform:translateX(-50%); max-width:84%; padding:.34rem .7rem; border:1px solid rgba(255,207,135,.52); border-radius:999px; background:rgba(8,9,31,.84); color:#fff4dc; font:600 clamp(.68rem,2.4vw,.84rem)/1.2 var(--body); text-align:center; box-shadow:0 0 18px rgba(255,180,100,.16); }
+.pv-art-stages { position:absolute; left:50%; bottom:5%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; gap:5px; }
+.pv-art-stages i { width:5px; height:5px; border-radius:50%; background:rgba(230,220,255,.34); }
+.pv-art-stages i[data-state="now"] { width:16px; border-radius:5px; background:var(--gold); box-shadow:0 0 10px rgba(255,200,119,.8); }
+.pv[data-run="true"] .pv-art-image { animation:pv-art-bloom 6s ease-in-out infinite alternate; }
+.pv-art--box-breath .pv-art-image,.pv-art--four-seven-eight .pv-art-image { animation:pv-art-breath 8s ease-in-out infinite; }
+.pv-art--physiological-sigh .pv-art-image,.pv-art--sigh-tone .pv-art-image { animation:pv-art-wave 6s ease-in-out infinite; }
+.pv-art--body-scan .pv-art-image,.pv-art--body-signals .pv-art-image,.pv-art--sensory-grounding .pv-art-image { animation:pv-art-scan 7s ease-in-out infinite; }
+.pv-art--thought-observation .pv-art-image,.pv-art--rumination .pv-art-image,.pv-art--ego-unhook .pv-art-image { animation:pv-art-drift 8s ease-in-out infinite; }
+.pv-art--self-compassion .pv-art-image,.pv-art--emotional-acceptance .pv-art-image,.pv-art--inner-safety .pv-art-image { animation:pv-art-glow 6.5s ease-in-out infinite alternate; }
+.pv-art--activation .pv-art-image,.pv-art--mindful-listening .pv-art-image,.pv-art--mindful-movement .pv-art-image { animation:pv-art-rise 6s ease-in-out infinite alternate; }
+@keyframes pv-art-bloom { from{transform:scale(.985);filter:saturate(.96) brightness(.96)} to{transform:scale(1.025);filter:saturate(1.1) brightness(1.08)} }
+@keyframes pv-art-breath { 0%,100%{transform:scale(.96)} 45%,55%{transform:scale(1.035)} }
+@keyframes pv-art-wave { 0%,100%{transform:translateX(-.5%) scale(.99)} 50%{transform:translateX(.5%) scale(1.025)} }
+@keyframes pv-art-scan { 0%,100%{transform:translateY(.5%) scale(1)} 50%{transform:translateY(-.5%) scale(1.015)} }
+@keyframes pv-art-drift { 0%,100%{transform:translate3d(-.5%,.3%,0)} 50%{transform:translate3d(.5%,-.3%,0)} }
+@keyframes pv-art-glow { from{filter:saturate(.96) brightness(.96) drop-shadow(0 0 8px rgba(190,130,255,.12))} to{filter:saturate(1.12) brightness(1.1) drop-shadow(0 0 18px rgba(255,190,130,.28))} }
+@keyframes pv-art-rise { from{transform:translateY(.4%) scale(.99)} to{transform:translateY(-.4%) scale(1.02)} }
+@media (prefers-reduced-motion:reduce) { .pv-art-image { animation:none !important; transform:none !important; } }
