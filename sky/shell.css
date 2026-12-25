@@ -6307,3 +6307,50 @@ body {
   .tabbar a { font-size: 0.58rem; letter-spacing: 0; }
   .tabbar a .full { font-size: inherit; }
 }
+
+
+/* Breath artwork uses its own supplied illustration and the guided phase
+   label. Phase transitions are tied to the current spoken step, not a loop. */
+.pv-breath-art {
+  position: absolute;
+  inset: 5%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(25, 48, 112, .78), rgba(7, 10, 31, .96) 72%);
+}
+.pv-breath-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(.94);
+  transition: transform .7s ease, filter .7s ease, opacity .5s ease;
+  filter: drop-shadow(0 0 18px rgba(120, 180, 255, .28));
+}
+.pv-breath-phase {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 7%;
+  padding: .55rem .7rem;
+  border: 1px solid rgba(255, 222, 158, .38);
+  border-radius: 999px;
+  background: rgba(8, 12, 36, .82);
+  color: #ffe0a4;
+  text-align: center;
+  font-size: clamp(.72rem, 2.8vw, .92rem);
+  line-height: 1.25;
+  letter-spacing: .04em;
+  text-wrap: balance;
+}
+.pv-breath-stages { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pv[data-breath-phase-index="0"] .pv-breath-art img { transform: scale(1.04); filter: drop-shadow(0 0 24px rgba(110, 205, 255, .48)); }
+.pv[data-breath-phase-index="1"] .pv-breath-art img { transform: scale(1.04); filter: drop-shadow(0 0 28px rgba(255, 211, 130, .42)); }
+.pv[data-breath-phase-index="2"] .pv-breath-art img { transform: scale(.88); filter: drop-shadow(0 0 20px rgba(153, 164, 255, .32)); }
+.pv[data-breath-phase-index="3"] .pv-breath-art img { transform: scale(.88); filter: drop-shadow(0 0 20px rgba(153, 164, 255, .32)); }
+@media (prefers-reduced-motion: reduce) {
+  .pv-breath-art img { transition: none !important; }
+}
