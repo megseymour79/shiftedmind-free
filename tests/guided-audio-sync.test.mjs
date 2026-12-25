@@ -33,12 +33,12 @@ test("all six breathing practices use their dedicated supplied artwork and guide
   for (const asset of expected) assert.ok(motion.includes(asset), asset + " is mapped");
   assert.match(motion, /data-breath-phase/);
   assert.match(motion, /data-breath-phase-index/);
-  assert.match(motion, /markStage\(orb, breath\.index\)/);
+  assert.match(studio, /markStage\(orb, breath\.index\)/);
   for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]) {
     assert.ok(exerciseContent.includes('"' + id + '"') || exerciseContent.includes(id + ":"), id + " has a breathing sequence");
   }
 });
 
 test("breathing art is static when reduced motion is requested", () => {
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /prefers-reduced-motion\\s*:\\s*reduce/);
 });
