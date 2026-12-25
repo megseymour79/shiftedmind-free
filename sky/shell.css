@@ -6389,4 +6389,4 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
 @keyframes pv-art-drift { 0%,100%{transform:translate3d(-.5%,.3%,0)} 50%{transform:translate3d(.5%,-.3%,0)} }
 @keyframes pv-art-glow { from{filter:saturate(.96) brightness(.96) drop-shadow(0 0 8px rgba(190,130,255,.12))} to{filter:saturate(1.12) brightness(1.1) drop-shadow(0 0 18px rgba(255,190,130,.28))} }
 @keyframes pv-art-rise { from{transform:translateY(.4%) scale(.99)} to{transform:translateY(-.4%) scale(1.02)} }
-@media (prefers-reduced-motion:reduce) { .pv-art-image { animation:none !important; transform:none !important; } }
+@media (prefers-reduced-motion:reduce) { html:not([data-motion="full"]) .pv-art-image { animation:none !important; transform:none !important; } }
