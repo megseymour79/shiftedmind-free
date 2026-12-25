@@ -32,13 +32,41 @@ import {
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const BREATH_ART = {
+const PRACTICE_ART = {
   "physiological-sigh": "02-physiological-sigh.png",
   "box-breath": "01-box-breathing.png",
   "extended-exhale": "03-extended-exhalation.png",
   "four-seven-eight": "04-4-7-8-breathing.png",
-  diaphragmatic: "05-diaphragmatic-breathing.png",
+  "diaphragmatic": "05-diaphragmatic-breathing.png",
   "grounding-breath": "08-breath-of-calm.png",
+  "pre-conversation": "26-intention-setting.png",
+  "five-senses": "12-five-senses-grounding.png",
+  "body-scan": "11-body-scan.png",
+  "thought-observation": "15-watching-thoughts-pass.png",
+  "emotional-acceptance": "17-emotional-acceptance.png",
+  "mindful-listening": "24-loving-kindness-meditation.png",
+  "transitions": "10-three-minute-reset.png",
+  "self-compassion": "19-self-compassion-break.png",
+  "activation": "27-energy-reset.png",
+  "stimulus-response": "36-reset-shift.png",
+  "triggers": "14-mindful-observation.png",
+  "body-signals": "28-grounding-in-your-body.png",
+  "thought-vs-fact": "22-positive-reframe.png",
+  "rumination": "16-letting-go-of-control.png",
+  "after-difficult": "18-release-and-surrender.png",
+  "ninety-second-reset": "33-anxiety-soother.png",
+  "return-to-yourself": "37-reset-anchor.png",
+  "before-you-respond": "09-breath-count.png",
+  "overthinking-pause": "21-visualization-for-calm.png",
+  "release-the-loop": "35-reset-release.png",
+  "weather-report": "23-gratitude-practice.png",
+  "moment-of-perspective": "25-values-check-in.png",
+  "inner-safety": "20-inner-safe-space.png",
+  "ego-unhook": "29-mindful-movement.png",
+  "sigh-tone": "07-coherent-breathing.png",
+  "sensory-grounding": "13-5-4-3-2-1-grounding.png",
+  "bandwidth-unload": "34-overwhelm-reset.png",
+  "tension-space": "31-tension-release.png"
 };
 
 /* The light behind each drawing.
@@ -936,9 +964,9 @@ export function visualMarkup(id) {
   /* One picture per step, painted a little further along than the last, so the
      card shows the practice moving without a single word inside the frame. The
      words of each step sit under the card, where they can be read. */
-  const breathImage = BREATH_ART[id];
-  const breathArt = guide.breath && breathImage
-    ? `<span class="pv-breath-art" aria-hidden="true"><img src="/assets/37-motion-graphics/PNG/${breathImage}" alt="" loading="lazy" decoding="async"><span class="pv-breath-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Breathe")}</span><span class="pv-breath-stages">${guide.stages.map(([label], i) => `<i data-at="${i}" data-label="${esc(label)}"></i>`).join("")}</span></span>`
+  const practiceImage = PRACTICE_ART[id];
+  const practiceArt = practiceImage
+    ? `<span class="pv-practice-art pv-art--${esc(id)}" data-practice-art aria-hidden="true"><img class="pv-art-image" src="/assets/37-motion-graphics/PNG/${practiceImage}" alt="" loading="lazy" decoding="async"><span class="pv-art-shade"></span><span class="pv-art-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Begin")}</span><span class="pv-art-stages">${guide.stages.map(([label], i) => `<i data-at="${i}" data-label="${esc(label)}"></i>`).join("")}</span></span>`
     : "";
   const stages = guide.stages
     .map(([label], i) => {
@@ -966,9 +994,9 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : ""}${breathArt ? " pv-has-breath-art" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  return `<button class="pv${gv ? " pv-has-gv" : ""}${practiceArt ? " pv-has-practice-art" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${breathArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      ${practiceArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -1154,7 +1182,7 @@ export function markStage(orb, index) {
   const i = index == null ? null : Math.max(-1, Math.min(n - 1, index));
   if (i == null) return;
   orb.setAttribute("data-stage", i < 0 ? "idle" : String(i));
-  if (orb.classList.contains("pv-has-breath-art")) orb.setAttribute("data-breath-phase-index", String(i));
+  if (orb.classList.contains("pv-has-practice-art")) orb.setAttribute("data-art-stage", String(i));
   stages.forEach((el, k) => {
     el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next");
   });
