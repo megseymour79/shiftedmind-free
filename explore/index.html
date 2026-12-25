@@ -32,9 +32,34 @@
     .week-line { margin: 1.4rem 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--ink-mute); }
     .week-line a { color: var(--amber); text-decoration: none; }
     .week-line a:hover { text-decoration: underline; }
-    .signature-card { display:block; width:100%; min-width:0; box-sizing:border-box; margin-top:1.4rem; overflow-wrap:anywhere; }
-    .signature-card > * { max-width:100%; min-width:0; }
-    .signature-card .room-card__go { display:inline-flex; flex-wrap:wrap; }
+    .signature-card {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin-top: 1.4rem;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    .signature-card > * {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    .signature-card .room-card__go {
+      display: inline-flex;
+      width: auto;
+      max-width: 100%;
+      flex-wrap: wrap;
+      white-space: normal;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
