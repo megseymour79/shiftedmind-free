@@ -1117,6 +1117,7 @@ export function markStage(orb, index) {
   if (sky && orb.contains(sky.el)) sky.setProgress(i < 0 ? 0.22 : (i + 1) / n);
   const breathPhase = orb.querySelector("[data-breath-phase]");
   if (breathPhase && i >= 0) breathPhase.textContent = stages[i].getAttribute("data-label") || "Breathe";
+  const name = orb.querySelector(".pv-name");
   if (name) {
     name.textContent =
       i < 0
