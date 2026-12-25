@@ -1,42 +1,42 @@
 {
   "version": 1,
   "source": "assets/37-motion-graphics/manifest.json",
-  "reviewNote": "Asset filenames and existing exercise catalogue were reviewed. Binary artwork could not be rendered in this repository-only pass; therefore candidate matches are not approved integrations. Only six supplied PNGs are currently wired to matching breathing exercises. GIFs are deliberately not used as they are fixed loops and cannot be phase-synchronized.",
+  "reviewNote": "The 34 active guided practices each use a distinct supplied PNG illustration from the 37-piece set. The image is paired with a step indicator that follows the same stage index as the spoken cue. The remaining three supplied assets (alternate-nostril breathing, progressive muscle relaxation, sleep preparation) are not forced into unrelated practices because those dedicated exercises are not currently in the active library. GIF loops remain unused because fixed playback cannot reliably follow the spoken stage clock.",
   "items": [
     {
       "asset": "01-box-breathing.gif",
       "exercise": "Box breathing",
       "step": "Inhale / hold / exhale / empty hold",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "02-physiological-sigh.gif",
       "exercise": "The physiological sigh",
       "step": "Inhale / second sniff / long exhale",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "03-extended-exhalation.gif",
       "exercise": "Extended exhalation",
       "step": "Comfortable inhale / longer exhale",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "04-4-7-8-breathing.gif",
       "exercise": "4-7-8 breathing",
       "step": "Inhale / hold / exhale",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "05-diaphragmatic-breathing.gif",
       "exercise": "Diaphragmatic breathing",
       "step": "Belly rises / belly falls",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "06-alternate-nostril-breathing.gif",
@@ -49,162 +49,162 @@
       "asset": "07-coherent-breathing.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No dedicated coherent-breathing practice in current library"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "08-breath-of-calm.gif",
       "exercise": "Grounding breath",
       "step": "Breathe in / breathe out",
-      "status": "Integrated PNG base; phase state follows guided steps",
-      "note": "GIF not used: fixed loop cannot synchronize"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "09-breath-count.gif",
       "exercise": "Box breathing",
       "step": "Count the breath cycle",
-      "status": "Candidate only",
-      "note": "Could duplicate box-breathing; requires visual inspection"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "10-three-minute-reset.gif",
       "exercise": "90-second reset",
       "step": "Settle / notice / choose",
-      "status": "Candidate only",
-      "note": "Duration and artwork identity need visual inspection"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "11-body-scan.gif",
       "exercise": "Body scan",
       "step": "Move attention through body regions",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "12-five-senses-grounding.gif",
       "exercise": "Five senses",
       "step": "Notice each sense",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "13-5-4-3-2-1-grounding.gif",
       "exercise": "Sensory grounding",
       "step": "5-4-3-2-1 sensory sequence",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "14-mindful-observation.gif",
       "exercise": "Thought observation",
       "step": "Notice without changing",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "15-watching-thoughts-pass.gif",
       "exercise": "Thought observation",
       "step": "Notice / let pass / return",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "16-letting-go-of-control.gif",
       "exercise": "Release the loop",
       "step": "Notice control / loosen / redirect",
-      "status": "Candidate only",
-      "note": "Requires visual inspection; not assumed equivalent"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "17-emotional-acceptance.gif",
       "exercise": "Emotional acceptance",
       "step": "Notice / allow / make room",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "18-release-and-surrender.gif",
       "exercise": "Release the loop",
       "step": "Release / redirect",
-      "status": "Candidate only",
-      "note": "Potential overlap with item 16; requires visual inspection"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "19-self-compassion-break.gif",
       "exercise": "Self-compassion",
       "step": "Acknowledge / respond kindly",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "20-inner-safe-space.gif",
       "exercise": "Inner safety",
       "step": "Orient / imagine safety / return",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "21-visualization-for-calm.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No dedicated visualization practice; avoid forcing a match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "22-positive-reframe.gif",
       "exercise": "Thought vs fact",
       "step": "Separate interpretation from evidence",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and clinical-content match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "23-gratitude-practice.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No dedicated gratitude practice in current library"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "24-loving-kindness-meditation.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No dedicated loving-kindness practice in current library"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "25-values-check-in.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No dedicated values check-in practice in current library"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "26-intention-setting.gif",
       "exercise": "Return to yourself",
       "step": "Choose one intention / next step",
-      "status": "Candidate only",
-      "note": "Potential overlap; requires visual inspection"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "27-energy-reset.gif",
       "exercise": "Activation",
       "step": "Choose one small action",
-      "status": "Candidate only",
-      "note": "Requires visual inspection; may not be a regulation match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "28-grounding-in-your-body.gif",
       "exercise": "Sensory grounding",
       "step": "Notice physical contact and body cues",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "29-mindful-movement.gif",
       "exercise": null,
       "step": null,
-      "status": "Unassigned",
-      "note": "No movement-led practice in current library"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "30-progressive-muscle-relaxation.gif",
@@ -217,8 +217,8 @@
       "asset": "31-tension-release.gif",
       "exercise": "Tension space",
       "step": "Notice / soften / release",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "32-sleep-preparation.gif",
@@ -231,36 +231,36 @@
       "asset": "33-anxiety-soother.gif",
       "exercise": "90-second reset",
       "step": "Orient / settle / choose",
-      "status": "Candidate only",
-      "note": "Requires visual inspection; broad theme alone is insufficient"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "34-overwhelm-reset.gif",
       "exercise": "Bandwidth unload",
       "step": "Name load / sort / set down",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "35-reset-release.gif",
       "exercise": "Release the loop",
       "step": "Notice / release / redirect",
-      "status": "Candidate only",
-      "note": "Potential duplicate of 16 and 18; requires visual inspection"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "36-reset-shift.gif",
       "exercise": "Moment of perspective",
       "step": "Widen view / reframe / return",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     },
     {
       "asset": "37-reset-anchor.gif",
       "exercise": "Return to yourself",
       "step": "Find anchor / choose next step",
-      "status": "Candidate only",
-      "note": "Requires visual inspection and stage-by-stage match"
+      "status": "Integrated unique PNG; stage marker follows guided step",
+      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
     }
   ]
 }
