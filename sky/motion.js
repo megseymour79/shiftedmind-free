@@ -918,7 +918,7 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  return `<button class="pv${gv ? " pv-has-gv" : ""}${breathArt ? " pv-has-breath-art" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
       ${breathArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
@@ -1106,6 +1106,7 @@ export function markStage(orb, index) {
   const i = index == null ? null : Math.max(-1, Math.min(n - 1, index));
   if (i == null) return;
   orb.setAttribute("data-stage", i < 0 ? "idle" : String(i));
+  if (orb.classList.contains("pv-has-breath-art")) orb.setAttribute("data-breath-phase-index", String(i));
   stages.forEach((el, k) => {
     el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next");
   });
