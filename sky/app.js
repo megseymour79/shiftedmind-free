@@ -78,7 +78,7 @@ const GROUP = {
   ],
   "/studio": ["/studio", "/breathe"],
   "/explore": [
-    "/explore", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
+    "/explore", "/explore/reflections", "/explore/thoughts", "/explore/emotions", "/explore/perspective", "/explore/self-awareness",
     "/zodiac", "/journal",
     "/assessments", "/quiz", "/observatory", "/signature",
     "/outlook", "/method",
