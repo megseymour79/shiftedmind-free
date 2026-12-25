@@ -35,7 +35,7 @@ test("all six breathing practices use their dedicated supplied artwork and guide
   assert.match(motion, /data-breath-phase-index/);
   assert.match(motion, /markStage\(orb, breath\.index\)/);
   for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]) {
-    assert.ok(content.includes('"' + id + '"') || content.includes(id + ":"), id + " has a breathing sequence");
+    assert.ok(exerciseContent.includes('"' + id + '"') || exerciseContent.includes(id + ":"), id + " has a breathing sequence");
   }
 });
 
