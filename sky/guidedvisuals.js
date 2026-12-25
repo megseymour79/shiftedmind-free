@@ -41,25 +41,13 @@ export function isInteractive(id) {
   return Boolean(INTERACTIVE[id]);
 }
 
-/* Each circle carries the same kind of film the other cards use, cropped into
-   the round frame and left to run. The choice of film follows the practice:
-   blue ribbons for the reset, the golden mandala for watching thoughts, the
-   floating figure for a feeling or a conversation, and the loop of four for
-   the pattern. */
-const FILM = {
-  reset: "blue-ribbons",
-  observatory: "golden-mandala",
-  atmosphere: "floating-figure",
-  pattern: "four-seven-eight",
-  conversation: "floating-figure",
-};
+/* The canvas holds a purpose-built, transparent motion layer over the practice's own step-guided sky artwork. */
 
 /* The canvas holds only the touch light. It is a clear layer over the film, and
    the round frame does the clipping. */
 export function interactiveMarkup(id) {
   const spec = INTERACTIVE[id];
   if (!spec) return "";
-  const film = FILM[spec.mode] || "floating-figure";
   return `<span class="gv-stage"><canvas class="gv-canvas" data-gv="${esc(spec.mode)}" width="540" height="540" aria-hidden="true"></canvas></span>`;
 }
 
