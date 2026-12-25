@@ -44,3 +44,26 @@ test("the reflection experience includes progress, back, skip, completion and re
 test("the new reflection route is included in the offline page manifest", () => {
   assert.match(precache, /"\/explore\/reflections\/"/);
 });
+
+test("every standalone interactive exercise has a visible return link to the reflection library", async () => {
+  const ids = [
+    "five-senses", "name-it-to-tame-it", "physiological-sigh", "release-shift-let-go",
+    "reset-shift-anchor", "thought-detective", "through-a-friends-eyes",
+    "weigh-the-thought", "word-alchemy", "zoom-out"
+  ];
+  for (const id of ids) {
+    const html = await readFile(new URL("../exercises/original/" + id + ".html", import.meta.url), "utf8");
+    assert.match(html, /href="\/explore\/reflections\/?"/, id + " returns to the library");
+    assert.match(html, /Back to guided reflections/i, id + " labels the return link");
+  }
+});
+
+test("the reflection library contains the ten restored interactive destinations without a dead link", () => {
+  const links = [...page.matchAll(/href="(\/exercises\/original\/[^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(links).size, 10);
+  for (const id of [
+    "five-senses", "name-it-to-tame-it", "physiological-sigh", "release-shift-let-go",
+    "reset-shift-anchor", "thought-detective", "through-a-friends-eyes",
+    "weigh-the-thought", "word-alchemy", "zoom-out"
+  ]) assert.ok(links.some((href) => href.endsWith("/" + id + ".html")), id + " is linked");
+});
