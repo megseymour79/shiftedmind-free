@@ -1,4 +1,32 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* Small-screen readability and safe-area corrections for the standalone exercise. */
+html, body { min-height: 100%; height: auto; }
+body { overflow-x: hidden; overflow-y: auto; }
+.ui {
+  width: 100%;
+  min-height: 100svh;
+  height: auto;
+  max-height: none;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+.panel { width: 100%; min-width: 0; gap: clamp(10px, 2.5vh, 16px); }
+#cue { width: 100%; max-width: 22ch; font-size: clamp(1.35rem, 5.4vw, 2rem); line-height: 1.22; overflow-wrap: anywhere; }
+#sub { width: 100%; max-width: 32ch; line-height: 1.55; overflow-wrap: anywhere; }
+.field { min-width: 0; max-width: 100%; }
+.row, .sugs, .tools { max-width: 100%; }
+button, a, input, textarea { max-width: 100%; }
+@media (max-height: 680px) {
+  .panel { margin-top: 12px; padding-top: 8px; }
+  .ui { padding-block: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head><body>
 <title>Word alchemy</title>
 <meta name="claude:search" content="Language reframing exercise. Type a harsh sentence you say to yourself and watch its heavy red words shake, dissolve and transform into lighter gold ones: should becomes could, can't becomes haven't yet, always becomes sometimes. Edit the new sentence, then keep it as a star in a growing garden of reframes. Animated typography, chimes, optional voice guide. Cognitive defusion.">
 <meta name="claude:viewport-fit-sides" content="cover">
