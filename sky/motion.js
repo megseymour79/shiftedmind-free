@@ -906,9 +906,9 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : FILM[id] ? " pv-has-film" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${gv ? interactiveMarkup(id) + filmTrack : FILM[id] ? filmMarkup(id) + filmTrack : skyMarkup(id, stages)}
+      ${skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
