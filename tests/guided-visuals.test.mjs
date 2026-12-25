@@ -58,3 +58,21 @@ test("every Calm Studio practice keeps its own step-guided artwork instead of a 
   assert.doesNotMatch(motion, /\$\{gv \? interactiveMarkup\(id\) \+ filmTrack : FILM\[id\] \? filmMarkup\(id\)/);
   assert.doesNotMatch(source, /<video class="pv-film gv-film"/);
 });
+
+test("all 34 Calm Studio exercises have a dedicated stage guide or mapped breathing illustration", async () => {
+  const content = await readFile(new URL("../sky/content.js", import.meta.url), "utf8");
+  const ids = [...content.matchAll(/\\bex\\(\\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(ids.length, 34);
+  const guideStart = motion.indexOf("const GUIDES = {");
+  const guideEnd = motion.indexOf("function guideFor", guideStart);
+  const guides = motion.slice(guideStart, guideEnd);
+  const breathStart = motion.indexOf("const BREATH_ART = {");
+  const breathEnd = motion.indexOf("/* The light behind", breathStart);
+  const breathArt = motion.slice(breathStart, breathEnd);
+  const missing = ids.filter((id) =>
+    !guides.includes('"' + id + '":') &&
+    !breathArt.includes('"' + id + '":') &&
+    !breathArt.includes(id + ":")
+  );
+  assert.deepEqual(missing, []);
+});
