@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "assets/37-motion-graphics/manifest.json",
-  "reviewNote": "The 34 active guided practices each use a distinct supplied PNG illustration from the 37-piece set. The image is paired with a step indicator that follows the same stage index as the spoken cue. The remaining three supplied assets (alternate-nostril breathing, progressive muscle relaxation, sleep preparation) are not forced into unrelated practices because those dedicated exercises are not currently in the active library. GIF loops remain unused because fixed playback cannot reliably follow the spoken stage clock.",
+  "reviewNote": "Each active guided practice has its own mapped supplied illustration or a purpose-built SVG stage guide. Seven supplied assets remain explicitly unassigned because their matching exercise is not in the active library. Candidate similarities are not treated as approved mappings. GIF loops are not used as the timing source; the guided stage index is the source of truth.",
   "items": [
     {
       "asset": "01-box-breathing.gif",
@@ -43,7 +43,7 @@
       "exercise": null,
       "step": null,
       "status": "Unassigned",
-      "note": "No matching exercise in current 34-practice library"
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "07-coherent-breathing.gif",
@@ -147,8 +147,8 @@
       "asset": "21-visualization-for-calm.gif",
       "exercise": null,
       "step": null,
-      "status": "Integrated unique PNG; stage marker follows guided step",
-      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
+      "status": "Unassigned",
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "22-positive-reframe.gif",
@@ -161,22 +161,22 @@
       "asset": "23-gratitude-practice.gif",
       "exercise": null,
       "step": null,
-      "status": "Integrated unique PNG; stage marker follows guided step",
-      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
+      "status": "Unassigned",
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "24-loving-kindness-meditation.gif",
       "exercise": null,
       "step": null,
-      "status": "Integrated unique PNG; stage marker follows guided step",
-      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
+      "status": "Unassigned",
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "25-values-check-in.gif",
       "exercise": null,
       "step": null,
-      "status": "Integrated unique PNG; stage marker follows guided step",
-      "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
+      "status": "Unassigned",
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "26-intention-setting.gif",
@@ -211,7 +211,7 @@
       "exercise": null,
       "step": null,
       "status": "Unassigned",
-      "note": "No progressive muscle relaxation sequence in current library"
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "31-tension-release.gif",
@@ -225,7 +225,7 @@
       "exercise": null,
       "step": null,
       "status": "Unassigned",
-      "note": "No dedicated sleep-preparation practice in current library"
+      "note": "No dedicated matching exercise or step sequence exists in the current active guided library; retain this asset for a future matching practice rather than assigning it by theme alone."
     },
     {
       "asset": "33-anxiety-soother.gif",
