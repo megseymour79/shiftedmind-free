@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "source": "assets/37-motion-graphics/manifest.json",
+  "reviewNote": "Asset filenames and existing exercise catalogue were reviewed. Binary artwork could not be rendered in this repository-only pass; therefore candidate matches are not approved integrations. Only six supplied PNGs are currently wired to matching breathing exercises. GIFs are deliberately not used as they are fixed loops and cannot be phase-synchronized.",
+  "items": [
+    {
+      "asset": "01-box-breathing.gif",
+      "exercise": "Box breathing",
+      "step": "Inhale / hold / exhale / empty hold",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "02-physiological-sigh.gif",
+      "exercise": "The physiological sigh",
+      "step": "Inhale / second sniff / long exhale",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "03-extended-exhalation.gif",
+      "exercise": "Extended exhalation",
+      "step": "Comfortable inhale / longer exhale",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "04-4-7-8-breathing.gif",
+      "exercise": "4-7-8 breathing",
+      "step": "Inhale / hold / exhale",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "05-diaphragmatic-breathing.gif",
+      "exercise": "Diaphragmatic breathing",
+      "step": "Belly rises / belly falls",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "06-alternate-nostril-breathing.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No matching exercise in current 34-practice library"
+    },
+    {
+      "asset": "07-coherent-breathing.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated coherent-breathing practice in current library"
+    },
+    {
+      "asset": "08-breath-of-calm.gif",
+      "exercise": "Grounding breath",
+      "step": "Breathe in / breathe out",
+      "status": "Integrated PNG base; phase state follows guided steps",
+      "note": "GIF not used: fixed loop cannot synchronize"
+    },
+    {
+      "asset": "09-breath-count.gif",
+      "exercise": "Box breathing",
+      "step": "Count the breath cycle",
+      "status": "Candidate only",
+      "note": "Could duplicate box-breathing; requires visual inspection"
+    },
+    {
+      "asset": "10-three-minute-reset.gif",
+      "exercise": "90-second reset",
+      "step": "Settle / notice / choose",
+      "status": "Candidate only",
+      "note": "Duration and artwork identity need visual inspection"
+    },
+    {
+      "asset": "11-body-scan.gif",
+      "exercise": "Body scan",
+      "step": "Move attention through body regions",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "12-five-senses-grounding.gif",
+      "exercise": "Five senses",
+      "step": "Notice each sense",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "13-5-4-3-2-1-grounding.gif",
+      "exercise": "Sensory grounding",
+      "step": "5-4-3-2-1 sensory sequence",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "14-mindful-observation.gif",
+      "exercise": "Thought observation",
+      "step": "Notice without changing",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "15-watching-thoughts-pass.gif",
+      "exercise": "Thought observation",
+      "step": "Notice / let pass / return",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "16-letting-go-of-control.gif",
+      "exercise": "Release the loop",
+      "step": "Notice control / loosen / redirect",
+      "status": "Candidate only",
+      "note": "Requires visual inspection; not assumed equivalent"
+    },
+    {
+      "asset": "17-emotional-acceptance.gif",
+      "exercise": "Emotional acceptance",
+      "step": "Notice / allow / make room",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "18-release-and-surrender.gif",
+      "exercise": "Release the loop",
+      "step": "Release / redirect",
+      "status": "Candidate only",
+      "note": "Potential overlap with item 16; requires visual inspection"
+    },
+    {
+      "asset": "19-self-compassion-break.gif",
+      "exercise": "Self-compassion",
+      "step": "Acknowledge / respond kindly",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "20-inner-safe-space.gif",
+      "exercise": "Inner safety",
+      "step": "Orient / imagine safety / return",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "21-visualization-for-calm.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated visualization practice; avoid forcing a match"
+    },
+    {
+      "asset": "22-positive-reframe.gif",
+      "exercise": "Thought vs fact",
+      "step": "Separate interpretation from evidence",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and clinical-content match"
+    },
+    {
+      "asset": "23-gratitude-practice.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated gratitude practice in current library"
+    },
+    {
+      "asset": "24-loving-kindness-meditation.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated loving-kindness practice in current library"
+    },
+    {
+      "asset": "25-values-check-in.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated values check-in practice in current library"
+    },
+    {
+      "asset": "26-intention-setting.gif",
+      "exercise": "Return to yourself",
+      "step": "Choose one intention / next step",
+      "status": "Candidate only",
+      "note": "Potential overlap; requires visual inspection"
+    },
+    {
+      "asset": "27-energy-reset.gif",
+      "exercise": "Activation",
+      "step": "Choose one small action",
+      "status": "Candidate only",
+      "note": "Requires visual inspection; may not be a regulation match"
+    },
+    {
+      "asset": "28-grounding-in-your-body.gif",
+      "exercise": "Sensory grounding",
+      "step": "Notice physical contact and body cues",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "29-mindful-movement.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No movement-led practice in current library"
+    },
+    {
+      "asset": "30-progressive-muscle-relaxation.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No progressive muscle relaxation sequence in current library"
+    },
+    {
+      "asset": "31-tension-release.gif",
+      "exercise": "Tension space",
+      "step": "Notice / soften / release",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "32-sleep-preparation.gif",
+      "exercise": null,
+      "step": null,
+      "status": "Unassigned",
+      "note": "No dedicated sleep-preparation practice in current library"
+    },
+    {
+      "asset": "33-anxiety-soother.gif",
+      "exercise": "90-second reset",
+      "step": "Orient / settle / choose",
+      "status": "Candidate only",
+      "note": "Requires visual inspection; broad theme alone is insufficient"
+    },
+    {
+      "asset": "34-overwhelm-reset.gif",
+      "exercise": "Bandwidth unload",
+      "step": "Name load / sort / set down",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "35-reset-release.gif",
+      "exercise": "Release the loop",
+      "step": "Notice / release / redirect",
+      "status": "Candidate only",
+      "note": "Potential duplicate of 16 and 18; requires visual inspection"
+    },
+    {
+      "asset": "36-reset-shift.gif",
+      "exercise": "Moment of perspective",
+      "step": "Widen view / reframe / return",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    },
+    {
+      "asset": "37-reset-anchor.gif",
+      "exercise": "Return to yourself",
+      "step": "Find anchor / choose next step",
+      "status": "Candidate only",
+      "note": "Requires visual inspection and stage-by-stage match"
+    }
+  ]
+}
