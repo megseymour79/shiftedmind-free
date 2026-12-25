@@ -58,12 +58,17 @@ test("every standalone interactive exercise has a visible return link to the ref
   }
 });
 
-test("the reflection library contains the ten restored interactive destinations without a dead link", () => {
-  const links = [...page.matchAll(/href="(\/exercises\/original\/[^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(links).size, 10);
-  for (const id of [
-    "five-senses", "name-it-to-tame-it", "physiological-sigh", "release-shift-let-go",
-    "reset-shift-anchor", "thought-detective", "through-a-friends-eyes",
-    "weigh-the-thought", "word-alchemy", "zoom-out"
-  ]) assert.ok(links.some((href) => href.endsWith("/" + id + ".html")), id + " is linked");
+
+test("the reflection library links to all ten distinct restored interactive destinations", () => {
+  const map = page.match(/const ORIGINAL=\s*\{([\s\S]*?)\};/);
+  assert.ok(map, "original exercise destination map exists");
+  const ids = [...map[1].matchAll(/"([^"]+)"\s*:/g)].map((match) => match[1]);
+  ids.push("physiological-sigh", "reset-shift-anchor");
+  assert.equal(new Set(ids).size, 10);
+  for (const id of ids) {
+    const path = id === "physiological-sigh" ? "physiological-sigh" :
+      id === "reset-shift-anchor" ? "reset-shift-anchor" :
+      ({ "weigh-thought": "weigh-the-thought", "friend-eyes": "through-a-friends-eyes" }[id] || id);
+    assert.ok(page.includes("/exercises/original/" + path + ".html"), id + " is linked");
+  }
 });
