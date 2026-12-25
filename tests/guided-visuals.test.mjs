@@ -51,3 +51,10 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
   assert.match(motionlib, /drawReleaseFragments\(ctx, w, h, s\)/);
   assert.match(motionlib, /drawBreathChamber\(ctx, w, h, s\)/);
 });
+
+
+test("every Calm Studio practice keeps its own step-guided artwork instead of a reused film backdrop", () => {
+  assert.match(motion, /\$\{skyMarkup\(id, stages\)\}/);
+  assert.doesNotMatch(motion, /\$\{gv \? interactiveMarkup\(id\) \+ filmTrack : FILM\[id\] \? filmMarkup\(id\)/);
+  assert.doesNotMatch(source, /<video class="pv-film gv-film"/);
+});
