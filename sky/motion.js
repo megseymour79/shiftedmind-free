@@ -996,7 +996,7 @@ export function visualMarkup(id) {
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
   return `<button class="pv${gv ? " pv-has-gv" : ""}${practiceArt ? " pv-has-practice-art" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${practiceArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      ${practiceArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + (practiceArt ? "" : filmTrack) : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
