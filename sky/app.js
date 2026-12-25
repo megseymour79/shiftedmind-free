@@ -793,7 +793,7 @@ function chapterLabel(section) {
   if (head && head.textContent.trim()) return head.textContent.trim();
   const eyebrow = section.querySelector(".eyebrow, [class*='eyebrow']");
   if (eyebrow && eyebrow.textContent.trim()) return eyebrow.textContent.trim();
-  return "More";
+  return "Additional section";
 }
 
 function foldSection(section, { plain = false, words = false, cards = false, phoneOnly = false, brief = false, nested = false } = {}) {
