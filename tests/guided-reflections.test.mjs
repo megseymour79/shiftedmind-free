@@ -68,7 +68,7 @@ test("the reflection library links to all ten distinct restored interactive dest
   for (const id of ids) {
     const path = id === "physiological-sigh" ? "physiological-sigh" :
       id === "reset-shift-anchor" ? "reset-shift-anchor" :
-      ({ "weigh-thought": "weigh-the-thought", "friend-eyes": "through-a-friends-eyes" }[id] || id);
+      ({ "weigh-thought": "weigh-the-thought", "friend-eyes": "through-a-friends-eyes", "name-it": "name-it-to-tame-it" }[id] || id);
     assert.ok(page.includes("/exercises/original/" + path + ".html"), id + " is linked");
   }
 });
