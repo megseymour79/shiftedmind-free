@@ -482,6 +482,54 @@ const GUIDES = {
     ],
   },
 
+  "transitions": {
+    name: "Close one moment, arrive in the next",
+    stages: [
+      ["Stop before the next thing", `${RECT(28, 34, 64, 52, "pv-panel", 8)}${T(60, 61, "PAUSE", "pv-word pv-word-sm")}`],
+      ["Feel your feet", feet()],
+      ["Notice what you are carrying", `${L("M20 42 C38 18 82 18 100 42", "pv-line")}${B(60, 42, 7)}${T(60, 84, "last hour", "pv-word pv-word-xs")}`],
+      ["Set it down in one sentence", `${RECT(27, 28, 66, 42, "pv-panel", 8)}${L("M38 42 H82 M38 52 H72", "pv-line")}${T(60, 88, "set down", "pv-word pv-word-xs")}`],
+      ["Choose how you want to arrive", `${L("M20 72 Q60 18 100 72", "pv-line")}${B(60, 38, 7)}${T(60, 92, "arrive", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "activation": {
+    name: "Read the signal, not just the charge",
+    stages: [
+      ["Rate the charge", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}`],
+      ["Locate the first body signal", body("chest")],
+      ["Look at the moment before", `${L("M18 58 H102", "pv-line")}${B(35, 58, 5)}${B(60, 58, 5)}${B(85, 58, 5)}${T(60, 88, "just before", "pv-word pv-word-xs")}`],
+      ["Name what felt at stake", `${ladder([["SAFETY", 4], ["RESPECT", 3], ["BELONGING", 2], ["CONTROL", 1]], 0)}`],
+      ["Put the meaning into words", `${RECT(22, 30, 76, 42, "pv-panel", 8)}${L("M34 45 H86 M34 56 H76", "pv-line")}`],
+      ["Let the body settle", `${wave(45, "pv-faint")}${wave(60)}${wave(75, "pv-faint")}`],
+      ["Rate the charge again", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}${T(60, 90, "notice the change", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "triggers": {
+    name: "Map the moment and its old meaning",
+    stages: [
+      ["Choose the moment that lands hard", `${B(60, 54, 19)}${T(60, 58, "moment", "pv-word pv-word-xs")}`],
+      ["Finish the sentence in your words", `${RECT(20, 30, 80, 42, "pv-panel", 8)}${L("M32 44 H88 M32 56 H78", "pv-line")}`],
+      ["Rate the charge", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}`],
+      ["Locate the voice behind the meaning", `${B(60, 28, 7)}${L("M60 35 V55 M60 55 L34 82 M60 55 L86 82", "pv-line")}${B(34, 82, 5)}${B(86, 82, 5)}`],
+      ["Offer a more accurate sentence", `${RECT(22, 30, 76, 42, "pv-panel", 8)}${L("M34 44 H86 M34 56 H76", "pv-line")}`],
+      ["Say it once, then let it be", `${wave(50, "pv-faint")}${T(60, 88, "let it settle", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "rumination": {
+    name: "Give the loop a place, then step out",
+    stages: [
+      ["Name the loop", `${L("M30 55 C30 22 90 22 90 55 C90 88 30 88 30 55", "pv-line")}${T(60, 59, "loop", "pv-word pv-word-xs")}`],
+      ["Check for an action", `${L("M24 58 H96", "pv-line")}${B(60, 58, 15)}${T(60, 62, "?", "pv-word pv-word-sm")}`],
+      ["Choose action or what it protects", `${L("M60 30 V48 M60 48 L34 78 M60 48 L86 78", "pv-line")}${B(34, 78, 6)}${B(86, 78, 6)}`],
+      ["Give it an appointment", `${B(60, 52, 22)}${L("M60 52 V36 M60 52 L74 60", "pv-line")}`],
+      ["Move your body for two minutes", `${L("M34 76 L48 54 L60 68 L74 42 L88 56", "pv-line")}${T(60, 91, "move", "pv-word pv-word-xs")}`],
+      ["Return only at the appointment", `${L("M25 62 C42 28 78 28 95 62", "pv-line")}${B(60, 45, 6)}${T(60, 90, "not yet", "pv-word pv-word-xs")}`],
+    ],
+  },
+
   "self-compassion": {
     name: "The tone you use on yourself",
     stages: [
