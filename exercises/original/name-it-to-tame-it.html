@@ -53,6 +53,27 @@ body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Narrow-screen reading pass: preserve the full interactive canvas while
+   keeping prompts, labels and controls inside the scrollable viewport. */
+.ui { width:100%; max-width:560px; padding-left:0; padding-right:0; }
+.intro { flex:0 0 auto; gap:clamp(10px,2.2vh,18px); padding:clamp(12px,3vw,22px) 0; }
+.intro h1 { font-size:clamp(2rem,7.5vw,3.2rem); line-height:1.04; max-width:13ch; margin:.2rem auto; text-wrap:balance; }
+.intro p { max-width:38ch; margin-inline:auto; line-height:1.52; overflow-wrap:anywhere; }
+.intro ol { width:100%; max-width:34rem; box-sizing:border-box; padding:0; margin:.4rem auto; display:grid; gap:.65rem; }
+.intro li { display:grid; grid-template-columns:1.8rem minmax(0,1fr); gap:.55rem; align-items:start; text-align:left; line-height:1.45; }
+.intro li span { min-width:0; overflow-wrap:anywhere; }
+#cue { max-width:22ch; line-height:1.12; overflow-wrap:anywhere; text-wrap:balance; }
+#sub { max-width:34ch; line-height:1.48; overflow-wrap:anywhere; }
+.panel > *, .row > * { min-width:0; max-width:100%; }
+.field { min-width:0; max-width:100%; }
+@media (max-height: 650px) {
+  .intro { margin-top:0; }
+  .panel { margin-top:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cue, #sub { transition:none !important; }
+}
 </style>
 <canvas id="c" aria-hidden="true"></canvas>
 <main class="ui">
