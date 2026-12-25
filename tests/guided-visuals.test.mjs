@@ -61,7 +61,7 @@ test("every Calm Studio practice keeps its own step-guided artwork instead of a 
 
 test("all 34 Calm Studio exercises have a dedicated stage guide or mapped breathing illustration", async () => {
   const content = await readFile(new URL("../sky/content.js", import.meta.url), "utf8");
-  const ids = [...content.matchAll(/\\bex\\(\\s*"([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...content.matchAll(/\bex\(\s*"([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, 34);
   const guideStart = motion.indexOf("const GUIDES = {");
   const guideEnd = motion.indexOf("function guideFor", guideStart);
