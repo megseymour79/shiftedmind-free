@@ -6351,6 +6351,3 @@ body {
 .pv[data-breath-phase-index="1"] .pv-breath-art img { transform: scale(1.04); filter: drop-shadow(0 0 28px rgba(255, 211, 130, .42)); }
 .pv[data-breath-phase-index="2"] .pv-breath-art img { transform: scale(.88); filter: drop-shadow(0 0 20px rgba(153, 164, 255, .32)); }
 .pv[data-breath-phase-index="3"] .pv-breath-art img { transform: scale(.88); filter: drop-shadow(0 0 20px rgba(153, 164, 255, .32)); }
-@media (prefers-reduced-motion: reduce) {
-  .pv-breath-art img { transition: none !important; }
-}
