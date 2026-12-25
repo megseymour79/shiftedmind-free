@@ -1249,15 +1249,16 @@ function splitClauses(sentence) {
   return parts.length ? parts : [String(sentence)];
 }
 
-export function speak(text, { delay = 200, immediate = false, force = false } = {}) {
+export function speak(text, { delay = 200, immediate = false, force = false, onComplete } = {}) {
+  const done = () => { if (typeof onComplete === "function") onComplete(); };
   const s = synth();
-  if (!s) return false;
+  if (!s) { done(); return false; }
   const p = voicePrefs();
   /* A test in settings has to be heard even by someone who had chosen Silent,
      otherwise it cannot tell them whether their phone will read the words. */
-  if (!p.on && !force) return false;
+  if (!p.on && !force) { done(); return false; }
   const line = spoken(text);
-  if (!line) return false;
+  if (!line) { done(); return false; }
 
   const style = VOICE_STYLES.find((v) => v.id === p.style) || defaultStyle();
 
@@ -1292,7 +1293,8 @@ export function speak(text, { delay = 200, immediate = false, force = false } = 
      utterance the engine runs the sentences together and there is nowhere to
      breathe, which is most of what makes it sound like a machine. */
   const speakFrom = (index, voice) => {
-    if (round !== speechRound || index >= lines.length) return;
+    if (round !== speechRound) return;
+    if (index >= lines.length) { done(); return; }
     const part = lines[index].text;
     const pause = lines[index].gap;
 
