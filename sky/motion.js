@@ -32,6 +32,14 @@ import {
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const BREATH_ART = {
+  "physiological-sigh": "02-physiological-sigh.png",
+  "box-breath": "01-box-breathing.png",
+  "extended-exhale": "03-extended-exhalation.png",
+  "four-seven-eight": "04-4-7-8-breathing.png",
+  diaphragmatic: "05-diaphragmatic-breathing.png",
+  "grounding-breath": "08-breath-of-calm.png",
+};
 
 /* The light behind each drawing.
 
@@ -880,6 +888,10 @@ export function visualMarkup(id) {
   /* One picture per step, painted a little further along than the last, so the
      card shows the practice moving without a single word inside the frame. The
      words of each step sit under the card, where they can be read. */
+  const breathImage = BREATH_ART[id];
+  const breathArt = guide.breath && breathImage
+    ? `<span class="pv-breath-art" aria-hidden="true"><img src="/assets/37-motion-graphics/PNG/${breathImage}" alt="" loading="lazy" decoding="async"><span class="pv-breath-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Breathe")}</span></span>`
+    : "";
   const stages = guide.stages
     .map(([label], i) => {
       const u = guide.stages.length > 1 ? i / (guide.stages.length - 1) : 0.6;
@@ -908,7 +920,7 @@ export function visualMarkup(id) {
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
   return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      ${breathArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -1102,7 +1114,8 @@ export function markStage(orb, index) {
   /* The sky lights up a step at a time with the words. At rest it keeps a
      little light on, so a closed practice is not an empty circle. */
   if (sky && orb.contains(sky.el)) sky.setProgress(i < 0 ? 0.22 : (i + 1) / n);
-  const name = orb.querySelector(".pv-name");
+  const breathPhase = orb.querySelector("[data-breath-phase]");
+  if (breathPhase && i >= 0) breathPhase.textContent = stages[i].getAttribute("data-label") || "Breathe";
   if (name) {
     name.textContent =
       i < 0
