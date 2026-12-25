@@ -49,7 +49,7 @@ const state = {
 let tick = null;
 let guidedTick = null;
 let releaseGuidedVisibility = null;
-const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, answers: {}, renderedAsk: null, lastTickAt: null };
+const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, waitingForSpeech: false, answers: {}, renderedAsk: null, lastTickAt: null };
 /* The step of a plain practice the voice last read, so a new one is only
    spoken when the timer actually moves on to it. */
 let lastStep = -1;
@@ -1051,6 +1051,7 @@ function paintGuided() {
     progress.hidden = false;
     progress.textContent = asking
       ? "No clock on this one. Answer in your own time, then continue."
+      : guided.waitingForSpeech ? "Listen to the instruction; the timer starts when the voice finishes."
       : `${guided.elapsed} of ${guided.total} seconds`;
   }
   const nextBtn = host.querySelector("[data-g-next]");
@@ -1071,7 +1072,8 @@ function startGuided() {
   guided.running = true;
   guided.total = ex.guided.reduce((sum, step) => sum + step.seconds, 0);
   guided.left = ex.guided[0].seconds;
-  guided.lastTickAt = Date.now();
+  guided.lastTickAt = null;
+  guided.waitingForSpeech = true;
   guided.answers = {};
   guided.renderedAsk = null;
   const recap = host.querySelector("[data-g-recap]");
@@ -1087,9 +1089,16 @@ function startGuided() {
      itself goes out inside it — a separate silent warm-up would only get in
      the way of the words. */
   lastStep = -1;
-  speak(stepSpeech(ex.guided[0]), { delay: 0, immediate: true });
+  const firstIndex = guided.index;
+  speak(stepSpeech(ex.guided[0]), { delay: 0, immediate: true, onComplete: () => {
+    if (guided.running && !guided.paused && guided.index === firstIndex) {
+      guided.waitingForSpeech = false;
+      guided.lastTickAt = Date.now();
+      paintGuided();
+    }
+  }});
   guidedTick = setInterval(() => {
-    if (!guided.running || guided.paused) return;
+    if (!guided.running || guided.paused || guided.waitingForSpeech) return;
     /* A step that asks something waits for the answer instead of ticking. */
     const asking = state.open && state.open.guided && state.open.guided[guided.index].ask;
     if (asking) {
@@ -1124,8 +1133,10 @@ function toggleGuided() {
     guided.elapsed += boundary.elapsed;
   }
   guided.paused = !guided.paused;
-  /* Reset the baseline on both sides of a pause: time spent paused never counts. */
-  guided.lastTickAt = guided.paused ? null : now;
+  /* Reset the baseline on both sides of a pause: time spent paused never counts.
+     On resume, repeat the current cue and hold the clock until narration ends. */
+  guided.waitingForSpeech = !guided.paused;
+  guided.lastTickAt = null;
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = guided.paused ? "Resume" : "Pause";
   const cue = document.querySelector("[data-g-cue]");
@@ -1138,7 +1149,14 @@ function toggleGuided() {
   } else {
     paintGuided();
     const step = state.open && state.open.guided ? state.open.guided[guided.index] : null;
-    speak(stepSpeech(step), { delay: 0, immediate: true });
+    const resumeIndex = guided.index;
+    speak(stepSpeech(step), { delay: 0, immediate: true, onComplete: () => {
+      if (guided.running && !guided.paused && guided.index === resumeIndex) {
+        guided.waitingForSpeech = false;
+        guided.lastTickAt = Date.now();
+        paintGuided();
+      }
+    }});
   }
 }
 
@@ -1154,13 +1172,21 @@ function advanceGuided() {
   if (ex.guided[guided.index].ask) guided.elapsed += ex.guided[guided.index].seconds || 0;
   guided.index += 1;
   guided.left = ex.guided[guided.index].seconds;
-  guided.lastTickAt = Date.now();
+  guided.lastTickAt = null;
+  guided.waitingForSpeech = true;
   guided.renderedAsk = null;
   guided.paused = false;
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = "Pause";
   paintGuided();
-  speak(stepSpeech(ex.guided[guided.index]));
+  const nextIndex = guided.index;
+  speak(stepSpeech(ex.guided[nextIndex]), { onComplete: () => {
+    if (guided.running && !guided.paused && guided.index === nextIndex) {
+      guided.waitingForSpeech = false;
+      guided.lastTickAt = Date.now();
+      paintGuided();
+    }
+  }});
 }
 
 function finishGuided() {
@@ -1236,6 +1262,7 @@ function stopGuided() {
   guidedTick = null;
   guided.running = false;
   guided.paused = false;
+  guided.waitingForSpeech = false;
   guided.lastTickAt = null;
   setOrb(false);
   const orbIdle = orbNode();
