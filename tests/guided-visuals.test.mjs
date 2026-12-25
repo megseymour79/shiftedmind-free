@@ -54,7 +54,7 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
 
 
 test("every Calm Studio practice keeps its own step-guided artwork instead of a reused film backdrop", () => {
-  assert.match(motion, /\$\{breathArt \|\| skyMarkup\(id, stages\)\}/);
+  assert.match(motion, /\$\{practiceArt \|\| skyMarkup\(id, stages\)\}/);
   assert.doesNotMatch(motion, /\$\{gv \? interactiveMarkup\(id\) \+ filmTrack : FILM\[id\] \? filmMarkup\(id\)/);
   assert.doesNotMatch(source, /<video class="pv-film gv-film"/);
 });
@@ -66,13 +66,13 @@ test("all 34 Calm Studio exercises have a dedicated stage guide or mapped breath
   const guideStart = motion.indexOf("const GUIDES = {");
   const guideEnd = motion.indexOf("function guideFor", guideStart);
   const guides = motion.slice(guideStart, guideEnd);
-  const breathStart = motion.indexOf("const BREATH_ART = {");
-  const breathEnd = motion.indexOf("/* The light behind", breathStart);
-  const breathArt = motion.slice(breathStart, breathEnd);
+  const artStart = motion.indexOf("const PRACTICE_ART = {");
+  const artEnd = motion.indexOf("\n};", artStart);
+  const practiceArt = motion.slice(artStart, artEnd);
   const missing = ids.filter((id) =>
     !guides.includes('"' + id + '":') &&
-    !breathArt.includes('"' + id + '":') &&
-    !breathArt.includes(id + ":")
+    !practiceArt.includes('"' + id + '":') &&
+    !practiceArt.includes(id + ":")
   );
   assert.deepEqual(missing, []);
 });
