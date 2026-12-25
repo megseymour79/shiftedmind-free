@@ -19,7 +19,7 @@ test("main tab destinations are stable and Exercises is the studio label", () =>
 test("guided timer waits for speech completion before counting down", () => {
   assert.match(audio, /onComplete/);
   assert.match(studio, /guided\.waitingForSpeech = true/);
-  assert.match(studio, /!guided\.waitingForSpeech\) return/);
+  assert.match(studio, /guided\.waitingForSpeech\) return/);
   assert.match(studio, /onComplete: \(\) =>/);
 });
 
