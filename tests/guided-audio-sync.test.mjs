@@ -40,5 +40,5 @@ test("all six breathing practices use their dedicated supplied artwork and guide
 });
 
 test("breathing art is static when reduced motion is requested", () => {
-  assert.match(css, /prefers-reduced-motion\\s*:\\s*reduce/);
+  assert.match(css, /prefers-reduced-motion\s*:\s*reduce/);
 });
