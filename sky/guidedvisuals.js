@@ -60,7 +60,7 @@ export function interactiveMarkup(id) {
   const spec = INTERACTIVE[id];
   if (!spec) return "";
   const film = FILM[spec.mode] || "floating-figure";
-  return `<span class="gv-stage"><video class="pv-film gv-film" data-film="${film}" muted autoplay loop playsinline webkit-playsinline preload="auto" poster="/sky/film/${film}.jpg" aria-hidden="true"><source src="/sky/film/${film}.mp4" type="video/mp4" /></video><canvas class="gv-canvas" data-gv="${esc(spec.mode)}" width="540" height="540" aria-hidden="true"></canvas></span>`;
+  return `<span class="gv-stage"><canvas class="gv-canvas" data-gv="${esc(spec.mode)}" width="540" height="540" aria-hidden="true"></canvas></span>`;
 }
 
 export function interactiveHint(id) {
