@@ -1,50 +1,53 @@
-# ShiftedMind motion-graphics restoration audit
+# ShiftedMind restoration and release-validation audit
 
 **Repository:** `megseymour79/shiftedmind-free`  
-**Pull request:** [#66 — Integrate the original attached animated exercise experiences](https://github.com/megseymour79/shiftedmind-free/pull/66)  
-**Status:** Open, Draft; not merged. Production remains on `main`.
+**Merged PR:** [#66 — Integrate the original attached animated exercise experiences](https://github.com/megseymour79/shiftedmind-free/pull/66)  
+**Merge commit:** `6577a29ea46f785d024c9d383da09fb0b9f55167`  
+**Status:** Merged to `main`; Cloudflare Pages production deployment succeeded.
 
-## Original exercise source recovery
+## Verified after merge
 
-All ten original standalone HTML files were recovered. Every file contains a canvas, a `requestAnimationFrame` animation loop, and embedded JavaScript interaction/audio logic. All 16 inline JavaScript blocks passed `node --check`. The adapted Node regression test passed (1 suite, 1 test, 0 failures).
+- GitHub Actions run `51868597134` completed successfully on the merge commit.
+- The regression workflow reports **116 tests, 116 passed, 0 failed**.
+- Cloudflare Pages production deployment `9f9f3d51-f399-4713-b30b-a2ef7db73fbd` completed its deploy stage successfully from the merge commit.
+- The feature preview deployment was previously confirmed on commit `f3cc295fe799d4df9c6ff56eb5cbdd3e4b7edbe1`.
+- The merged implementation includes the five main navigation destinations, footer/safe-area adjustments, guided-stage visual cues, audio completion gating, reduced-motion preference handling, and standalone exercise return links.
+- The repository test suite includes checks for all ten standalone exercise paths and their canvas/animation code, local link integrity, offline precache references, motion-asset dispositions, navigation, and guided audio/visual behavior.
 
-| Exercise | Original source |
-|---|---|
-| Thought Detective | `thought-detective.html` |
-| Name It to Tame It | `name-it-to-tame-it.html` |
-| Through a Friend’s Eyes | `through-a-friends-eyes.html` |
-| Five Senses | `five-senses.html` |
-| Physiological Sigh | `physiological-sigh.html` |
-| Release, Shift and Let Go | `release-shift-let-go.html` |
-| Reset, Shift, Anchor | `reset-shift-anchor.html` |
-| Weigh the Thought | `weigh-the-thought.html` |
-| Word Alchemy | `word-alchemy.html` |
-| Zoom Out | `zoom-out.html` |
+## Ten standalone exercise experiences
 
-The current PR branch has full original code for Five Senses, but the other nine copies are text-only extracts.
+- Thought Detective — `thought-detective.html`
+- Name It to Tame It — `name-it-to-tame-it.html`
+- Through a Friend’s Eyes — `through-a-friends-eyes.html`
+- Five Senses — `five-senses.html`
+- Physiological Sigh — `physiological-sigh.html`
+- Release, Shift and Let Go — `release-shift-let-go.html`
+- Reset, Shift, Anchor — `reset-shift-anchor.html`
+- Weigh the Thought — `weigh-the-thought.html`
+- Word Alchemy — `word-alchemy.html`
+- Zoom Out — `zoom-out.html`
 
-## Deployment path issue found
+The source files are expected at the repository-root deployment path `exercises/original/`, matching the app's `/exercises/original/` links and service-worker precache.
 
-Cloudflare Pages project `shiftedmindapp` has an empty build command and empty destination directory, so the repository root is the deployment output. The PR currently stores exercise pages under `public/exercises/original/`, while the hub links and service-worker precache point to `/exercises/original/`. The correct repository path is therefore `exercises/original/` at the root, and the regression test should read from that path. Do not set the Pages output directory to `public`, because the rest of the app is already rooted at the repository root.
+## Motion-graphics archive
 
-## 37 motion graphics archive review
+The supplied archive contains 37 GIF and 37 PNG assets. The GIFs are 1200 × 1000, two frames, 300 ms per frame, and loop continuously. This is a short repeating animation, not a multi-stage guided animation. A GIF file itself does not synchronize with spoken cues. The usage map records explicit dispositions, including assets left unassigned where no suitable active practice match was established.
 
-The latest equal-margin archive contains exactly 37 GIFs and 37 PNGs. All GIFs are 1200 × 1000, two frames, 300 ms per frame, looping continuously. They are animated but are short two-frame loops rather than long, multi-stage exercise animations. They are not synchronized to the guided audio by the file itself. The visual set also includes human figures, so it should be checked against the intended visual direction before being applied indiscriminately.
+The six breathing practices have dedicated mapped still artwork and visible stage labels. Other guided practices have mapped practice artwork and step guides in the application. Asset presence or mapping alone does not establish visual suitability; visual inspection of every asset in context remains outstanding.
 
-## GitHub / deployment status
+## Remaining validation — not marked complete
 
-The PR description has been updated with these recovery findings and required corrections. The latest GitHub Actions regression workflow for the PR head failed. The recovered source package and local checks are ready, but the raw files have not been committed to GitHub and no new Cloudflare deployment has been made. PR #66 remains Draft and must not be merged until the actual files are transferred, paths fixed, and full browser/offline/audio regression checks pass.
+- Visual inspection of every one of the 37 asset pairs in the actual app.
+- Real-device testing on iOS Safari and Android Chrome at narrow and wide phone sizes, tablet, and desktop; orientation changes and safe-area behavior.
+- Real playback tests for speech/audio, pause/resume/replay/skip/mute, screen lock, and app switching across supported devices.
+- Offline behavior tested in a real browser after cache population and during loss of connectivity.
+- Accessibility review using assistive technology, including keyboard navigation, focus order, contrast, text scaling, and screen-reader labels.
+- Performance measurements (LCP, CLS, INP) on representative mobile devices and network conditions.
 
-## Latest full CI run — 23 December 2026
+Automated CI success is not a substitute for these manual/browser/device checks. No claim of full launch verification is made until they are completed.
 
-GitHub Actions run `51055287716` executed 102 tests: 97 passed and 5 failed. The failures are actionable and all point to the incomplete restoration in the PR branch:
+## Current release references
 
-1. `tests/offline-asset-refresh.test.mjs`: the offline precache cannot find `/exercises/original/zoom-out.html`.
-2. `tests/original-animated-exercises.test.mjs`: `zoom-out.html` is a text-only extract and does not contain its original canvas animation.
-3. `tests/static-local-link-integrity.test.mjs`: links to `/exercises/original/physiological-sigh.html`, `/reset-shift-anchor.html`, and `/five-senses.html` are unresolved at the repository-root deployment paths.
-
-The run therefore confirms that the full source set is not in the branch at the locations the app expects. The 97 passing tests are not a substitute for fixing these five failures. The remaining work is to transfer the ten recovered original HTML files into repository-root `exercises/original/`, remove/replace the incorrect `public/exercises/original/` copies as appropriate, correct the test path, then rerun all 102 tests and perform browser/device/audio/offline checks.
-
-## Transfer limitation encountered
-
-The working container has the complete 41 MB restoration bundle and the original source files, but its network cannot resolve `github.com`; a local Git checkout could not be created. The connected GitHub integration can edit UTF-8 text files only when their full contents are supplied, and it cannot read the working container's files. As a result, the raw originals could not be committed through the available connection in this session. No production settings or deployments were changed.
+- Production: https://shiftedmindapp.pages.dev/
+- Feature preview: https://feature-original-attached-an.shiftedmindapp.pages.dev/
+- PR #66: https://github.com/megseymour79/shiftedmind-free/pull/66
