@@ -1,24 +1,26 @@
-# ShiftedMind exercise restoration bundle
+# ShiftedMind exercise restoration and release status
 
-## Contents
+This repository includes ten standalone interactive exercise experiences and a catalogue of 37 supplied motion-graphic GIF/PNG pairs.
 
-- `exercises/original/` — all 10 recovered original standalone HTML exercise experiences. Their embedded canvas, JavaScript animation loops, interaction logic and audio synthesis are preserved byte-for-byte from the recovered source files.
-- `assets/37-motion-graphics/GIF/` — 37 animated GIF assets from the latest equal-margin package.
-- `assets/37-motion-graphics/PNG/` — 37 corresponding still PNG assets.
-- `assets/37-motion-graphics/manifest.json` — filename-to-asset index.
-- `tests/original-animated-exercises.test.mjs` — regression test for the 10 original HTML experiences.
-- `RESTORATION-AUDIT.json` — source hashes and media validation summary.
+## Exercise pages
 
-## Deployment path correction
+The ten exercise pages are stored under `exercises/original/` and are linked from the Guided Reflections library. Each standalone experience includes a visible route back to Guided Reflections.
 
-The Cloudflare Pages project `shiftedmindapp` currently has an empty build command and empty destination directory, so the repository root is the deployed output. The existing PR stores the exercise pages under `public/exercises/original/`, while the app links and service-worker precache use `/exercises/original/`. Those paths do not match under the current Pages configuration. This bundle stages the originals at the correct root path: `exercises/original/`. The regression test is also adjusted to that root path.
+## Motion assets
 
-Do not change the Pages destination directory to `public`: the rest of the site is already at the repository root.
+- `assets/37-motion-graphics/GIF/` — supplied animated GIF assets.
+- `assets/37-motion-graphics/PNG/` — corresponding still PNG assets.
+- `assets/37-motion-graphics/manifest.json` — asset inventory.
+- `assets/37-motion-graphics/usage-map.json` — practice assignment and unassigned dispositions.
 
-## Important status
+The GIFs are two-frame loops at 300 ms per frame. They are not multi-stage audio-synchronized animations. Guided cue synchronization is handled by application code; do not treat an asset's presence as proof that it is synchronized or visually suitable.
 
-This bundle is a verified restoration package, not a live GitHub commit or deployment. The GitHub connector available in this session can create commits from inline text, but it cannot transfer the raw mounted file bytes from the attached/library files into GitHub. No source files have been committed and no production deployment has been changed. Keep PR #66 in Draft.
+## Release status
 
-## GIF validation note
+PR #66 is merged to `main` at commit `6577a29ea46f785d024c9d383da09fb0b9f55167`. The post-merge GitHub Actions regression run passed **116/116 tests**, and the Cloudflare Pages production deployment completed successfully.
 
-The latest `ShiftedMind_37_Equal_Margin_PNG_GIF.zip` contains exactly 37 GIFs and 37 PNGs. The GIFs are 1200 × 1000 and each contains two frames with 300 ms frame delays (a 600 ms loop). They are animated, but they are short two-frame loops, not long, multi-stage exercise animations. They should not be substituted for the original canvas/audio experiences or described as audio-synchronized without additional integration and timing tests.
+Production: https://shiftedmindapp.pages.dev/
+
+## Remaining manual validation
+
+Real-device iOS/Android testing, visual review of every asset in context, speech/audio interaction testing, offline testing, assistive-technology checks, and mobile performance measurements remain necessary. Automated tests and a successful deployment do not prove those behaviors. See [RESTORATION-AUDIT.md](./RESTORATION-AUDIT.md) for the detailed validation record.
