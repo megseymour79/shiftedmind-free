@@ -1,0 +1,279 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.sm-return{position:relative;z-index:5;display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:8px 13px;border:1px solid rgba(214,214,244,.28);border-radius:999px;background:rgba(255,255,255,.07);color:#e8e8fb;text-decoration:none;font:400 .78rem/1.3 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}.sm-return:focus-visible{outline:2px solid #f4c95d;outline-offset:3px}</style></head><body>
+<title>Reset, shift, anchor</title>
+<meta name="claude:search" content="Three-minute animated grounding exercise in three stages. A golden lotus opens with expanding rings, a colorful comet ribbon orbits it, then settles into a steady golden circle. Layered wind, crystal and resonance sounds. Calming meditation visual from ShiftedMind.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: full-bleed canvas; lotus and orbit centered high, stage chips, guidance and controls pinned low. */
+:root{
+  color-scheme:dark;
+  --night:#080720;
+  --plum:#3a1f6b;
+  --teal:#1f8c88;
+  --gold:#f4c95d;
+  --mist:#d4d2f4;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 20px;box-sizing:border-box;max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.chip{font:inherit;font-size:.78rem;letter-spacing:.08em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(212,210,244,.25);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.bottom{margin-top:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stages{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.stages span{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid rgba(212,210,244,.2);opacity:.5;transition:all .6s}
+.stages span.on{opacity:1;color:#1a1030;background:var(--gold);border-color:var(--gold)}
+.stages span.done{opacity:.8;border-color:rgba(244,201,93,.6);color:var(--gold)}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:1.25;min-height:2.6em;margin:0;max-width:22em;text-wrap:balance;transition:opacity .4s}
+#meta{font-size:.8rem;letter-spacing:.12em;opacity:.7;font-variant-numeric:tabular-nums}
+.bar{width:min(260px,70%);height:2px;background:rgba(212,210,244,.18);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#go{font:inherit;font-weight:400;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 34px;cursor:pointer;transition:background .2s}
+#go:hover{background:rgba(244,201,93,.22)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui">
+  <a class="sm-return" href="/explore/reflections/" aria-label="Return to guided reflections">← Back to guided reflections</a>
+  <div class="top">
+    <span class="brand">ShiftedMind</span>
+    <button class="chip" id="snd" aria-pressed="true">Sound on</button>
+  </div>
+  <div class="bottom">
+    <div class="stages" id="stages"><span>Reset</span><span>Shift</span><span>Anchor</span></div>
+    <p id="cue" aria-live="polite">Three minutes, three stages. When you are ready, begin.</p>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div id="meta">3 minutes</div>
+    <button id="go">Begin</button>
+  </div>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,S=1,CX=0,CY=0,dpr=1;
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);S=Math.min(W*0.4,H*0.2);CX=W/2;CY=H*0.4}
+addEventListener('resize',resize);resize();
+
+const TOTAL=180;
+const sm=x=>x*x*(3-2*x),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const dust=Array.from({length:120},()=>({x:rnd()*2-1,y:rnd()*2-1,z:0.3+rnd()*0.7,ph:rnd()*6.28,sp:0.01+rnd()*0.03}));
+const blobs=[[0.1,0.25,'90,40,160'],[0.9,0.3,'20,140,140'],[0.15,0.8,'20,130,130'],[0.9,0.85,'110,50,170'],[0.5,0.1,'60,30,130']].map(b=>({x:b[0],y:b[1],c:b[2],ph:rnd()*6.28}));
+
+/* ---------- state ---------- */
+let running=false,finished=false,t0=0,el=0,theta=-1.2,time=0,last=performance.now();
+const rings=[];let nextRing=0;
+const sparks=[];
+
+function petal(len,wid){ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(wid,-len*0.5,0,-len);ctx.quadraticCurveTo(-wid,-len*0.5,0,0)}
+function lotus(o,glow){
+  ctx.save();ctx.translate(0,0.2);
+  const gl=ctx.createRadialGradient(0,-0.2,0,0,-0.2,0.9);
+  gl.addColorStop(0,`rgba(244,201,93,${0.12+0.4*glow})`);gl.addColorStop(1,'rgba(244,201,93,0)');
+  ctx.fillStyle=gl;ctx.fillRect(-1.2,-1.2,2.4,2.2);
+  const L=[{n:9,len:0.5,w:0.13,sp:2.5,a:0.45},{n:7,len:0.41,w:0.12,sp:2.0,a:0.65},{n:5,len:0.32,w:0.11,sp:1.4,a:0.85},{n:3,len:0.22,w:0.09,sp:0.8,a:1}];
+  for(const l of L){
+    for(let i=0;i<l.n;i++){
+      const f=i/(l.n-1)-0.5;
+      ctx.save();ctx.rotate(f*l.sp*(0.18+0.82*o));ctx.scale(1,0.45+0.55*o);
+      petal(l.len,l.w*(0.7+0.3*o));
+      const al=l.a*(0.5+0.5*glow),g=ctx.createLinearGradient(0,0,0,-l.len);
+      g.addColorStop(0,`rgba(214,150,40,${al})`);g.addColorStop(1,`rgba(255,240,190,${al})`);
+      ctx.fillStyle=g;ctx.shadowColor='rgba(244,201,93,.9)';ctx.shadowBlur=(6+16*glow)*dpr;ctx.fill();
+      ctx.shadowBlur=0;ctx.strokeStyle=`rgba(255,246,210,${0.5*al})`;ctx.lineWidth=1/S;ctx.stroke();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+function flower(x,y,r,a){
+  ctx.beginPath();ctx.arc(x,y,r,0,6.283);
+  for(let i=0;i<6;i++){const q=i*Math.PI/3;ctx.moveTo(x+r*Math.cos(q)+r,y+r*Math.sin(q));ctx.arc(x+r*Math.cos(q),y+r*Math.sin(q),r,0,6.283)}
+  ctx.strokeStyle=`rgba(230,200,140,${a})`;ctx.lineWidth=0.8/S;ctx.stroke();
+}
+function ringEllipse(r,a,w){
+  ctx.save();ctx.translate(0,0.34);ctx.scale(1,0.26);
+  ctx.strokeStyle=`rgba(244,201,93,${a})`;ctx.lineWidth=(w||1.5)/S;
+  ctx.beginPath();ctx.arc(0,0,r,0,6.283);ctx.stroke();ctx.restore();
+}
+function ribbonColor(f,g,a){
+  const h=(45-f*155*(1-g)+360)%360;
+  return `hsla(${h},${88-10*g}%,${60+(1-f)*16}%,${a})`;
+}
+function drawRibbon(a,L,g,R){
+  const M=96;
+  ctx.save();ctx.lineCap='round';ctx.globalCompositeOperation='lighter';
+  const pt=ang=>{const rr=R+0.05*Math.sin(3*ang+time*1.2)*(1-g);return[Math.cos(ang)*rr,Math.sin(ang)*rr]};
+  for(let i=0;i<M;i++){
+    const f=i/M,a0=theta-L*f,a1=theta-L*(i+1)/M,p0=pt(a0),p1=pt(a1);
+    const al=a*(Math.pow(1-f,1.3)*(1-g)+0.85*g);
+    const wd=(1+Math.pow(1-f,0.8)*8)*(1-0.35*g);
+    ctx.strokeStyle=ribbonColor(f,g,al*0.22);ctx.lineWidth=(wd*2.6)/S;
+    ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();
+    ctx.strokeStyle=ribbonColor(f,g,al);ctx.lineWidth=wd/S;
+    ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();
+  }
+  const h=pt(theta);
+  if(g<0.98){
+    const hg=ctx.createRadialGradient(h[0],h[1],0,h[0],h[1],26/S);
+    hg.addColorStop(0,`rgba(255,250,225,${a*(1-g)})`);hg.addColorStop(0.3,`rgba(255,210,120,${0.6*a*(1-g)})`);hg.addColorStop(1,'rgba(255,180,80,0)');
+    ctx.fillStyle=hg;ctx.beginPath();ctx.arc(h[0],h[1],26/S,0,6.283);ctx.fill();
+  }
+  for(const s of sparks){
+    ctx.fillStyle=`rgba(255,225,150,${s.life*0.8*a})`;ctx.beginPath();ctx.arc(s.x,s.y,(1+s.life*1.5)/S,0,6.283);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#05061a');bg.addColorStop(.55,'#0e0b34');bg.addColorStop(1,'#0a1034');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(const b of blobs){
+    const x=(b.x+0.04*Math.sin(time*0.08+b.ph))*W,y=(b.y+0.03*Math.cos(time*0.07+b.ph))*H,r=Math.max(W,H)*0.45;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${b.c},0.32)`);g.addColorStop(1,`rgba(${b.c},0)`);
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  ctx.setTransform(dpr*S,0,0,dpr*S,dpr*CX,dpr*CY);
+
+  const stage=el<60?0:el<120?1:2;
+  const o=finished?1:running?0.15+0.85*sm(cl(el/55)):0.18+0.03*Math.sin(time*0.7);
+  const g=sm(cl((el-120)/30));
+  const glow=running||finished?(el<60?0.25+0.6*sm(cl(el/55)):el<120?0.85+0.1*Math.sin(time*1.4):0.85+0.15*g+0.04*Math.sin(time*0.9)):0.22+0.05*Math.sin(time*0.8);
+
+  // sacred geometry halo
+  const ha=0.1+0.2*(el/TOTAL);
+  ctx.strokeStyle=`rgba(230,200,140,${ha})`;ctx.lineWidth=0.8/S;
+  for(const r of[1.55,1.7]){ctx.beginPath();ctx.arc(0,0.2,r,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
+  for(let i=0;i<7;i++){
+    const ang=Math.PI*(1.14+i*0.12)+(reduce?0:Math.sin(time*0.1)*0.01);
+    flower(Math.cos(ang)*1.62,0.2+Math.sin(ang)*1.62,0.075,ha*1.6);
+  }
+
+  // dust
+  ctx.globalCompositeOperation='lighter';
+  for(const d of dust){
+    d.y-=d.sp*d.z*(reduce?0.2:1)*0.016;if(d.y<-1.4)d.y=1.4;
+    const tw=0.5+0.5*Math.sin(time*1.1+d.ph);
+    ctx.fillStyle=`rgba(255,215,120,${(0.15+0.5*tw)*d.z*(0.4+0.6*glow)})`;
+    ctx.beginPath();ctx.arc(d.x*1.5,d.y,(0.8+d.z)/S,0,6.283);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+
+  // rings (water)
+  for(let i=rings.length-1;i>=0;i--){
+    const r=rings[i],age=time-r.t,p=age/7;
+    if(p>1){rings.splice(i,1);continue}
+    ringEllipse(0.15+p*1.6,(1-p)*0.55*r.a,1.6);
+  }
+  if(g>0){
+    for(let i=0;i<3;i++){
+      ringEllipse(0.5+i*0.3+0.015*Math.sin(time*0.8+i),0.4*g*(1-i*0.2),2-i*0.4);
+    }
+  }
+
+  lotus(o,glow);
+  if(el>=60){
+    const a=sm(cl((el-60)/5));
+    const L=1.8+(6.2832-1.8)*sm(cl((el-118)/32));
+    const R=0.95+0.2*(1-sm(cl((el-60)/60)));
+    drawRibbon(a,L,g,R);
+  }
+}
+
+/* ---------- audio ---------- */
+let ac=null,master=null,windG,resG,crystG,soundOn=true,nextBell=0;
+const PENT=[523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+function initAudio(){
+  if(ac){ac.resume();master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,0.8);setStage(0);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,1.2);
+  const nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=nb.getChannelData(0);let b=0;
+  for(let i=0;i<d.length;i++){b=(b+0.02*(Math.random()*2-1))/1.02;d[i]=b*3;}
+  const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=480;bp.Q.value=0.7;
+  windG=ac.createGain();windG.gain.value=0;ns.connect(bp);bp.connect(windG);windG.connect(master);ns.start();
+  const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=0.09;lg.gain.value=200;lf.connect(lg);lg.connect(bp.frequency);lf.start();
+  resG=ac.createGain();resG.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.connect(resG);resG.connect(master);
+  [98,146.83,196,246.94].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*6;g.gain.value=0.1/(1+i*0.4);o.connect(g);g.connect(lp);o.start()});
+  crystG=ac.createGain();crystG.gain.value=0;crystG.connect(master);
+  setStage(0);
+}
+function setStage(s){
+  if(!ac)return;const T=ac.currentTime,m=[[1,0.15,0.35],[0.45,1,0.35],[0.1,0.25,1]][s];
+  windG.gain.setTargetAtTime(m[0]*0.6,T,2.5);crystG.gain.setTargetAtTime(m[1]*0.8,T,2.5);resG.gain.setTargetAtTime(m[2]*0.9,T,2.5);
+}
+function bell(){
+  const t=ac.currentTime,f=PENT[Math.floor(Math.random()*PENT.length)];
+  [[1,1],[2.01,0.22],[3.98,0.08]].forEach(([m,v])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2*v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+3.6);
+    o.connect(g);g.connect(crystG);o.start(t);o.stop(t+3.7);
+  });
+}
+
+/* ---------- ui ---------- */
+const cue=$('cue'),meta=$('meta'),prog=$('prog'),go=$('go'),snd=$('snd'),chips=[...$('stages').children];
+const CUES=[[0,'Pause.'],[30,'Notice what is happening.'],[60,'Gently redirect your attention.'],[120,'Return to what is here, right now.']];
+let cueIdx=-1,cueT=0,stageIdx=-1;
+function setCue(t){clearTimeout(cueT);cue.style.opacity=0;cueT=setTimeout(()=>{cue.textContent=t;cue.style.opacity=1},350)}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function setChips(s){chips.forEach((c,i)=>{c.className=s<0?'':i===s?'on':i<s?'done':''})}
+function start(){
+  initAudio();running=true;finished=false;t0=performance.now();el=0;cueIdx=-1;stageIdx=-1;theta=-1.2;rings.length=0;nextRing=0;go.textContent='End early';
+}
+function finish(done){
+  running=false;finished=done;go.textContent=done?'Begin again':'Begin';prog.style.width='0';setChips(done?3:-1);
+  if(ac)master.gain.setTargetAtTime(0.25,ac.currentTime,1.5);
+  if(!done){el=0;rings.length=0}
+  setCue(done?'You are anchored. Carry this steadiness with you.':'Three minutes, three stages. When you are ready, begin.');
+  meta.textContent='3 minutes';cueIdx=-1;
+}
+go.addEventListener('click',()=>{running?finish(false):start()});
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);snd.textContent=soundOn?'Sound on':'Sound off';if(ac)master.gain.setTargetAtTime(soundOn?0.9:0,ac.currentTime,0.4)});
+
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;
+  if(running){
+    el=(now-t0)/1000;
+    if(el>=TOTAL){el=TOTAL;finish(true)}
+    else{
+      const st=el<60?0:el<120?1:2;
+      if(st!==stageIdx){stageIdx=st;setChips(st);setStage(st)}
+      let ci=0;CUES.forEach((c,i)=>{if(el>=c[0])ci=i});
+      if(ci!==cueIdx){cueIdx=ci;setCue(CUES[ci][1])}
+      prog.style.width=(el/TOTAL*100)+'%';meta.textContent=fmt(TOTAL-el)+' left';
+      if(ac&&el>=20&&time>nextBell&&soundOn){bell();nextBell=time+(st===1?1.6+Math.random()*1.6:3.5+Math.random()*3)}
+    }
+  }
+  // ring spawning
+  const gap=!running&&!finished?4:el<60?2.6:el<120?5:99;
+  if(time>nextRing&&!finished){rings.push({t:time,a:el<60||!running?1:0.5});nextRing=time+gap}
+  // orbit speed
+  let w=0;
+  if(el>=60){w=el<100?1.3:el<120?1.3-0.8*sm((el-100)/20):el<150?0.5-0.38*sm((el-120)/30):0.12-0.07*sm(cl((el-150)/30))}
+  if(running||finished){theta+=w*dt}
+  // sparks
+  if(running&&el>=60&&el<125&&sparks.length<50){
+    const R=0.95+0.2*(1-sm(cl((el-60)/60)));
+    sparks.push({x:Math.cos(theta)*R,y:Math.sin(theta)*R,vx:(Math.random()-0.5)*0.15,vy:(Math.random()-0.5)*0.15,life:1});
+  }
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt*0.9;if(s.life<=0)sparks.splice(i,1)}
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

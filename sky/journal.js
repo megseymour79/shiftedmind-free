@@ -33,7 +33,6 @@ const KIND_LABEL = {
 };
 
 let filter = "all";
-let query = "";
 /* Which entry is open in the editor, and which one is waiting for a second
    press before it is deleted. Both are indexes into `shown`, the list last
    painted, so a repaint can never point at a different entry. */
@@ -185,14 +184,8 @@ function entries() {
   return out.sort((a, b) => b.at - a.at);
 }
 
-function matches(entry) {
-  if (!query) return true;
-  const hay = `${entry.title} ${entry.body}`.toLowerCase();
-  return hay.includes(query);
-}
-
 function visible(all) {
-  return all.filter((e) => (filter === "all" || e.kind === filter) && matches(e));
+  return all.filter((e) => filter === "all" || e.kind === filter);
 }
 
 /* ---------------- changing what was written ----------------
@@ -353,8 +346,12 @@ function mergeInto(base, extra, depth = 0) {
     return added;
   }
   if (base && extra && typeof base === "object" && typeof extra === "object" && depth < 4) {
+    // Imported backups are untrusted data. Never traverse inherited properties
+    // or assign prototype-related keys while merging nested records.
+    const blockedKeys = new Set(["__proto__", "prototype", "constructor"]);
     for (const [key, value] of Object.entries(extra)) {
-      if (!(key in base) || base[key] == null) {
+      if (blockedKeys.has(key)) continue;
+      if (!Object.hasOwn(base, key) || base[key] == null) {
         base[key] = value;
         added += 1;
       } else {
@@ -480,13 +477,9 @@ function clearRestore() {
   if (input) input.value = "";
 }
 
-function paintSearchCount(total, count) {
+function paintEntryCount(total) {
   const el = document.querySelector("[data-count]");
-  if (!el) return;
-  const bits = [];
-  if (query) bits.push(`${count} of ${total} match “${query}”`);
-  else bits.push(`${total} ${total === 1 ? "entry" : "entries"}`);
-  el.textContent = bits.join(" · ");
+  if (el) el.textContent = `${total} ${total === 1 ? "entry" : "entries"}`;
 }
 
 export function mount() {
@@ -503,25 +496,6 @@ export function mount() {
       paint();
     })
   );
-
-  const search = document.querySelector("[data-search]");
-  const clear = document.querySelector("[data-search-clear]");
-  if (search) {
-    search.addEventListener("input", () => {
-      query = search.value.trim().toLowerCase();
-      if (clear) clear.hidden = !query;
-      paint();
-    });
-  }
-  if (clear) {
-    clear.addEventListener("click", () => {
-      search.value = "";
-      query = "";
-      clear.hidden = true;
-      search.focus();
-      paint();
-    });
-  }
 
   document.querySelector("[data-export-json]").addEventListener("click", () => {
     const s = sky.load();
@@ -745,22 +719,14 @@ function paint() {
   document.querySelector("[data-list-wrap]").hidden = all.length === 0;
   empty.hidden = shown.length > 0;
 
-  paintSearchCount(all.length, shown.length);
+  paintEntryCount(shown.length);
 
   host.innerHTML = shown.map((entry, at) => entryHtml(entry, at)).join("");
 
   if (!shown.length && all.length) {
-    empty.innerHTML = `<p class="note">${
-      query ? `Nothing matches “${esc(query)}”.` : "Nothing in this filter yet."
-    } <button class="quiet" type="button" data-reset>Show everything</button></p>`;
+    empty.innerHTML = `<p class="note">Nothing in this filter yet. <button class="quiet" type="button" data-reset>Show everything</button></p>`;
     empty.querySelector("[data-reset]").addEventListener("click", () => {
       filter = "all";
-      query = "";
-      const search = document.querySelector("[data-search]");
-      if (search) search.value = "";
-      const clear = document.querySelector("[data-search-clear]");
-      if (clear) clear.hidden = true;
-      document.querySelector("[data-filters]").querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x.getAttribute("data-filter") === "all")));
       paint();
     });
   }

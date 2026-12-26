@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.sm-return{position:relative;z-index:5;display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:8px 13px;border:1px solid rgba(214,214,244,.28);border-radius:999px;background:rgba(255,255,255,.07);color:#e8e8fb;text-decoration:none;font:400 .78rem/1.3 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}.sm-return:focus-visible{outline:2px solid #f4c95d;outline-offset:3px}</style></head><body>
+<title>Weigh the thought</title>
+<meta name="claude:search" content="Interactive thought-record exercise on an animated brass balance scale. Enter a distressing thought, rate your belief, then drop weighted stones for evidence that supports it and golden orbs for what else is true. The beam tilts with your own evidence, then you write a balanced thought and rate your belief again. Cognitive reframing with sound effects and optional voice guide.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--night:#06081c;--gold:#f4c95d;--mist:#d6d6f4;--rose:#f08a8a;--teal:#5fd0c4;--display:"Cormorant Garamond",Georgia,serif;--ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 16px;box-sizing:border-box;max-width:560px;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.tools{display:flex;gap:8px}
+.chip{font:inherit;font-size:.76rem;letter-spacing:.06em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(214,214,244,.25);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.panel{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;padding-top:16px}
+.label{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.1em}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.4rem,5.4vw,1.95rem);line-height:1.2;margin:0;max-width:21em;text-wrap:balance;transition:opacity .35s}
+#sub{font-size:.93rem;line-height:1.45;opacity:.78;margin:0;max-width:27em;text-wrap:pretty;transition:opacity .35s}
+.field{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;font-weight:300;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(214,214,244,.28);border-radius:14px;padding:12px 14px;resize:none;line-height:1.4}
+.field::placeholder{color:rgba(214,214,244,.5)}
+.field:focus{outline:2px solid var(--gold);outline-offset:1px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sug{font:inherit;font-size:.82rem;color:var(--mist);background:rgba(255,255,255,.05);border:1px solid rgba(214,214,244,.22);border-radius:999px;padding:7px 12px;cursor:pointer}
+.sug.on{color:#1a1030;background:var(--gold);border-color:var(--gold)}
+.steps{display:flex;gap:7px;min-height:9px}
+.steps i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(244,201,93,.5)}
+.steps i.on{background:var(--gold);box-shadow:0 0 8px rgba(244,201,93,.8)}
+.steps i.done{background:rgba(244,201,93,.45)}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:400;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 28px;cursor:pointer;transition:background .2s}
+.btn:hover:not(:disabled){background:rgba(244,201,93,.22)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn.ghost{background:none;border-color:rgba(214,214,244,.3);color:var(--mist);padding:11px 20px;font-size:.8rem}
+.note{font-size:.72rem;opacity:.5;margin:0}
+.rate{width:100%;display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.rate input{width:100%;accent-color:var(--gold)}
+.rate output{color:var(--gold);font-variant-numeric:tabular-nums}
+.sugs.scroll{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sugs.scroll::-webkit-scrollbar{display:none}
+.sugs.scroll .sug{white-space:nowrap;flex:0 0 auto;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.intro{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:16px;text-align:left}
+.intro .kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(2.1rem,10vw,3rem);line-height:1.02;margin:0}
+.intro p{margin:0;font-size:.98rem;line-height:1.5;opacity:.9;text-wrap:pretty}
+.intro ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85}
+.intro li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.intro li b{width:20px;height:20px;border-radius:50%;border:1px solid rgba(244,201,93,.6);color:var(--gold);font-size:.72rem;font-weight:400;display:grid;place-items:center;margin-top:1px}
+.intro .btn{align-self:stretch;text-align:center}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui">
+  <a class="sm-return" href="/explore/reflections/" aria-label="Return to guided reflections">← Back to guided reflections</a>
+  <div class="top"><span class="brand">ShiftedMind</span>
+    <div class="tools"><button class="chip" id="voice" aria-pressed="false">Voice off</button><button class="chip" id="snd" aria-pressed="true">Sound on</button></div></div>
+  <section class="intro" id="intro">
+    <div class="kick">Reframing · about 5 minutes</div>
+    <h1>Weigh the thought</h1>
+    <p>Painful thoughts feel like facts. Here you weigh the evidence on both sides, then write a more balanced view. You are not arguing yourself out of a feeling, only checking the scale.</p>
+    <ol>
+      <li><b>1</b><span>Name a thought, or tap an example, and rate how strongly you believe it.</span></li>
+      <li><b>2</b><span>Add evidence for it, then what else is true. Choose how heavy each piece is.</span></li>
+      <li><b>3</b><span>Look at the scale, write a balanced thought, and rate your belief again.</span></li>
+    </ol>
+    <button class="btn" id="begin">Begin</button>
+  </section>
+  <div class="panel" hidden>
+    <div class="label" id="label"></div>
+    <p id="cue" aria-live="polite">What thought is on your mind?</p>
+    <p id="sub">Write it as it sounds in your head. We will weigh it, not fight it.</p>
+    <textarea class="field" id="ta" rows="2" maxlength="140" aria-label="Your text" placeholder="e.g. I always let people down"></textarea>
+    <div class="sugs scroll" id="sugs" aria-label="Examples" hidden></div>
+    <div class="row" id="addrow" hidden><div class="sugs" id="wts" aria-label="How heavy is it?"><button class="sug" data-w="1">Light</button><button class="sug on" data-w="2">Medium</button><button class="sug" data-w="3">Heavy</button></div>
+    <button class="btn ghost" id="add">Add</button></div>
+    <div class="sugs" id="list" hidden></div>
+    <div class="rate" id="rate"><label for="rng" id="rlab">How strongly do you believe it right now?</label><input type="range" id="rng" min="0" max="100" value="80"><output id="rv">80%</output></div>
+    <div class="steps" id="steps"></div>
+    <div class="row"><button class="btn" id="go" disabled>Weigh it</button><button class="btn ghost" id="back" hidden>Back</button></div>
+    <p class="note" id="note">Nothing you type leaves this page.</p>
+  </div>
+</main>
+<script>
+(()=>{
+const SM=window.SM={};
+const $=SM.$=id=>document.getElementById(id);
+SM.sm=x=>x*x*(3-2*x);
+SM.cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+SM.lerp=(a,b,t)=>a+(b-a)*t;
+SM.rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+SM.mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+SM.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=9;SM.rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:140},()=>({x:SM.rnd(),y:SM.rnd(),r:.4+SM.rnd()*1.1,ph:SM.rnd()*6.28}));
+SM.W=0;SM.H=0;SM.dpr=1;SM.time=0;SM._vh=300;
+
+/* canvas loop */
+SM.run=function(draw){
+  const cv=$('c'),ctx=SM.ctx=cv.getContext('2d');
+  function resize(){const d=Math.min(window.devicePixelRatio||1,2);SM.dpr=d;SM.W=cv.clientWidth;SM.H=cv.clientHeight;cv.width=Math.round(SM.W*d);cv.height=Math.round(SM.H*d)}
+  addEventListener('resize',resize);resize();
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;SM.time+=dt;
+    ctx.setTransform(SM.dpr,0,0,SM.dpr,0,0);
+    draw(ctx,dt,SM.time);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+};
+/* height of the free area above the control panel, smoothed */
+SM.visH=function(dt){
+  const p=document.querySelector('.intro:not([hidden]),.panel:not([hidden])');
+  const t=p?Math.max(200,p.getBoundingClientRect().top-6):SM.H*.5;
+  SM._vh+=(t-SM._vh)*Math.min(1,dt*7);
+  return SM._vh;
+};
+SM.bg=function(ctx,tint,fx,fy){
+  const W=SM.W,H=SM.H;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04061a');g.addColorStop(.6,'#0d0c33');g.addColorStop(1,'#0a1233');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const x=fx==null?W/2:fx,y=fy==null?H*.35:fy;
+  const tg=ctx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.75);tg.addColorStop(0,SM.rgba(tint,.28));tg.addColorStop(1,SM.rgba(tint,0));
+  ctx.fillStyle=tg;ctx.fillRect(0,0,W,H);
+  for(const s of stars){const tw=SM.reduce?.7:.5+.5*Math.sin(SM.time*.8+s.ph);ctx.fillStyle=`rgba(220,225,255,${.2+.5*tw})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+};
+SM.wrap=function(ctx,text,maxW){
+  const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);return lines;
+};
+
+/* guidance text + steps */
+let ct=0;
+SM.cue=function(text,sub,label){
+  const c=$('cue'),s=$('sub'),l=$('label');
+  clearTimeout(ct);c.style.opacity=0;s.style.opacity=0;
+  ct=setTimeout(()=>{c.textContent=text;s.textContent=sub||'';if(l)l.textContent=label||'';c.style.opacity=1;s.style.opacity=.78},280);
+  SM.say(text+' '+(sub||''));
+};
+SM.steps=function(n,i){
+  const e=$('steps');if(!e)return;e.innerHTML='';
+  for(let k=0;k<n;k++){const d=document.createElement('i');d.className=k<i?'done':k===i?'on':'';e.appendChild(d)}
+};
+
+/* start screen */
+SM.intro=function(cb){
+  const i=$('intro'),p=document.querySelector('.panel'),b=$('begin');if(!i||!b)return;
+  b.addEventListener('click',()=>{SM.initAudio();i.hidden=true;p.hidden=false;SM.say($('cue').textContent+' '+$('sub').textContent);if(cb)cb()});
+};
+/* tap-to-use example chips */
+SM.chips=function(box,list,onPick){
+  box.innerHTML='';
+  (list||[]).forEach(t=>{const b=document.createElement('button');b.className='sug';b.textContent=t;b.addEventListener('click',()=>onPick(t));box.appendChild(b)});
+  box.scrollLeft=0;
+};
+
+/* voice */
+SM.voiceOn=false;
+SM.say=function(t){
+  if(!SM.voiceOn)return;
+  try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.86;u.pitch=1;s.speak(u)}catch(e){}
+};
+SM.wire=function(){
+  const snd=$('snd'),vo=$('voice');
+  if(snd)snd.addEventListener('click',()=>{SM.setSound(!SM.soundOn);snd.setAttribute('aria-pressed',SM.soundOn);snd.textContent=SM.soundOn?'Sound on':'Sound off'});
+  if(vo)vo.addEventListener('click',()=>{SM.voiceOn=!SM.voiceOn;vo.setAttribute('aria-pressed',SM.voiceOn);vo.textContent=SM.voiceOn?'Voice on':'Voice off';
+    if(SM.voiceOn)SM.say($('cue').textContent+' '+$('sub').textContent);else{try{speechSynthesis.cancel()}catch(e){}}});
+};
+
+/* audio */
+SM.soundOn=true;
+SM.initAudio=function(){
+  if(SM.ac){SM.ac.resume();SM.master.gain.setTargetAtTime(SM.soundOn?.9:0,SM.ac.currentTime,.6);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ac=SM.ac=new AC(),m=SM.master=ac.createGain();
+  m.gain.value=0;m.connect(ac.destination);m.gain.setTargetAtTime(SM.soundOn?.9:0,ac.currentTime,1);
+  const lp=SM.padLP=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.connect(m);
+  SM.padOsc=[110,164.81,220,277.18].map((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*7;g.gain.value=.05/(1+i*.4);
+    const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.05+i*.03;lg.gain.value=g.gain.value*.6;lf.connect(lg);lg.connect(g.gain);lf.start();
+    o.connect(g);g.connect(lp);o.start();return o;
+  });
+  const dl=ac.createDelay(1);dl.delayTime.value=.37;const fb=ac.createGain();fb.gain.value=.4;
+  const ef=ac.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2600;
+  const e=SM.echo=ac.createGain();e.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);ef.connect(m);
+  SM.noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+  const d=SM.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+};
+SM.setSound=function(on){SM.soundOn=on;if(SM.ac)SM.master.gain.setTargetAtTime(on?.9:0,SM.ac.currentTime,.3)};
+SM.setPad=function(freqs,tc,bright){
+  if(!SM.ac)return;const t=SM.ac.currentTime;
+  SM.padOsc.forEach((o,i)=>o.frequency.setTargetAtTime(freqs[i%freqs.length],t,tc||1.5));
+  if(bright)SM.padLP.frequency.setTargetAtTime(bright,t,tc||1.5);
+};
+SM.ping=function(f,delay,vol,dur,echo){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime+(delay||0),v=vol==null?.1:vol,d=dur||2.6;
+  [[1,1],[2.01,.2],[3.9,.06]].forEach(([m,a])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(SM.master);if(echo!==false)g.connect(SM.echo);o.start(t);o.stop(t+d+.1);
+  });
+};
+SM.swell=function(freqs,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||4,v=vol||.05;
+  freqs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.1)});
+};
+SM.glide=function(f0,f1,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||2.5,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.06,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d+.4);
+  o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.5);
+};
+SM.thud=function(vol,pitch){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,v=vol||.25,p=pitch||1;
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140*p,t);o.frequency.exponentialRampToValueAtTime(45,t+.25);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(SM.master);o.start(t);o.stop(t+.45);
+  const s=ac.createBufferSource();s.buffer=SM.noise;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=500;
+  const ng=ac.createGain();ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.15);
+  s.connect(f);f.connect(ng);ng.connect(SM.master);s.start(t);s.stop(t+.2);
+};
+})();
+</script>
+<script>
+(()=>{
+SM.wire();SM.intro();
+const {$,sm,cl,lerp,rgba,mix}=SM;
+const ta=$('ta'),go=$('go'),back=$('back'),add=$('add'),wts=$('wts'),list=$('list'),sugs=$('sugs'),rate=$('rate'),rng=$('rng'),rv=$('rv'),rlab=$('rlab');
+let step=0,thought='',balanced='',b0=80,b1=80,selW=2,items=[],ang=0,av=0,alpha=.3,doneT=0;
+const EX={
+ 0:['I always let people down','I am not good enough for this job','Everyone else has it figured out','I ruined everything','Nobody really likes me'],
+ 1:['I missed a deadline last week','Someone seemed disappointed in me','I felt unprepared in the meeting','I made a mistake in front of others'],
+ 2:['I have handled hard things before','A friend told me they value me','I finished several things on time this month','I can learn something from this','Other people have made this mistake too'],
+ 4:['Yes, I fell short, and I also have handled hard things before','It is hard, and I can handle it one step at a time','Part of me feels like a failure, and I also know I am trying','Yes, … and also …']};
+let sugFor=-1;
+function chips(){
+  if(sugFor===step)return;sugFor=step;
+  SM.chips(sugs,EX[step],t=>{ta.value=t;ta.dispatchEvent(new Event('input'))});
+}
+const COPY=[
+ ['What thought is on your mind?','Type it as it sounds in your head, or tap an example. We will weigh it, not fight it.','The thought'],
+ ['What supports the thought?','Facts only, what a camera would record. Then choose how heavy each one really is.','Evidence for'],
+ ['What else is true?','Exceptions, strengths, what you did right, what a friend would point out.','Evidence against'],
+ ['Look at the scale.','','Your own evidence'],
+ ['Say it so it holds both.','Try: “Yes, … and also …”. Then rate your belief in the original thought again.','A balanced thought'],
+ ['Here is where you landed.','','Balanced']];
+const BTN=['Weigh it','Next: what else is true','Look at the scale','Write a balanced thought','Finish','Start over'];
+const CH=[[98,146.83,196,246.94],[110,164.81,207.65,261.63],[123.47,185,246.94,311.13],[130.81,196,261.63,329.63],[146.83,220,293.66,369.99],[164.81,246.94,329.63,415.3]];
+
+function totals(){let l=0,r=0;items.forEach(i=>i.side==='L'?l+=i.w:r+=i.w);return[l,r]}
+function renderList(){
+  list.innerHTML='';const side=step===1?'L':'R';
+  items.filter(i=>i.side===side).slice(-2).forEach(i=>{const b=document.createElement('span');b.className='sug';b.style.cursor='default';b.textContent=i.text.length>34?i.text.slice(0,33)+'…':i.text;list.appendChild(b)});
+  list.hidden=!(step===1||step===2)||!list.children.length||innerHeight<740;
+}
+function ui(){
+  const sIn=step===1||step===2;
+  ta.hidden=!(step===0||sIn||step===4);$('addrow').hidden=!sIn;ta.rows=sIn?1:2;$('note').hidden=sIn||step===4;sugs.hidden=!EX[step];chips();
+  rate.hidden=!(step===0||step===4);
+  back.hidden=!(step>0&&step<5);
+  go.textContent=BTN[step];
+  ta.placeholder=step===0?'e.g. I always let people down':step===1?'e.g. I missed the deadline on Monday':step===2?'e.g. I finished three other projects on time':'e.g. Yes, I fell short, and I also showed up when it mattered';
+  rlab.textContent=step===0?'How strongly do you believe it right now?':'How strongly do you believe the original thought now?';
+  go.disabled=(step===0||step===4)&&ta.value.trim().length<3;
+  add.disabled=ta.value.trim().length<2;
+  renderList();SM.steps(6,step);
+}
+function setStep(n){
+  step=n;const c=COPY[n];let sub=c[1];
+  if(n===3){
+    const [l,r]=totals();
+    sub=(l+r===0)?'Add a piece of evidence on each side and watch the scale move.':
+      r>l*1.2?'Your own evidence leans toward a kinder view. Notice that, even if the feeling has not caught up yet.':
+      l>r*1.2?'The concern carries real weight, and that deserves respect. Look again at what is also true, and what is in your control.':
+      'It is close to even. Two things can be true at once.';
+  }
+  if(n===5)sub=b1<b0?`Belief in the original thought: ${b0}% to ${b1}%. You did not argue yourself out of it. You weighed it.`:`Belief in the original thought: ${b0}% to ${b1}%. A balanced thought keeps the feeling company. Come back to it tomorrow.`;
+  if(n===0||n===4){ta.value=n===0?thought:balanced}else if(n===1||n===2)ta.value='';
+  if(n===4&&!ta.value){rng.value=b0;rv.textContent=b0+'%'}
+  SM.cue(c[0],sub,c[2]);
+  if(SM.ac){SM.setPad(CH[n],2,500+n*130);if(n===3||n===5)SM.ping(n===5?784:523.25,.3,.08,3)}
+  ui();
+}
+ta.addEventListener('input',()=>{if(step===0)thought=ta.value.trim();ui()});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&(step===1||step===2)){e.preventDefault();doAdd()}});
+rng.addEventListener('input',()=>{rv.textContent=rng.value+'%'});
+wts.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;selW=+b.dataset.w;[...wts.children].forEach(x=>x.classList.toggle('on',x===b))});
+function doAdd(){
+  const t=ta.value.trim();if(t.length<2)return;SM.initAudio();
+  const side=step===1?'L':'R',k=items.filter(i=>i.side===side).length;
+  items.push({side,w:selW,text:t,t0:SM.time,k,sh:Array.from({length:8},()=>.78+SM.rnd()*.4)});
+  ta.value='';ui();
+  if(SM.ac){if(side==='L')SM.thud(.18+.06*selW,1.3-.18*selW);else{SM.ping(523.25*(1+.12*selW),.45,.1,2.6)}}
+}
+add.addEventListener('click',doAdd);
+go.addEventListener('click',()=>{
+  SM.initAudio();
+  if(step===0){thought=ta.value.trim();b0=+rng.value;setStep(1)}
+  else if(step===1||step===2||step===3)setStep(step+1);
+  else if(step===4){balanced=ta.value.trim();b1=+rng.value;doneT=0;setStep(5);if(SM.ac)SM.swell([261.63,329.63,392,523.25],5,.05)}
+  else{items=[];thought='';balanced='';ta.value='';rng.value=80;rv.textContent='80%';ang=0;av=0;setStep(0)}
+});
+back.addEventListener('click',()=>{if(step>0)setStep(step-1)});
+ui();
+
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function caption(ctx,text,y,font,col,maxLines,W){
+  ctx.font=font;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const L=SM.wrap(ctx,text,Math.min(W*.86,420)).slice(0,maxLines);
+  ctx.fillStyle=col;L.forEach((l,i)=>ctx.fillText(l,W/2,y+i*19));
+}
+
+SM.run((ctx,dt,time)=>{
+  const W=SM.W,H=SM.H,VH=SM.visH(dt);
+  const [wl,wr]=totals();
+  const tgtA=cl((wl-wr)*.06,-.4,.4);
+  av+=(tgtA-ang)*26*dt;av*=Math.exp(-3.6*dt);ang+=av*dt;
+  alpha+=((step===0?.25:1)-alpha)*Math.min(1,dt*4);
+  doneT+=dt;
+  const bal=step>=3?clamp01((1-Math.abs(wl-wr)/Math.max(1,wl+wr))):0;
+  const tint=step===5?[244,201,93]:mix([225,95,110],[95,200,190],cl(wr/Math.max(1,wl+wr)));
+  SM.bg(ctx,step===0?[225,95,110]:tint,W/2,VH*.4);
+  const u=Math.max(70,Math.min(W*.34,(VH-112-34)/1.55)),cx=W/2,py=112+u*.28;
+
+  // caption
+  if((step>=1&&step<5)||(step===0&&thought))caption(ctx,'“'+thought+'”',60,'italic 500 16px "Cormorant Garamond",Georgia,serif','rgba(248,200,200,.9)',2,W);
+  if(step===5)caption(ctx,balanced||'A balanced thought',58,'italic 500 18px "Cormorant Garamond",Georgia,serif','#ffe9a8',3,W);
+
+  ctx.save();ctx.globalAlpha=alpha;
+  // stand
+  const baseY=py+u*1.42;
+  ctx.fillStyle='rgba(120,100,70,.8)';ctx.fillRect(cx-3,py,6,baseY-py);
+  ctx.beginPath();ctx.ellipse(cx,baseY+2,u*.42,6,0,0,6.283);ctx.fillStyle='rgba(150,125,80,.9)';ctx.fill();
+  // beam
+  const ca=Math.cos(ang),sa=Math.sin(ang),lx=cx-ca*u,ly=py+sa*u,rx=cx+ca*u,ry=py-sa*u;
+  ctx.lineCap='round';ctx.strokeStyle='#d8b261';ctx.lineWidth=Math.max(4,u*.045);ctx.shadowColor='rgba(244,201,93,.6)';ctx.shadowBlur=10*SM.dpr;
+  ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(rx,ry);ctx.stroke();ctx.shadowBlur=0;
+  // pans
+  const hang=u*.6,pw=u*.56;
+  const pans=[{x:lx,y:ly+hang,side:'L'},{x:rx,y:ry+hang,side:'R'}];
+  for(const p of pans){
+    const ex=p.side==='L'?lx:rx,ey=p.side==='L'?ly:ry;
+    ctx.strokeStyle='rgba(216,178,97,.75)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(p.x-pw/2,p.y);ctx.moveTo(ex,ey);ctx.lineTo(p.x+pw/2,p.y);ctx.stroke();
+    // items
+    const sc=u/130;
+    for(const it of items){
+      if(it.side!==p.side)continue;
+      const col=it.k%4,row=Math.floor(it.k/4),r=(6+it.w*3)*sc;
+      const xo=(col-1.5)*(pw/4.2),rest=p.y+pw*.16-r-row*r*1.85;
+      const age=time-it.t0;let off=0;
+      if(age<.5)off=-300*Math.pow(1-age/.5,2);
+      else if(age<.95)off=-16*Math.abs(Math.sin((age-.5)/.45*Math.PI*2))*(1-(age-.5)/.45);
+      const x=p.x+xo,y=rest+off;
+      if(it.side==='L'){
+        ctx.beginPath();for(let a=0;a<8;a++){const t=a/8*6.283,rr=r*it.sh[a];a?ctx.lineTo(x+Math.cos(t)*rr,y+Math.sin(t)*rr):ctx.moveTo(x+Math.cos(t)*rr,y+Math.sin(t)*rr)}ctx.closePath();
+        const g=ctx.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#c0627a');g.addColorStop(1,'#5a2a48');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,200,210,.55)';ctx.lineWidth=1;ctx.stroke();
+      }else{
+        const g=ctx.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r*1.5);g.addColorStop(0,'#fff6cf');g.addColorStop(.5,'#f4c95d');g.addColorStop(1,'rgba(244,160,60,.1)');
+        ctx.shadowColor='rgba(244,201,93,.95)';ctx.shadowBlur=14*SM.dpr;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.shadowBlur=0;
+      }
+    }
+    // bowl
+    ctx.beginPath();ctx.moveTo(p.x-pw/2,p.y);ctx.quadraticCurveTo(p.x,p.y+pw*.62,p.x+pw/2,p.y);ctx.closePath();
+    const bg=ctx.createLinearGradient(0,p.y,0,p.y+pw*.3);bg.addColorStop(0,'rgba(230,195,120,.9)');bg.addColorStop(1,'rgba(150,115,60,.9)');ctx.fillStyle=bg;ctx.fill();
+  }
+  // pivot gem
+  const glow=step===5?.6+.4*Math.sin(time*2):bal*.5;
+  const gg=ctx.createRadialGradient(cx,py,0,cx,py,u*.3);gg.addColorStop(0,`rgba(255,230,150,${.3+.6*glow})`);gg.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=gg;ctx.fillRect(cx-u*.3,py-u*.3,u*.6,u*.6);
+  ctx.fillStyle=step===5?'#fff0b8':'#e8c874';ctx.beginPath();ctx.moveTo(cx,py-9);ctx.lineTo(cx+8,py);ctx.lineTo(cx,py+9);ctx.lineTo(cx-8,py);ctx.closePath();ctx.fill();
+  ctx.restore();
+
+  // step 0 thought card
+  if(false){
+    const w=Math.min(W*.8,300),h=84,y=py+u*.5;
+    ctx.save();ctx.globalAlpha=1-alpha;roundRect(ctx,cx-w/2,y-h/2,w,h,16);
+    ctx.fillStyle='rgba(225,95,110,.16)';ctx.fill();ctx.shadowColor='rgba(225,95,110,.9)';ctx.shadowBlur=16*SM.dpr;ctx.strokeStyle='rgba(240,120,130,.95)';ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
+    ctx.font='italic 500 18px "Cormorant Garamond",Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=thought?'#fff4e8':'rgba(255,244,232,.5)';
+    const L=SM.wrap(ctx,thought||'Your thought will appear here',w-28).slice(0,3);L.forEach((l,i)=>ctx.fillText(l,cx,y+(i-(L.length-1)/2)*22));ctx.restore();
+  }
+});
+function clamp01(x){return Math.max(0,Math.min(1,x))}
+setStep(0);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.sm-return{position:relative;z-index:5;display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:8px 13px;border:1px solid rgba(214,214,244,.28);border-radius:999px;background:rgba(255,255,255,.07);color:#e8e8fb;text-decoration:none;font:400 .78rem/1.3 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}.sm-return:focus-visible{outline:2px solid #f4c95d;outline-offset:3px}</style></head><body>
+<title>Zoom out</title>
+<meta name="claude:search" content="Perspective-shifting exercise for worries. Type a thought and watch it shrink as the view pulls back from this moment to this week, this year, your lifetime, human history, Earth and the galaxy, then returns with a small kind next step. Animated scale rings, rising ambient tones, optional voice guide. Self-distancing and temporal distancing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--night:#06081c;--gold:#f4c95d;--mist:#d6d6f4;--rose:#f08a8a;--teal:#5fd0c4;--display:"Cormorant Garamond",Georgia,serif;--ui:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--mist);font-family:var(--ui);font-weight:300;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:relative;height:100%;display:flex;flex-direction:column;padding-block:12px 16px;box-sizing:border-box;max-width:560px;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.tools{display:flex;gap:8px}
+.chip{font:inherit;font-size:.76rem;letter-spacing:.06em;color:var(--mist);background:rgba(255,255,255,.06);border:1px solid rgba(214,214,244,.25);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.55}
+.panel{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;padding-top:16px}
+.label{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.1em}
+#cue{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.4rem,5.4vw,1.95rem);line-height:1.2;margin:0;max-width:21em;text-wrap:balance;transition:opacity .35s}
+#sub{font-size:.93rem;line-height:1.45;opacity:.78;margin:0;max-width:27em;text-wrap:pretty;transition:opacity .35s}
+.field{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;font-weight:300;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(214,214,244,.28);border-radius:14px;padding:12px 14px;resize:none;line-height:1.4}
+.field::placeholder{color:rgba(214,214,244,.5)}
+.field:focus{outline:2px solid var(--gold);outline-offset:1px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sug{font:inherit;font-size:.82rem;color:var(--mist);background:rgba(255,255,255,.05);border:1px solid rgba(214,214,244,.22);border-radius:999px;padding:7px 12px;cursor:pointer}
+.sug.on{color:#1a1030;background:var(--gold);border-color:var(--gold)}
+.steps{display:flex;gap:7px;min-height:9px}
+.steps i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(244,201,93,.5)}
+.steps i.on{background:var(--gold);box-shadow:0 0 8px rgba(244,201,93,.8)}
+.steps i.done{background:rgba(244,201,93,.45)}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:400;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.6);border-radius:999px;padding:13px 28px;cursor:pointer;transition:background .2s}
+.btn:hover:not(:disabled){background:rgba(244,201,93,.22)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn.ghost{background:none;border-color:rgba(214,214,244,.3);color:var(--mist);padding:11px 20px;font-size:.8rem}
+.note{font-size:.72rem;opacity:.5;margin:0}
+.rate{width:100%;display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+.rate input{width:100%;accent-color:var(--gold)}
+.rate output{color:var(--gold);font-variant-numeric:tabular-nums}
+.sugs.scroll{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sugs.scroll::-webkit-scrollbar{display:none}
+.sugs.scroll .sug{white-space:nowrap;flex:0 0 auto;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.intro{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:16px;text-align:left}
+.intro .kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(2.1rem,10vw,3rem);line-height:1.02;margin:0}
+.intro p{margin:0;font-size:.98rem;line-height:1.5;opacity:.9;text-wrap:pretty}
+.intro ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85}
+.intro li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.intro li b{width:20px;height:20px;border-radius:50%;border:1px solid rgba(244,201,93,.6);color:var(--gold);font-size:.72rem;font-weight:400;display:grid;place-items:center;margin-top:1px}
+.intro .btn{align-self:stretch;text-align:center}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<main class="ui">
+  <a class="sm-return" href="/explore/reflections/" aria-label="Return to guided reflections">← Back to guided reflections</a>
+  <div class="top"><span class="brand">ShiftedMind</span>
+    <div class="tools"><button class="chip" id="voice" aria-pressed="false">Voice off</button><button class="chip" id="snd" aria-pressed="true">Sound on</button></div></div>
+  <section class="intro" id="intro">
+    <div class="kick">Perspective · about 3 minutes</div>
+    <h1>Zoom out</h1>
+    <p>A worry feels huge when you are inside it. This exercise pulls your view back, from today all the way to the galaxy, so you can see the thought at its real size.</p>
+    <ol>
+      <li><b>1</b><span>Name a worry, or tap an example.</span></li>
+      <li><b>2</b><span>Zoom out one stage at a time, at your own pace.</span></li>
+      <li><b>3</b><span>Come back in and choose one small, kind next step.</span></li>
+    </ol>
+    <button class="btn" id="begin">Begin</button>
+  </section>
+  <div class="panel" hidden>
+    <div class="label" id="label"></div>
+    <p id="cue" aria-live="polite">Name the thought that is taking up space.</p>
+    <p id="sub">Type it the way it sounds in your head, or tap an example below.</p>
+    <textarea class="field" id="ta" rows="2" maxlength="120" aria-label="Your thought" placeholder="e.g. I messed up the presentation and everyone noticed"></textarea>
+    <div class="sugs scroll" id="sugs" aria-label="Examples"></div>
+    <div class="steps" id="steps"></div>
+    <div class="row"><button class="btn" id="go">Zoom out</button><button class="btn ghost" id="back" hidden>Back</button></div>
+    <p class="note">Nothing you type leaves this page.</p>
+  </div>
+</main>
+<script>
+(()=>{
+const SM=window.SM={};
+const $=SM.$=id=>document.getElementById(id);
+SM.sm=x=>x*x*(3-2*x);
+SM.cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+SM.lerp=(a,b,t)=>a+(b-a)*t;
+SM.rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+SM.mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+SM.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=9;SM.rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=Array.from({length:140},()=>({x:SM.rnd(),y:SM.rnd(),r:.4+SM.rnd()*1.1,ph:SM.rnd()*6.28}));
+SM.W=0;SM.H=0;SM.dpr=1;SM.time=0;SM._vh=300;
+
+/* canvas loop */
+SM.run=function(draw){
+  const cv=$('c'),ctx=SM.ctx=cv.getContext('2d');
+  function resize(){const d=Math.min(window.devicePixelRatio||1,2);SM.dpr=d;SM.W=cv.clientWidth;SM.H=cv.clientHeight;cv.width=Math.round(SM.W*d);cv.height=Math.round(SM.H*d)}
+  addEventListener('resize',resize);resize();
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;SM.time+=dt;
+    ctx.setTransform(SM.dpr,0,0,SM.dpr,0,0);
+    draw(ctx,dt,SM.time);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+};
+/* height of the free area above the control panel, smoothed */
+SM.visH=function(dt){
+  const p=document.querySelector('.intro:not([hidden]),.panel:not([hidden])');
+  const t=p?Math.max(200,p.getBoundingClientRect().top-6):SM.H*.5;
+  SM._vh+=(t-SM._vh)*Math.min(1,dt*7);
+  return SM._vh;
+};
+SM.bg=function(ctx,tint,fx,fy){
+  const W=SM.W,H=SM.H;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04061a');g.addColorStop(.6,'#0d0c33');g.addColorStop(1,'#0a1233');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const x=fx==null?W/2:fx,y=fy==null?H*.35:fy;
+  const tg=ctx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.75);tg.addColorStop(0,SM.rgba(tint,.28));tg.addColorStop(1,SM.rgba(tint,0));
+  ctx.fillStyle=tg;ctx.fillRect(0,0,W,H);
+  for(const s of stars){const tw=SM.reduce?.7:.5+.5*Math.sin(SM.time*.8+s.ph);ctx.fillStyle=`rgba(220,225,255,${.2+.5*tw})`;ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+};
+SM.wrap=function(ctx,text,maxW){
+  const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);return lines;
+};
+
+/* guidance text + steps */
+let ct=0;
+SM.cue=function(text,sub,label){
+  const c=$('cue'),s=$('sub'),l=$('label');
+  clearTimeout(ct);c.style.opacity=0;s.style.opacity=0;
+  ct=setTimeout(()=>{c.textContent=text;s.textContent=sub||'';if(l)l.textContent=label||'';c.style.opacity=1;s.style.opacity=.78},280);
+  SM.say(text+' '+(sub||''));
+};
+SM.steps=function(n,i){
+  const e=$('steps');if(!e)return;e.innerHTML='';
+  for(let k=0;k<n;k++){const d=document.createElement('i');d.className=k<i?'done':k===i?'on':'';e.appendChild(d)}
+};
+
+/* start screen */
+SM.intro=function(cb){
+  const i=$('intro'),p=document.querySelector('.panel'),b=$('begin');if(!i||!b)return;
+  b.addEventListener('click',()=>{SM.initAudio();i.hidden=true;p.hidden=false;SM.say($('cue').textContent+' '+$('sub').textContent);if(cb)cb()});
+};
+/* tap-to-use example chips */
+SM.chips=function(box,list,onPick){
+  box.innerHTML='';
+  (list||[]).forEach(t=>{const b=document.createElement('button');b.className='sug';b.textContent=t;b.addEventListener('click',()=>onPick(t));box.appendChild(b)});
+  box.scrollLeft=0;
+};
+
+/* voice */
+SM.voiceOn=false;
+SM.say=function(t){
+  if(!SM.voiceOn)return;
+  try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.86;u.pitch=1;s.speak(u)}catch(e){}
+};
+SM.wire=function(){
+  const snd=$('snd'),vo=$('voice');
+  if(snd)snd.addEventListener('click',()=>{SM.setSound(!SM.soundOn);snd.setAttribute('aria-pressed',SM.soundOn);snd.textContent=SM.soundOn?'Sound on':'Sound off'});
+  if(vo)vo.addEventListener('click',()=>{SM.voiceOn=!SM.voiceOn;vo.setAttribute('aria-pressed',SM.voiceOn);vo.textContent=SM.voiceOn?'Voice on':'Voice off';
+    if(SM.voiceOn)SM.say($('cue').textContent+' '+$('sub').textContent);else{try{speechSynthesis.cancel()}catch(e){}}});
+};
+
+/* audio */
+SM.soundOn=true;
+SM.initAudio=function(){
+  if(SM.ac){SM.ac.resume();SM.master.gain.setTargetAtTime(SM.soundOn?.9:0,SM.ac.currentTime,.6);return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ac=SM.ac=new AC(),m=SM.master=ac.createGain();
+  m.gain.value=0;m.connect(ac.destination);m.gain.setTargetAtTime(SM.soundOn?.9:0,ac.currentTime,1);
+  const lp=SM.padLP=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.connect(m);
+  SM.padOsc=[110,164.81,220,277.18].map((f,i)=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*7;g.gain.value=.05/(1+i*.4);
+    const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.05+i*.03;lg.gain.value=g.gain.value*.6;lf.connect(lg);lg.connect(g.gain);lf.start();
+    o.connect(g);g.connect(lp);o.start();return o;
+  });
+  const dl=ac.createDelay(1);dl.delayTime.value=.37;const fb=ac.createGain();fb.gain.value=.4;
+  const ef=ac.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2600;
+  const e=SM.echo=ac.createGain();e.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);ef.connect(m);
+  SM.noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+  const d=SM.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+};
+SM.setSound=function(on){SM.soundOn=on;if(SM.ac)SM.master.gain.setTargetAtTime(on?.9:0,SM.ac.currentTime,.3)};
+SM.setPad=function(freqs,tc,bright){
+  if(!SM.ac)return;const t=SM.ac.currentTime;
+  SM.padOsc.forEach((o,i)=>o.frequency.setTargetAtTime(freqs[i%freqs.length],t,tc||1.5));
+  if(bright)SM.padLP.frequency.setTargetAtTime(bright,t,tc||1.5);
+};
+SM.ping=function(f,delay,vol,dur,echo){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime+(delay||0),v=vol==null?.1:vol,d=dur||2.6;
+  [[1,1],[2.01,.2],[3.9,.06]].forEach(([m,a])=>{
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(SM.master);if(echo!==false)g.connect(SM.echo);o.start(t);o.stop(t+d+.1);
+  });
+};
+SM.swell=function(freqs,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||4,v=vol||.05;
+  freqs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.1)});
+};
+SM.glide=function(f0,f1,dur,vol){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,d=dur||2.5,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.06,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d+.4);
+  o.connect(g);g.connect(SM.master);g.connect(SM.echo);o.start(t);o.stop(t+d+.5);
+};
+SM.thud=function(vol,pitch){
+  const ac=SM.ac;if(!ac)return;const t=ac.currentTime,v=vol||.25,p=pitch||1;
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140*p,t);o.frequency.exponentialRampToValueAtTime(45,t+.25);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(SM.master);o.start(t);o.stop(t+.45);
+  const s=ac.createBufferSource();s.buffer=SM.noise;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=500;
+  const ng=ac.createGain();ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.15);
+  s.connect(f);f.connect(ng);ng.connect(SM.master);s.start(t);s.stop(t+.2);
+};
+})();
+</script>
+<script>
+(()=>{
+SM.wire();SM.intro();
+const {$,sm,cl,lerp,rgba,mix}=SM;
+const R=[1.6,8,48,300,1800,10800,64800];
+const NAMES=['This moment','This week','This year','Your lifetime','Human history','The Earth','The galaxy'];
+const COPY=[
+ ['Here is the thought, up close.','Notice how big it feels from in here.'],
+ ['Zoom out to this week.','Will it take up this much space in five days?'],
+ ['Now, this whole year.','What else will fill it? People, places, small good moments.'],
+ ['Your entire life.','Think of a worry that once felt this big. Where is it now?'],
+ ['All of human history.','Every person who ever lived had heavy days, and kept going.'],
+ ['The Earth.','Billions of people are awake with you right now, many carrying something too.'],
+ ['A galaxy, from far away.','Breathe out. From here, you can hold the thought lightly.']];
+const CH=[[98,146.83,196,246.94],[110,164.81,220,277.18],[123.47,185,246.94,311.13],[130.81,196,261.63,329.63],[146.83,220,293.66,369.99],[164.81,246.94,329.63,415.3],[196,293.66,392,493.88]];
+const PENT=[392,440,493.88,587.33,659.25,783.99,880];
+const ta=$('ta'),go=$('go'),back=$('back');
+let phase='intro',stage=0,s=0,target=0,retT=0,thought='',step='';
+
+/* precomputed points per ring (unit coordinates) */
+const pts=R.map((_,i)=>{
+  const out=[];let n=0;
+  if(i===1)n=7;else if(i===2)n=12;else if(i===3)n=52;else if(i===4)n=90;else if(i===5)n=260;else if(i===6)n=420;
+  for(let k=0;k<n;k++){
+    if(i<=3)out.push({a:k/n*6.2832,r:1});
+    else if(i===4)out.push({a:SM.rnd()*6.2832,r:1,z:SM.rnd()});
+    else if(i===5)out.push({a:SM.rnd()*6.2832,r:Math.sqrt(SM.rnd())*.96,z:SM.rnd()});
+    else{const t=Math.pow(SM.rnd(),.8),arm=k%2;out.push({a:t*5.2+arm*Math.PI+(SM.rnd()-.5)*.55,r:t*.95+.02,z:SM.rnd()})}
+  }
+  return out;
+});
+
+const sugs=$('sugs');
+const EXT=['I made a mistake at work and everyone noticed','I said something awkward and keep replaying it','I am falling behind everyone my age','I let someone down and cannot fix it','I am not good enough for this'];
+const EXS=['Take three slow breaths, then drink some water','Send one kind message to someone I trust','Write down one thing I can control today','Go for a ten-minute walk','Do the smallest next task, then rest'];
+let sugFor='';
+function chips(list,key){
+  if(sugFor===key)return;sugFor=key;
+  SM.chips(sugs,list,t=>{ta.value=t;ta.dispatchEvent(new Event('input'))});
+}
+function ui(){
+  const intro=phase==='intro',ret=phase==='return';
+  ta.hidden=!(intro||ret);sugs.hidden=!(intro||ret);chips(intro?EXT:ret?EXS:null,intro?'t':ret?'s':'');
+  back.hidden=!(phase==='zoom'&&stage>0);
+  go.disabled=false;
+  if(phase==='zoom')go.textContent=stage<6?'Zoom out further':'Come back in';
+  else if(intro)go.textContent='Zoom out';
+  else if(ret)go.textContent='Keep this step';
+  else go.textContent='Start over';
+  SM.steps(7,phase==='zoom'?stage:phase==='intro'?-1:7);
+}
+function setStage(n){
+  stage=n;target=n;const c=COPY[n];SM.cue(c[0],c[1],NAMES[n]);
+  if(SM.ac){SM.setPad(CH[n],2,520+n*150);SM.glide(200+n*40,420+n*70,2.2,.05);SM.ping(PENT[n],.6,.08,3)}
+  ui();
+}
+ta.addEventListener('input',()=>{if(phase==='intro')thought=ta.value.trim()});
+go.addEventListener('click',()=>{
+  if(phase==='intro'){
+    SM.initAudio();thought=ta.value.trim()||'This thing that is weighing on me';
+    phase='zoom';ta.blur();setStage(1);
+  }else if(phase==='zoom'){
+    if(stage<6)setStage(stage+1);
+    else{
+      phase='return';target=0;stage=0;ta.value='';ta.placeholder='e.g. Send one calm message tomorrow morning';
+      SM.cue('Come back in. Same thought, right-sized.','It is still yours. It just no longer fills the sky. What is one small, kind next step?','This moment');
+      if(SM.ac){SM.setPad([130.81,196,261.63,329.63],2.5,900);[523.25,659.25,783.99,1046.5].forEach((f,i)=>SM.ping(f,i*.3,.09,3.2))}
+      ui();
+    }
+  }else if(phase==='return'){
+    step=ta.value.trim()||'Take one slow breath.';phase='done';ta.blur();
+    SM.cue('Your next step is set.','Take one slow breath, then do only that.','Right-sized');
+    if(SM.ac){SM.swell([261.63,329.63,392,523.25],5,.05);SM.ping(1046.5,.4,.08,4)}
+    ui();
+  }else{
+    phase='intro';stage=0;target=0;step='';thought='';ta.value='';ta.placeholder='e.g. I messed up the presentation and everyone noticed';
+    SM.cue('Name the thought that is taking up space.','Type it the way it sounds in your head, or tap an example below.','');
+    if(SM.ac)SM.setPad(CH[0],2,600);
+    ui();
+  }
+});
+back.addEventListener('click',()=>{if(phase==='zoom'&&stage>0)setStage(stage-1)});
+ui();
+
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+SM.run((ctx,dt,time)=>{
+  const W=SM.W,H=SM.H,VH=SM.visH(dt);
+  s+=(target-s)*Math.min(1,dt*1.7);
+  retT+=(((phase==='return'||phase==='done')?1:0)-retT)*Math.min(1,dt*1.3);
+  const sf=cl(s/6);
+  let tint=mix([235,105,85],[70,170,200],sm(sf));tint=mix(tint,[244,201,93],sm(retT));
+  const cx=W/2,cy=52+(VH-52)*.48,base=Math.max(60,Math.min(W*.4,(VH-70)*.42));
+  SM.bg(ctx,tint,cx,cy);
+  const i0=Math.min(6,Math.floor(s)),i1=Math.min(6,i0+1),fr=s-i0;
+  const focusR=Math.exp(lerp(Math.log(R[i0]),Math.log(R[i1]),fr)),zoom=base/focusR,maxD=Math.max(W,H);
+
+  // rings, ticks and dots
+  for(let i=0;i<7;i++){
+    const rr=R[i]*zoom;if(rr<5||rr>maxD*2.4)continue;
+    const near=Math.abs(Math.log(rr/base));
+    const fade=cl((rr-5)/40)*cl((maxD*1.6-rr)/(maxD*.8));
+    const focus=cl(1-near/.9);
+    if(i===5){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,'rgba(70,130,220,.16)');g.addColorStop(1,'rgba(70,130,220,.02)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rr,0,6.283);ctx.fill()}
+    if(i===6){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);g.addColorStop(0,'rgba(190,140,255,.2)');g.addColorStop(1,'rgba(120,100,220,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rr,0,6.283);ctx.fill()}
+    ctx.strokeStyle=focus>.5?rgba([244,201,93],(.25+.5*focus)*fade):rgba([160,180,255],(.14+.3*focus)*fade);
+    ctx.lineWidth=1+focus;ctx.beginPath();ctx.arc(cx,cy,rr,0,6.283);ctx.stroke();
+    const rot=time*.015*(i%2?1:-1);
+    if(i>=1&&i<=3){
+      ctx.strokeStyle=rgba([200,205,255],.45*fade);ctx.lineWidth=1;ctx.beginPath();
+      for(const p of pts[i]){const a=p.a+rot,c=Math.cos(a),sn=Math.sin(a);ctx.moveTo(cx+c*rr,cy+sn*rr);ctx.lineTo(cx+c*(rr+7),cy+sn*(rr+7))}
+      ctx.stroke();
+    }else if(i>=4){
+      for(const p of pts[i]){
+        const a=p.a+rot*(i===6?3:1),x=cx+Math.cos(a)*p.r*rr,y=cy+Math.sin(a)*p.r*rr;
+        if(x<-4||x>W+4||y<-4||y>H+4)continue;
+        const col=i===4?[255,220,150]:i===5?[255,232,170]:p.z>.6?[255,200,230]:[210,220,255];
+        ctx.fillStyle=rgba(col,(.3+.6*p.z)*fade);ctx.fillRect(x,y,i===6&&p.z>.8?2:1.4,i===6&&p.z>.8?2:1.4);
+      }
+    }
+    // label
+    if(near<1.1){
+      const lx=cx+Math.cos(-.95)*rr,ly=cy+Math.sin(-.95)*rr;
+      if(lx>50&&lx<W-50&&ly>64&&ly<VH-10){
+        ctx.save();ctx.font='400 11px Jost,system-ui,sans-serif';try{ctx.letterSpacing='3px'}catch(e){}
+        ctx.textAlign='center';ctx.fillStyle=rgba([244,201,93],cl(1-near/1.1)*.95*fade);ctx.fillText(NAMES[i].toUpperCase(),lx,ly-6);ctx.restore();
+      }
+    }
+  }
+
+  // the thought card
+  const k=lerp(1,.62,sm(retT)),zc=base/R[0];
+  const cw=2.1*zc*k*(zoom/zc),ch=1.15*zc*k*(zoom/zc);
+  const amp=2.2*(1-sm(cl(s/1.2)))*(1-sm(retT))*(phase==='intro'?.4:1);
+  const jx=SM.reduce?0:Math.sin(time*23)*amp,jy=SM.reduce?0:Math.cos(time*19)*amp;
+  const label=thought||'Your thought will appear here';
+  const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(24,cw*.9));gl.addColorStop(0,rgba(tint,.4));gl.addColorStop(1,rgba(tint,0));
+  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,Math.max(24,cw*.9),0,6.283);ctx.fill();
+  if(cw>34){
+    ctx.save();ctx.translate(jx,jy);
+    roundRect(ctx,cx-cw/2,cy-ch/2,cw,ch,Math.min(18,cw*.1));
+    ctx.fillStyle=rgba(tint,.16);ctx.fill();
+    ctx.shadowColor=rgba(tint,.9);ctx.shadowBlur=18*SM.dpr;ctx.strokeStyle=rgba(tint,.95);ctx.lineWidth=2;ctx.stroke();ctx.shadowBlur=0;
+    if(cw>100){
+      let fs=Math.min(17,cw*.075),lines;
+      for(;;){ctx.font=`italic 500 ${fs}px "Cormorant Garamond",Georgia,serif`;lines=SM.wrap(ctx,label,cw-26);if(lines.length*fs*1.25<=ch-20||fs<=10)break;fs-=1}
+      const maxL=Math.max(1,Math.floor((ch-20)/(fs*1.25)));if(lines.length>maxL){lines=lines.slice(0,maxL);lines[maxL-1]=lines[maxL-1].replace(/\s*\S*$/,'')+'…'}
+      ctx.fillStyle=thought?'#fff4e8':'rgba(255,244,232,.5)';ctx.textAlign='center';ctx.textBaseline='middle';
+      lines.forEach((l,li)=>ctx.fillText(l,cx,cy+(li-(lines.length-1)/2)*fs*1.25));
+    }
+    ctx.restore();
+  }else{
+    ctx.fillStyle=rgba(mix(tint,[255,255,255],.5),.95);ctx.shadowColor=rgba(tint,1);ctx.shadowBlur=14*SM.dpr;
+    ctx.beginPath();ctx.arc(cx,cy,Math.max(2.4,cw*.3),0,6.283);ctx.fill();ctx.shadowBlur=0;
+  }
+  // chosen step
+  if(phase==='done'){
+    ctx.font='italic 500 18px "Cormorant Garamond",Georgia,serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    const L=SM.wrap(ctx,step,Math.min(W*.8,360)).slice(0,3),y0=cy+ch/2+34;
+    ctx.shadowColor='rgba(244,201,93,.9)';ctx.shadowBlur=10*SM.dpr;ctx.fillStyle='#ffe9a8';
+    ctx.font='400 10px Jost,sans-serif';try{ctx.letterSpacing='3px'}catch(e){}ctx.fillText('YOUR NEXT STEP',cx,y0-18);try{ctx.letterSpacing='0px'}catch(e){}
+    ctx.font='italic 500 19px "Cormorant Garamond",Georgia,serif';
+    L.forEach((l,i)=>ctx.fillText(l,cx,y0+i*24));ctx.shadowBlur=0;
+  }
+});
+})();
+</script>
+
+</body></html>

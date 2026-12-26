@@ -49,7 +49,7 @@ const state = {
 let tick = null;
 let guidedTick = null;
 let releaseGuidedVisibility = null;
-const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, answers: {}, renderedAsk: null, lastTickAt: null };
+const guided = { index: 0, left: 0, total: 0, elapsed: 0, paused: false, running: false, waitingForSpeech: false, answers: {}, renderedAsk: null, lastTickAt: null };
 /* The step of a plain practice the voice last read, so a new one is only
    spoken when the timer actually moves on to it. */
 let lastStep = -1;
@@ -734,6 +734,8 @@ function startBreathRuntime(spec) {
     stage: -1,
     frame: null,
     lastClock: -1,
+    waitingForSpeech: false,
+    waitStartedAt: null,
   };
   lastStep = -1;
   paintBreath(now, true);
@@ -741,8 +743,22 @@ function startBreathRuntime(spec) {
   setFilm(orbNode(), true);
   /* The tap is the moment a phone lets speech start, so the first cue goes out
      inside it — the inhale begins with the word, not after it. */
-  speak(spec.phases[0].say, { delay: 0, immediate: true });
-  breath.frame = requestAnimationFrame(breathFrame);
+  speakBreathCue(spec.phases[0].say, { immediate: true });
+}
+
+function speakBreathCue(text, { immediate = false } = {}) {
+  if (!breath) return;
+  breath.waitingForSpeech = true;
+  breath.waitStartedAt = performance.now();
+  speak(text, { delay: 0, immediate, onComplete: () => {
+    if (!breath || breath.paused || !breath.waitingForSpeech) return;
+    const waited = Math.max(0, performance.now() - breath.waitStartedAt);
+    breath.phaseStart += waited;
+    breath.clockStart += waited;
+    breath.waitingForSpeech = false;
+    breath.waitStartedAt = null;
+    breath.frame = requestAnimationFrame(breathFrame);
+  }});
 }
 
 function paintBreath(now, fresh = false) {
@@ -795,7 +811,7 @@ function paintBreath(now, fresh = false) {
 }
 
 function breathFrame(now) {
-  if (!breath || breath.paused) return;
+  if (!breath || breath.paused || breath.waitingForSpeech) return;
   const phase = breath.spec.phases[breath.index];
   if (now - breath.phaseStart >= phase.seconds * 1000) {
     nextBreathPhase(now);
@@ -831,7 +847,7 @@ function nextBreathPhase(now) {
   const dot = orb && orb.querySelector(".pv-breath");
   if (dot && motionReduced()) dot.style.offsetDistance = `${(breath.to * 100).toFixed(2)}%`;
   paintBreath(now, true);
-  speak(spec.phases[index].say, { delay: 0, immediate: true });
+  speakBreathCue(spec.phases[index].say, { immediate: true });
 }
 
 function toggleBreathPause() {
@@ -845,11 +861,17 @@ function toggleBreathPause() {
     state.timer.paused = false;
     if (pause) pause.textContent = "Pause";
     setFilm(orbNode(), true);
-    speak(breath.spec.phases[breath.index].say, { delay: 0, immediate: true });
-    breath.frame = requestAnimationFrame(breathFrame);
+    speakBreathCue(breath.spec.phases[breath.index].say, { immediate: true });
     return;
   }
   setFilm(orbNode(), false);
+  if (breath.waitingForSpeech && breath.waitStartedAt !== null) {
+    const spokenBeforePause = Math.max(0, now - breath.waitStartedAt);
+    breath.phaseStart += spokenBeforePause;
+    breath.clockStart += spokenBeforePause;
+    breath.waitingForSpeech = false;
+    breath.waitStartedAt = null;
+  }
   breath.paused = true;
   breath.pausedAt = now;
   state.timer.paused = true;
@@ -1051,6 +1073,7 @@ function paintGuided() {
     progress.hidden = false;
     progress.textContent = asking
       ? "No clock on this one. Answer in your own time, then continue."
+      : guided.waitingForSpeech ? "Listen to the instruction; the timer starts when the voice finishes."
       : `${guided.elapsed} of ${guided.total} seconds`;
   }
   const nextBtn = host.querySelector("[data-g-next]");
@@ -1071,7 +1094,8 @@ function startGuided() {
   guided.running = true;
   guided.total = ex.guided.reduce((sum, step) => sum + step.seconds, 0);
   guided.left = ex.guided[0].seconds;
-  guided.lastTickAt = Date.now();
+  guided.lastTickAt = null;
+  guided.waitingForSpeech = true;
   guided.answers = {};
   guided.renderedAsk = null;
   const recap = host.querySelector("[data-g-recap]");
@@ -1087,9 +1111,16 @@ function startGuided() {
      itself goes out inside it — a separate silent warm-up would only get in
      the way of the words. */
   lastStep = -1;
-  speak(stepSpeech(ex.guided[0]), { delay: 0, immediate: true });
+  const firstIndex = guided.index;
+  speak(stepSpeech(ex.guided[0]), { delay: 0, immediate: true, onComplete: () => {
+    if (guided.running && !guided.paused && guided.index === firstIndex) {
+      guided.waitingForSpeech = false;
+      guided.lastTickAt = Date.now();
+      paintGuided();
+    }
+  }});
   guidedTick = setInterval(() => {
-    if (!guided.running || guided.paused) return;
+    if (!guided.running || guided.paused || guided.waitingForSpeech) return;
     /* A step that asks something waits for the answer instead of ticking. */
     const asking = state.open && state.open.guided && state.open.guided[guided.index].ask;
     if (asking) {
@@ -1124,8 +1155,10 @@ function toggleGuided() {
     guided.elapsed += boundary.elapsed;
   }
   guided.paused = !guided.paused;
-  /* Reset the baseline on both sides of a pause: time spent paused never counts. */
-  guided.lastTickAt = guided.paused ? null : now;
+  /* Reset the baseline on both sides of a pause: time spent paused never counts.
+     On resume, repeat the current cue and hold the clock until narration ends. */
+  guided.waitingForSpeech = !guided.paused;
+  guided.lastTickAt = null;
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = guided.paused ? "Resume" : "Pause";
   const cue = document.querySelector("[data-g-cue]");
@@ -1138,7 +1171,14 @@ function toggleGuided() {
   } else {
     paintGuided();
     const step = state.open && state.open.guided ? state.open.guided[guided.index] : null;
-    speak(stepSpeech(step), { delay: 0, immediate: true });
+    const resumeIndex = guided.index;
+    speak(stepSpeech(step), { delay: 0, immediate: true, onComplete: () => {
+      if (guided.running && !guided.paused && guided.index === resumeIndex) {
+        guided.waitingForSpeech = false;
+        guided.lastTickAt = Date.now();
+        paintGuided();
+      }
+    }});
   }
 }
 
@@ -1154,13 +1194,21 @@ function advanceGuided() {
   if (ex.guided[guided.index].ask) guided.elapsed += ex.guided[guided.index].seconds || 0;
   guided.index += 1;
   guided.left = ex.guided[guided.index].seconds;
-  guided.lastTickAt = Date.now();
+  guided.lastTickAt = null;
+  guided.waitingForSpeech = true;
   guided.renderedAsk = null;
   guided.paused = false;
   const pause = document.querySelector("[data-g-pause]");
   if (pause) pause.textContent = "Pause";
   paintGuided();
-  speak(stepSpeech(ex.guided[guided.index]));
+  const nextIndex = guided.index;
+  speak(stepSpeech(ex.guided[nextIndex]), { onComplete: () => {
+    if (guided.running && !guided.paused && guided.index === nextIndex) {
+      guided.waitingForSpeech = false;
+      guided.lastTickAt = Date.now();
+      paintGuided();
+    }
+  }});
 }
 
 function finishGuided() {
@@ -1236,6 +1284,7 @@ function stopGuided() {
   guidedTick = null;
   guided.running = false;
   guided.paused = false;
+  guided.waitingForSpeech = false;
   guided.lastTickAt = null;
   setOrb(false);
   const orbIdle = orbNode();

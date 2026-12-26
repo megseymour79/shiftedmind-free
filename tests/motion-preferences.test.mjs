@@ -42,7 +42,7 @@ function objectKeys(source, start, end) {
 
 test("OS reduced-motion CSS defers to an explicit full-motion app choice", () => {
   const blocks = mediaBlocks(css);
-  assert.equal(blocks.length, 8);
+  assert.equal(blocks.length, 9);
   for (const block of blocks) {
     assert.match(block, /html:not\(\[data-motion="full"\]\)/);
   }

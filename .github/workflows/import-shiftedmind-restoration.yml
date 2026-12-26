@@ -1,0 +1,72 @@
+name: Import ShiftedMind restoration package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/original-attached-animated-exercises
+    paths:
+      - .github/workflows/import-shiftedmind-restoration.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-restoration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/original-attached-animated-exercises
+          fetch-depth: 0
+
+      - name: Verify and extract all three uploaded archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/shiftedmind-restoration
+          mkdir -p /tmp/shiftedmind-restoration
+          for part in 1 2 3; do
+            file="ShiftedMind_Restoration_Part_${part}_of_3.zip"
+            if [ ! -s "$file" ]; then
+              file="restoration-upload/ShiftedMind_Restoration_Part_${part}_of_3.zip"
+            fi
+            test -s "$file" || { echo "Missing required archive: ShiftedMind_Restoration_Part_${part}_of_3.zip"; exit 1; }
+            unzip -t "$file"
+            unzip -oq "$file" -d /tmp/shiftedmind-restoration
+          done
+          root=/tmp/shiftedmind-restoration
+          if [ ! -d "$root/exercises/original" ]; then
+            candidate=$(find "$root" -type d -path '*/exercises/original' -print -quit)
+            test -n "$candidate" || { echo "Could not locate exercises/original in extracted archives"; exit 1; }
+            root="${candidate%/exercises/original}"
+          fi
+          test "$(find "$root/exercises/original" -maxdepth 1 -name '*.html' | wc -l)" -eq 10
+          test "$(find "$root/assets/37-motion-graphics/GIF" -maxdepth 1 -name '*.gif' | wc -l)" -eq 37
+          test "$(find "$root/assets/37-motion-graphics/PNG" -maxdepth 1 -name '*.png' | wc -l)" -eq 37
+          mkdir -p exercises/original assets/37-motion-graphics tests
+          cp -a "$root/exercises/original/." exercises/original/
+          cp -a "$root/assets/37-motion-graphics/." assets/37-motion-graphics/
+          cp -a "$root/tests/." tests/
+          cp "$root/RESTORATION-AUDIT.md" ./RESTORATION-AUDIT.md
+          cp "$root/RESTORATION-AUDIT.json" ./RESTORATION-AUDIT.json
+          cp "$root/README.md" ./RESTORATION-README.md
+          cp "$root/NODE-TEST-RESULT.txt" ./RESTORATION-NODE-TEST-RESULT.txt
+
+      - name: Run restoration regression test
+        run: node --test tests/original-animated-exercises.test.mjs
+
+      - name: Commit imported restoration assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exercises/original assets/37-motion-graphics tests RESTORATION-AUDIT.md RESTORATION-AUDIT.json RESTORATION-README.md RESTORATION-NODE-TEST-RESULT.txt
+          if git diff --cached --quiet; then
+            echo "No restoration changes to commit."
+          else
+            git commit -m "Restore original animated exercises and motion assets"
+            git push origin HEAD:feature/original-attached-animated-exercises
+          fi

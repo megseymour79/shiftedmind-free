@@ -1,0 +1,227 @@
+{
+  "source_archive": "ShiftedMind_37_Equal_Margin_PNG_GIF.zip",
+  "items": [
+    {
+      "id": "box-breathing",
+      "file": "01-box-breathing.gif",
+      "gif": "GIF/01-box-breathing.gif",
+      "png": "PNG/01-box-breathing.png"
+    },
+    {
+      "id": "physiological-sigh",
+      "file": "02-physiological-sigh.gif",
+      "gif": "GIF/02-physiological-sigh.gif",
+      "png": "PNG/02-physiological-sigh.png"
+    },
+    {
+      "id": "extended-exhalation",
+      "file": "03-extended-exhalation.gif",
+      "gif": "GIF/03-extended-exhalation.gif",
+      "png": "PNG/03-extended-exhalation.png"
+    },
+    {
+      "id": "4-7-8-breathing",
+      "file": "04-4-7-8-breathing.gif",
+      "gif": "GIF/04-4-7-8-breathing.gif",
+      "png": "PNG/04-4-7-8-breathing.png"
+    },
+    {
+      "id": "diaphragmatic-breathing",
+      "file": "05-diaphragmatic-breathing.gif",
+      "gif": "GIF/05-diaphragmatic-breathing.gif",
+      "png": "PNG/05-diaphragmatic-breathing.png"
+    },
+    {
+      "id": "alternate-nostril-breathing",
+      "file": "06-alternate-nostril-breathing.gif",
+      "gif": "GIF/06-alternate-nostril-breathing.gif",
+      "png": "PNG/06-alternate-nostril-breathing.png"
+    },
+    {
+      "id": "coherent-breathing",
+      "file": "07-coherent-breathing.gif",
+      "gif": "GIF/07-coherent-breathing.gif",
+      "png": "PNG/07-coherent-breathing.png"
+    },
+    {
+      "id": "breath-of-calm",
+      "file": "08-breath-of-calm.gif",
+      "gif": "GIF/08-breath-of-calm.gif",
+      "png": "PNG/08-breath-of-calm.png"
+    },
+    {
+      "id": "breath-count",
+      "file": "09-breath-count.gif",
+      "gif": "GIF/09-breath-count.gif",
+      "png": "PNG/09-breath-count.png"
+    },
+    {
+      "id": "three-minute-reset",
+      "file": "10-three-minute-reset.gif",
+      "gif": "GIF/10-three-minute-reset.gif",
+      "png": "PNG/10-three-minute-reset.png"
+    },
+    {
+      "id": "body-scan",
+      "file": "11-body-scan.gif",
+      "gif": "GIF/11-body-scan.gif",
+      "png": "PNG/11-body-scan.png"
+    },
+    {
+      "id": "five-senses-grounding",
+      "file": "12-five-senses-grounding.gif",
+      "gif": "GIF/12-five-senses-grounding.gif",
+      "png": "PNG/12-five-senses-grounding.png"
+    },
+    {
+      "id": "5-4-3-2-1-grounding",
+      "file": "13-5-4-3-2-1-grounding.gif",
+      "gif": "GIF/13-5-4-3-2-1-grounding.gif",
+      "png": "PNG/13-5-4-3-2-1-grounding.png"
+    },
+    {
+      "id": "mindful-observation",
+      "file": "14-mindful-observation.gif",
+      "gif": "GIF/14-mindful-observation.gif",
+      "png": "PNG/14-mindful-observation.png"
+    },
+    {
+      "id": "watching-thoughts-pass",
+      "file": "15-watching-thoughts-pass.gif",
+      "gif": "GIF/15-watching-thoughts-pass.gif",
+      "png": "PNG/15-watching-thoughts-pass.png"
+    },
+    {
+      "id": "letting-go-of-control",
+      "file": "16-letting-go-of-control.gif",
+      "gif": "GIF/16-letting-go-of-control.gif",
+      "png": "PNG/16-letting-go-of-control.png"
+    },
+    {
+      "id": "emotional-acceptance",
+      "file": "17-emotional-acceptance.gif",
+      "gif": "GIF/17-emotional-acceptance.gif",
+      "png": "PNG/17-emotional-acceptance.png"
+    },
+    {
+      "id": "release-and-surrender",
+      "file": "18-release-and-surrender.gif",
+      "gif": "GIF/18-release-and-surrender.gif",
+      "png": "PNG/18-release-and-surrender.png"
+    },
+    {
+      "id": "self-compassion-break",
+      "file": "19-self-compassion-break.gif",
+      "gif": "GIF/19-self-compassion-break.gif",
+      "png": "PNG/19-self-compassion-break.png"
+    },
+    {
+      "id": "inner-safe-space",
+      "file": "20-inner-safe-space.gif",
+      "gif": "GIF/20-inner-safe-space.gif",
+      "png": "PNG/20-inner-safe-space.png"
+    },
+    {
+      "id": "visualization-for-calm",
+      "file": "21-visualization-for-calm.gif",
+      "gif": "GIF/21-visualization-for-calm.gif",
+      "png": "PNG/21-visualization-for-calm.png"
+    },
+    {
+      "id": "positive-reframe",
+      "file": "22-positive-reframe.gif",
+      "gif": "GIF/22-positive-reframe.gif",
+      "png": "PNG/22-positive-reframe.png"
+    },
+    {
+      "id": "gratitude-practice",
+      "file": "23-gratitude-practice.gif",
+      "gif": "GIF/23-gratitude-practice.gif",
+      "png": "PNG/23-gratitude-practice.png"
+    },
+    {
+      "id": "loving-kindness-meditation",
+      "file": "24-loving-kindness-meditation.gif",
+      "gif": "GIF/24-loving-kindness-meditation.gif",
+      "png": "PNG/24-loving-kindness-meditation.png"
+    },
+    {
+      "id": "values-check-in",
+      "file": "25-values-check-in.gif",
+      "gif": "GIF/25-values-check-in.gif",
+      "png": "PNG/25-values-check-in.png"
+    },
+    {
+      "id": "intention-setting",
+      "file": "26-intention-setting.gif",
+      "gif": "GIF/26-intention-setting.gif",
+      "png": "PNG/26-intention-setting.png"
+    },
+    {
+      "id": "energy-reset",
+      "file": "27-energy-reset.gif",
+      "gif": "GIF/27-energy-reset.gif",
+      "png": "PNG/27-energy-reset.png"
+    },
+    {
+      "id": "grounding-in-your-body",
+      "file": "28-grounding-in-your-body.gif",
+      "gif": "GIF/28-grounding-in-your-body.gif",
+      "png": "PNG/28-grounding-in-your-body.png"
+    },
+    {
+      "id": "mindful-movement",
+      "file": "29-mindful-movement.gif",
+      "gif": "GIF/29-mindful-movement.gif",
+      "png": "PNG/29-mindful-movement.png"
+    },
+    {
+      "id": "progressive-muscle-relaxation",
+      "file": "30-progressive-muscle-relaxation.gif",
+      "gif": "GIF/30-progressive-muscle-relaxation.gif",
+      "png": "PNG/30-progressive-muscle-relaxation.png"
+    },
+    {
+      "id": "tension-release",
+      "file": "31-tension-release.gif",
+      "gif": "GIF/31-tension-release.gif",
+      "png": "PNG/31-tension-release.png"
+    },
+    {
+      "id": "sleep-preparation",
+      "file": "32-sleep-preparation.gif",
+      "gif": "GIF/32-sleep-preparation.gif",
+      "png": "PNG/32-sleep-preparation.png"
+    },
+    {
+      "id": "anxiety-soother",
+      "file": "33-anxiety-soother.gif",
+      "gif": "GIF/33-anxiety-soother.gif",
+      "png": "PNG/33-anxiety-soother.png"
+    },
+    {
+      "id": "overwhelm-reset",
+      "file": "34-overwhelm-reset.gif",
+      "gif": "GIF/34-overwhelm-reset.gif",
+      "png": "PNG/34-overwhelm-reset.png"
+    },
+    {
+      "id": "reset-release",
+      "file": "35-reset-release.gif",
+      "gif": "GIF/35-reset-release.gif",
+      "png": "PNG/35-reset-release.png"
+    },
+    {
+      "id": "reset-shift",
+      "file": "36-reset-shift.gif",
+      "gif": "GIF/36-reset-shift.gif",
+      "png": "PNG/36-reset-shift.png"
+    },
+    {
+      "id": "reset-anchor",
+      "file": "37-reset-anchor.gif",
+      "gif": "GIF/37-reset-anchor.gif",
+      "png": "PNG/37-reset-anchor.png"
+    }
+  ]
+}

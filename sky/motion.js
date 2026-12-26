@@ -32,6 +32,42 @@ import {
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const PRACTICE_ART = {
+  "physiological-sigh": "02-physiological-sigh.png",
+  "box-breath": "01-box-breathing.png",
+  "extended-exhale": "03-extended-exhalation.png",
+  "four-seven-eight": "04-4-7-8-breathing.png",
+  "diaphragmatic": "05-diaphragmatic-breathing.png",
+  "grounding-breath": "08-breath-of-calm.png",
+  "pre-conversation": "26-intention-setting.png",
+  "five-senses": "12-five-senses-grounding.png",
+  "body-scan": "11-body-scan.png",
+  "thought-observation": "15-watching-thoughts-pass.png",
+  "emotional-acceptance": "17-emotional-acceptance.png",
+  "mindful-listening": "24-loving-kindness-meditation.png",
+  "transitions": "10-three-minute-reset.png",
+  "self-compassion": "19-self-compassion-break.png",
+  "activation": "27-energy-reset.png",
+  "stimulus-response": "36-reset-shift.png",
+  "triggers": "14-mindful-observation.png",
+  "body-signals": "28-grounding-in-your-body.png",
+  "thought-vs-fact": "22-positive-reframe.png",
+  "rumination": "16-letting-go-of-control.png",
+  "after-difficult": "18-release-and-surrender.png",
+  "ninety-second-reset": "33-anxiety-soother.png",
+  "return-to-yourself": "37-reset-anchor.png",
+  "before-you-respond": "09-breath-count.png",
+  "overthinking-pause": "21-visualization-for-calm.png",
+  "release-the-loop": "35-reset-release.png",
+  "weather-report": "23-gratitude-practice.png",
+  "moment-of-perspective": "25-values-check-in.png",
+  "inner-safety": "20-inner-safe-space.png",
+  "ego-unhook": "29-mindful-movement.png",
+  "sigh-tone": "07-coherent-breathing.png",
+  "sensory-grounding": "13-5-4-3-2-1-grounding.png",
+  "bandwidth-unload": "34-overwhelm-reset.png",
+  "tension-space": "31-tension-release.png"
+};
 
 /* The light behind each drawing.
 
@@ -474,6 +510,54 @@ const GUIDES = {
     ],
   },
 
+  "transitions": {
+    name: "Close one moment, arrive in the next",
+    stages: [
+      ["Stop before the next thing", `${RECT(28, 34, 64, 52, "pv-panel", 8)}${T(60, 61, "PAUSE", "pv-word pv-word-sm")}`],
+      ["Feel your feet", feet()],
+      ["Notice what you are carrying", `${L("M20 42 C38 18 82 18 100 42", "pv-line")}${B(60, 42, 7)}${T(60, 84, "last hour", "pv-word pv-word-xs")}`],
+      ["Set it down in one sentence", `${RECT(27, 28, 66, 42, "pv-panel", 8)}${L("M38 42 H82 M38 52 H72", "pv-line")}${T(60, 88, "set down", "pv-word pv-word-xs")}`],
+      ["Choose how you want to arrive", `${L("M20 72 Q60 18 100 72", "pv-line")}${B(60, 38, 7)}${T(60, 92, "arrive", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "activation": {
+    name: "Read the signal, not just the charge",
+    stages: [
+      ["Rate the charge", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}`],
+      ["Locate the first body signal", body("chest")],
+      ["Look at the moment before", `${L("M18 58 H102", "pv-line")}${B(35, 58, 5)}${B(60, 58, 5)}${B(85, 58, 5)}${T(60, 88, "just before", "pv-word pv-word-xs")}`],
+      ["Name what felt at stake", `${ladder([["SAFETY", 4], ["RESPECT", 3], ["BELONGING", 2], ["CONTROL", 1]], 0)}`],
+      ["Put the meaning into words", `${RECT(22, 30, 76, 42, "pv-panel", 8)}${L("M34 45 H86 M34 56 H76", "pv-line")}`],
+      ["Let the body settle", `${wave(45, "pv-faint")}${wave(60)}${wave(75, "pv-faint")}`],
+      ["Rate the charge again", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}${T(60, 90, "notice the change", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "triggers": {
+    name: "Map the moment and its old meaning",
+    stages: [
+      ["Choose the moment that lands hard", `${B(60, 54, 19)}${T(60, 58, "moment", "pv-word pv-word-xs")}`],
+      ["Finish the sentence in your words", `${RECT(20, 30, 80, 42, "pv-panel", 8)}${L("M32 44 H88 M32 56 H78", "pv-line")}`],
+      ["Rate the charge", `${B(60, 54, 22)}${T(60, 58, "0–10", "pv-word pv-word-sm")}`],
+      ["Locate the voice behind the meaning", `${B(60, 28, 7)}${L("M60 35 V55 M60 55 L34 82 M60 55 L86 82", "pv-line")}${B(34, 82, 5)}${B(86, 82, 5)}`],
+      ["Offer a more accurate sentence", `${RECT(22, 30, 76, 42, "pv-panel", 8)}${L("M34 44 H86 M34 56 H76", "pv-line")}`],
+      ["Say it once, then let it be", `${wave(50, "pv-faint")}${T(60, 88, "let it settle", "pv-word pv-word-xs")}`],
+    ],
+  },
+
+  "rumination": {
+    name: "Give the loop a place, then step out",
+    stages: [
+      ["Name the loop", `${L("M30 55 C30 22 90 22 90 55 C90 88 30 88 30 55", "pv-line")}${T(60, 59, "loop", "pv-word pv-word-xs")}`],
+      ["Check for an action", `${L("M24 58 H96", "pv-line")}${B(60, 58, 15)}${T(60, 62, "?", "pv-word pv-word-sm")}`],
+      ["Choose action or what it protects", `${L("M60 30 V48 M60 48 L34 78 M60 48 L86 78", "pv-line")}${B(34, 78, 6)}${B(86, 78, 6)}`],
+      ["Give it an appointment", `${B(60, 52, 22)}${L("M60 52 V36 M60 52 L74 60", "pv-line")}`],
+      ["Move your body for two minutes", `${L("M34 76 L48 54 L60 68 L74 42 L88 56", "pv-line")}${T(60, 91, "move", "pv-word pv-word-xs")}`],
+      ["Return only at the appointment", `${L("M25 62 C42 28 78 28 95 62", "pv-line")}${B(60, 45, 6)}${T(60, 90, "not yet", "pv-word pv-word-xs")}`],
+    ],
+  },
+
   "self-compassion": {
     name: "The tone you use on yourself",
     stages: [
@@ -880,6 +964,10 @@ export function visualMarkup(id) {
   /* One picture per step, painted a little further along than the last, so the
      card shows the practice moving without a single word inside the frame. The
      words of each step sit under the card, where they can be read. */
+  const practiceImage = PRACTICE_ART[id];
+  const practiceArt = practiceImage
+    ? `<span class="pv-practice-art pv-art--${esc(id)}" data-practice-art aria-hidden="true"><img class="pv-art-image" src="/assets/37-motion-graphics/PNG/${practiceImage}" alt="" loading="lazy" decoding="async"><span class="pv-art-shade"></span><span class="pv-art-phase" data-breath-phase>${esc(guide.stages[0]?.[0] || "Begin")}</span><span class="pv-art-stages">${guide.stages.map(([label], i) => `<i data-at="${i}" data-label="${esc(label)}"></i>`).join("")}</span></span>`
+    : "";
   const stages = guide.stages
     .map(([label], i) => {
       const u = guide.stages.length > 1 ? i / (guide.stages.length - 1) : 0.6;
@@ -906,9 +994,9 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : FILM[id] ? " pv-has-film" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}" data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  return `<button class="pv${gv ? " pv-has-gv" : ""}${practiceArt ? " pv-has-practice-art" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${gv ? interactiveMarkup(id) + filmTrack : FILM[id] ? filmMarkup(id) + filmTrack : skyMarkup(id, stages)}
+      ${practiceArt || skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + (practiceArt ? "" : filmTrack) : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -1094,6 +1182,7 @@ export function markStage(orb, index) {
   const i = index == null ? null : Math.max(-1, Math.min(n - 1, index));
   if (i == null) return;
   orb.setAttribute("data-stage", i < 0 ? "idle" : String(i));
+  if (orb.classList.contains("pv-has-practice-art")) orb.setAttribute("data-art-stage", String(i));
   stages.forEach((el, k) => {
     el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next");
   });
@@ -1102,6 +1191,9 @@ export function markStage(orb, index) {
   /* The sky lights up a step at a time with the words. At rest it keeps a
      little light on, so a closed practice is not an empty circle. */
   if (sky && orb.contains(sky.el)) sky.setProgress(i < 0 ? 0.22 : (i + 1) / n);
+  const breathPhase = orb.querySelector("[data-breath-phase]");
+  if (breathPhase && i >= 0) breathPhase.textContent = stages[i].getAttribute("data-label") || "Breathe";
+  if (breathPhase && i >= 0) orb.setAttribute("data-breath-phase-index", String(i));
   const name = orb.querySelector(".pv-name");
   if (name) {
     name.textContent =

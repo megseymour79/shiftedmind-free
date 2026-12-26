@@ -2,7 +2,7 @@ name: ShiftedMind regression tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/original-attached-animated-exercises]
   pull_request:
     branches: [main]
 
