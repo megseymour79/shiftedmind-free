@@ -10,3 +10,26 @@ test("all 37 supplied motion assets have an explicit reviewed disposition", () =
   assert.ok(map.items.every((item) => item.status && item.note));
   assert.ok(map.items.filter((item) => item.status === "Unassigned").length >= 5);
 });
+
+test("unassigned archive assets are not silently used by the active practice artwork map", async () => {
+  const motion = readFileSync(new URL("../sky/motion.js", import.meta.url), "utf8");
+  const artStart = motion.indexOf("const PRACTICE_ART = {");
+  const artEnd = motion.indexOf("\\n};", artStart);
+  assert.ok(artStart >= 0 && artEnd > artStart, "practice artwork map exists");
+  const activeArtwork = motion.slice(artStart, artEnd);
+  for (const item of map.items.filter((entry) => entry.status === "Unassigned")) {
+    const pngName = item.asset.replace(/\\.gif$/i, ".png");
+    assert.ok(!activeArtwork.includes(pngName), pngName + " must remain unassigned until reviewed");
+  }
+});
+
+test("every asset marked integrated is actually referenced by a practice artwork mapping", async () => {
+  const motion = readFileSync(new URL("../sky/motion.js", import.meta.url), "utf8");
+  const artStart = motion.indexOf("const PRACTICE_ART = {");
+  const artEnd = motion.indexOf("\\n};", artStart);
+  const activeArtwork = motion.slice(artStart, artEnd);
+  for (const item of map.items.filter((entry) => entry.status !== "Unassigned")) {
+    const pngName = item.asset.replace(/\\.gif$/i, ".png");
+    assert.ok(activeArtwork.includes(pngName), pngName + " must have an active practice mapping");
+  }
+});
