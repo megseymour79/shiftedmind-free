@@ -39,7 +39,7 @@ test("every active practice PNG has a matching integrated entry in the 37-asset 
   const artStart = motion.indexOf("const PRACTICE_ART = {");
   const artEnd = motion.indexOf("\n};", artStart);
   const activeArtwork = motion.slice(artStart, artEnd);
-  const mappedPngs = [...activeArtwork.matchAll(/:\\s*"([^"]+\\.png)"/g)].map((match) => match[1]);
+  const mappedPngs = activeArtwork.split("\n").map((line) => line.split('"')[1]).filter((value) => value && value.endsWith(".png"));
   const registered = new Set(map.items.filter((entry) => entry.status !== "Unassigned").map((entry) => entry.asset.replace(/\.gif$/i, ".png")));
   for (const png of mappedPngs) {
     assert.ok(registered.has(png), png + " must have an integrated register entry");
