@@ -18,7 +18,7 @@ test("unassigned archive assets are not silently used by the active practice art
   assert.ok(artStart >= 0 && artEnd > artStart, "practice artwork map exists");
   const activeArtwork = motion.slice(artStart, artEnd);
   for (const item of map.items.filter((entry) => entry.status === "Unassigned")) {
-    const pngName = item.asset.replace(/\\.gif$/i, ".png");
+    const pngName = item.asset.replace(/\.gif$/i, ".png");
     assert.ok(!activeArtwork.includes(pngName), pngName + " must remain unassigned until reviewed");
   }
 });
@@ -29,7 +29,7 @@ test("every asset marked integrated is actually referenced by a practice artwork
   const artEnd = motion.indexOf("\n};", artStart);
   const activeArtwork = motion.slice(artStart, artEnd);
   for (const item of map.items.filter((entry) => entry.status !== "Unassigned")) {
-    const pngName = item.asset.replace(/\\.gif$/i, ".png");
+    const pngName = item.asset.replace(/\.gif$/i, ".png");
     assert.ok(activeArtwork.includes(pngName), pngName + " must have an active practice mapping");
   }
 });
