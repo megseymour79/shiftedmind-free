@@ -65,9 +65,9 @@ test("all 34 Calm Studio exercises have a dedicated stage guide or mapped breath
   const guideEnd = motion.indexOf("function guideFor", guideStart);
   const guides = motion.slice(guideStart, guideEnd);
   const breathingIds = ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"];
-  const missing = ids.filter((id) => !new RegExp("\\b" + id + "\\s*:").test(guides) && !breathingIds.includes(id));
+  const missing = ids.filter((id) => !guides.includes('"' + id + '":') && !guides.includes(id + ":") && !breathingIds.includes(id));
   assert.deepEqual(missing, []);
   for (const id of ["activation", "triggers", "rumination"]) {
-    assert.match(guides, new RegExp("\\b" + id + "\\s*:"));
+    assert.ok(guides.includes('"' + id + '":') || guides.includes(id + ":"), id + " has a dedicated guide");
   }
 });
