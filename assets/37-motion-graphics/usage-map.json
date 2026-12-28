@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "assets/37-motion-graphics/manifest.json",
-  "reviewNote": "Each active guided practice has its own mapped supplied illustration or a purpose-built SVG stage guide. Seven supplied assets remain explicitly unassigned because their matching exercise is not in the active library. Candidate similarities are not treated as approved mappings. GIF loops are not used as the timing source; the guided stage index is the source of truth.",
+  "reviewNote": "Each active guided practice uses a purpose-mapped supplied illustration or a purpose-built SVG stage guide. Six supplied assets remain explicitly unassigned because no dedicated matching exercise exists in the active guided library. Unassigned assets are not referenced by the active practice artwork map. GIF loops are not used as the timing source; the guided stage index is the source of truth.",
   "items": [
     {
       "asset": "01-box-breathing.gif",
@@ -47,7 +47,7 @@
     },
     {
       "asset": "07-coherent-breathing.gif",
-      "exercise": null,
+      "exercise": "Sigh tone",
       "step": null,
       "status": "Integrated unique PNG; stage marker follows guided step",
       "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
@@ -201,7 +201,7 @@
     },
     {
       "asset": "29-mindful-movement.gif",
-      "exercise": null,
+      "exercise": "Ego unhook",
       "step": null,
       "status": "Integrated unique PNG; stage marker follows guided step",
       "note": "Unique supplied illustration is shown for this practice; motion is restrained and stops with the practice."
