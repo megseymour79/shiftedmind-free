@@ -45,3 +45,14 @@ test("every active practice PNG has a matching integrated entry in the 37-asset 
     assert.ok(registered.has(png), png + " must have an integrated register entry");
   }
 });
+
+
+test("the GUIDES object has no duplicate practice keys that silently overwrite earlier artwork", async () => {
+  const motion = readFileSync(new URL("../sky/motion.js", import.meta.url), "utf8");
+  const guideStart = motion.indexOf("const GUIDES = {");
+  const guideEnd = motion.indexOf("\\n};", guideStart);
+  assert.ok(guideStart >= 0 && guideEnd > guideStart, "guide map exists");
+  const guideSource = motion.slice(guideStart, guideEnd);
+  const keys = [...guideSource.matchAll(/^\\s{2}["']?([a-z0-9-]+)["']?\\s*:\\s*\\{/gm)].map((match) => match[1]);
+  assert.equal(keys.length, new Set(keys).size, "each practice has exactly one guide definition");
+});
