@@ -54,7 +54,7 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
 
 
 test("every Calm Studio practice renders vector stage artwork rather than a raster poster", () => {
-  assert.match(motion, /skyMarkup\\(id, stages\\)/);
+  assert.ok(motion.includes("skyMarkup(id, stages)"));
   assert.doesNotMatch(motion, /pv-art-image|data-practice-art|PRACTICE_ART/);
 });
 
