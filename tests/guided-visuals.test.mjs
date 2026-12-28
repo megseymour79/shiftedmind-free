@@ -52,7 +52,6 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
   assert.match(motionlib, /drawBreathChamber\(ctx, w, h, s\)/);
 });
 
-
 test("every Calm Studio practice renders vector stage artwork rather than a raster poster", () => {
   assert.ok(motion.includes("skyMarkup(id, stages)"));
   assert.doesNotMatch(motion, /pv-art-image|data-practice-art|PRACTICE_ART/);
@@ -66,8 +65,9 @@ test("all 34 Calm Studio exercises have a dedicated stage guide or mapped breath
   const guideEnd = motion.indexOf("function guideFor", guideStart);
   const guides = motion.slice(guideStart, guideEnd);
   const breathingIds = ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"];
-  const missing = ids.filter((id) =>
-    !guides.includes('"' + id + '":') && !breathingIds.includes(id)
-  );
+  const missing = ids.filter((id) => !new RegExp("\\b" + id + "\\s*:").test(guides) && !breathingIds.includes(id));
   assert.deepEqual(missing, []);
+  for (const id of ["activation", "triggers", "rumination"]) {
+    assert.match(guides, new RegExp("\\b" + id + "\\s*:"));
+  }
 });
