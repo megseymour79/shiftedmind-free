@@ -507,6 +507,18 @@ const GUIDES = {
     ],
   },
 
+
+  "transitions": {
+    name: "Close one moment, arrive in the next",
+    stages: [
+      ["Stop before the next thing", `${RECT(28, 34, 64, 52, "pv-panel", 8)}${T(60, 61, "PAUSE", "pv-word pv-word-sm")}`],
+      ["Feel your feet", feet()],
+      ["Notice what you are carrying", `${L("M20 42 C38 18 82 18 100 42", "pv-line")}${B(60, 42, 7)}${T(60, 84, "last hour", "pv-word pv-word-xs")}`],
+      ["Set it down in one sentence", `${RECT(27, 28, 66, 42, "pv-panel", 8)}${L("M38 42 H82 M38 52 H72", "pv-line")}${T(60, 88, "set down", "pv-word pv-word-xs")}`],
+      ["Choose how you want to arrive", `${L("M20 72 Q60 18 100 72", "pv-line")}${B(60, 38, 7)}${T(60, 92, "arrive", "pv-word pv-word-xs")}`],
+    ],
+  },
+
   activation: {
     name: "Reading your own charge",
     stages: [
