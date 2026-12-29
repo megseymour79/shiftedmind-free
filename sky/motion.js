@@ -104,10 +104,10 @@ const SKY_BG = {
    it only plays while the practice runs. The drawing still sits on top, so the
    step you are on is always the clearest thing in the frame. */
 const FILM = {
-  "body-scan": "rings-figure",
-  "body-signals": "constellation-body",
-  "sensory-grounding": "constellation-body",
-  "five-senses": "constellation-body",
+  "body-scan": "golden-mandala",
+  "body-signals": "blue-ribbons",
+  "sensory-grounding": "blue-ribbons",
+  "five-senses": "blue-ribbons",
   "physiological-sigh": "physiological-sigh",
   "box-breath": "box-breath",
   "extended-exhale": "extended-exhale",
@@ -116,19 +116,19 @@ const FILM = {
   "grounding-breath": "grounding-breath",
   "sigh-tone": "golden-breath-lungs",
   "ninety-second-reset": "blue-ribbons",
-  "inner-safety": "floating-figure",
-  "emotional-acceptance": "floating-figure",
+  "inner-safety": "blue-ribbons",
+  "emotional-acceptance": "blue-ribbons",
   "thought-observation": "golden-mandala",
   "ego-unhook": "golden-mandala",
-  "tension-space": "rings-figure",
+  "tension-space": "golden-mandala",
   activation: "breath-embers",
   /* The rest of the library, matched to the film whose light suits the work.
      Some films carry two practices; there are more practices than films. */
-  "pre-conversation": "floating-figure",
-  "mindful-listening": "constellation-body",
+  "pre-conversation": "blue-ribbons",
+  "mindful-listening": "blue-ribbons",
   transitions: "blue-ribbons",
   "self-compassion": "golden-breath-lungs",
-  "stimulus-response": "rings-figure",
+  "stimulus-response": "golden-mandala",
   triggers: "breath-embers",
   "thought-vs-fact": "golden-mandala",
   rumination: "four-seven-eight",
@@ -136,9 +136,9 @@ const FILM = {
   "return-to-yourself": "physiological-sigh",
   "before-you-respond": "extended-exhale",
   "overthinking-pause": "golden-mandala",
-  "release-the-loop": "rings-figure",
+  "release-the-loop": "golden-mandala",
   "weather-report": "clouds-dreamy",
-  "moment-of-perspective": "constellation-body",
+  "moment-of-perspective": "blue-ribbons",
   "bandwidth-unload": "diaphragmatic",
 };
 
