@@ -2338,6 +2338,19 @@ html[data-motion="reduced"] .pv-has-gv:active .gv-film {
   display: block;
   pointer-events: none;
 }
+/* Breathing practices use their own exercise-specific Canvas2D artwork.
+   The celestial scene remains behind it; the simplified SVG stage is hidden. */
+.pv-has-breath-art .pv-sky-art { opacity: 0; }
+.pv-breath-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html[data-motion="reduced"] .pv-breath-canvas { animation: none; }
 .pv .pv-sky-svg {
   position: absolute;
   inset: 0;
