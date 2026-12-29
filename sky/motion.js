@@ -20,8 +20,7 @@
    studio can switch stages from the same index that drives the step list. */
 
 import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
-import { mountScene } from "./motionlib.js?v=20261212T185707";
-import { skyArt } from "./sky.js?v=20261212T185707";
+import { renderGuideArtwork } from "./guide-art.js?v=20261229Tguidedvisuals";
 import {
   INTERACTIVE,
   interactiveMarkup,
@@ -877,41 +876,13 @@ function guideFor(id) {
 
 export function visualMarkup(id) {
   const guide = guideFor(id);
-  const kind = SKY[id] || "bloom";
-  /* Five practices trade their film for a picture you can touch. */
-  const gv = INTERACTIVE[id];
-  /* One picture per step, painted a little further along than the last, so the
-     card shows the practice moving without a single word inside the frame. The
-     words of each step sit under the card, where they can be read. */
-  const stages = guide.stages
-    .map(([label], i) => {
-      const u = guide.stages.length > 1 ? i / (guide.stages.length - 1) : 0.6;
-      return `<g class="pv-stage" data-at="${i}" data-label="${esc(label)}">${skyArt(kind, u)}</g>`;
-    })
-    .join("");
   const names = guide.stages.map(([label]) => label);
-  /* A filmed picture has no drawn steps, so it gets a ring of ticks at its rim:
-     one tick per instruction, in the same order as the words. The tick that is
-     bright is the step you are on, so the moving window still guides the
-     practice, and its name says the step. */
-  const ticks = guide.stages
-    .map(([label], i) => {
-      const n = guide.stages.length;
-      const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-      const x = (60 + Math.cos(a) * 51).toFixed(1);
-      const y = (60 + Math.sin(a) * 51).toFixed(1);
-      return `<g class="pv-stage" data-at="${i}" data-label="${esc(label)}"><circle class="pv-tick" cx="${x}" cy="${y}" r="2.2"/></g>`;
-    })
-    .join("");
-  /* A thin dark band under the ticks, so they stay visible on the bright part
-     of a film as well as on its night. */
-  const trackBase = FILM[id] && !gv
-    ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
-    : "";
-  const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  const gv = INTERACTIVE[id];
+  const artwork = renderGuideArtwork(id, guide.stages.length, names);
+  return `<button class="pv pv-has-practice-art${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the visual guide">
     <span class="pv-frame">
-      ${skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      <span class="pv-art-layer" aria-hidden="true">${artwork}</span>
+      ${gv ? interactiveMarkup(id) : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -919,7 +890,7 @@ export function visualMarkup(id) {
     <span class="pv-name">${esc(guide.name)}</span>
     ${gv ? interactiveHint(id) : ""}
     <span class="pv-steps" aria-hidden="true">${names.map((_, i) => `<i class="pv-step" data-i="${i}"></i>`).join("")}</span>
-    <span class="pv-note">The light follows this practice: notice, make space, and choose your next step.</span>
+    <span class="pv-note">The visual follows the spoken step. You can keep your attention on the words or the image.</span>
   </button>`;
 }
 
