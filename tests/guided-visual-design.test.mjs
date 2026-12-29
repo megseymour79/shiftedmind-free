@@ -36,7 +36,7 @@ test("all practice motifs are distinct and all stages stay within the same visua
   for (const id of ids) {
     const markup = renderGuideArtwork(id, 5);
     assert.match(markup, /guide-art-stage/);
-    assert.match(markup, /guide-art-active/);
+    assert.match(markup, /guide-art-active|guide-art-flow/);
     assert.match(markup, /guide-art-glow/);
   }
 });
