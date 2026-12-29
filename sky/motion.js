@@ -22,7 +22,7 @@
 import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
 import { mountScene } from "./motionlib.js?v=20261212T185707";
 import { skyArt } from "./sky.js?v=20261212T185707";
-import { mountBreathArt } from "./breath-art.js?v=20261229Tbreathcanvas";
+import { mountBreathArt } from "./breath-art.js?v=20261229Tpracticeart";
 import {
   INTERACTIVE,
   interactiveMarkup,
