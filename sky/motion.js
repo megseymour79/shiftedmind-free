@@ -22,6 +22,7 @@
 import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
 import { mountScene } from "./motionlib.js?v=20261212T185707";
 import { skyArt } from "./sky.js?v=20261212T185707";
+import { mountBreathArt } from "./breath-art.js?v=20261229Tpracticeart6";
 import {
   INTERACTIVE,
   interactiveMarkup,
@@ -104,10 +105,10 @@ const SKY_BG = {
    it only plays while the practice runs. The drawing still sits on top, so the
    step you are on is always the clearest thing in the frame. */
 const FILM = {
-  "body-scan": "rings-figure",
-  "body-signals": "constellation-body",
-  "sensory-grounding": "constellation-body",
-  "five-senses": "constellation-body",
+  "body-scan": "golden-mandala",
+  "body-signals": "blue-ribbons",
+  "sensory-grounding": "blue-ribbons",
+  "five-senses": "blue-ribbons",
   "physiological-sigh": "physiological-sigh",
   "box-breath": "box-breath",
   "extended-exhale": "extended-exhale",
@@ -116,19 +117,19 @@ const FILM = {
   "grounding-breath": "grounding-breath",
   "sigh-tone": "golden-breath-lungs",
   "ninety-second-reset": "blue-ribbons",
-  "inner-safety": "floating-figure",
-  "emotional-acceptance": "floating-figure",
+  "inner-safety": "blue-ribbons",
+  "emotional-acceptance": "blue-ribbons",
   "thought-observation": "golden-mandala",
   "ego-unhook": "golden-mandala",
-  "tension-space": "rings-figure",
+  "tension-space": "golden-mandala",
   activation: "breath-embers",
   /* The rest of the library, matched to the film whose light suits the work.
      Some films carry two practices; there are more practices than films. */
-  "pre-conversation": "floating-figure",
-  "mindful-listening": "constellation-body",
+  "pre-conversation": "blue-ribbons",
+  "mindful-listening": "blue-ribbons",
   transitions: "blue-ribbons",
   "self-compassion": "golden-breath-lungs",
-  "stimulus-response": "rings-figure",
+  "stimulus-response": "golden-mandala",
   triggers: "breath-embers",
   "thought-vs-fact": "golden-mandala",
   rumination: "four-seven-eight",
@@ -136,9 +137,9 @@ const FILM = {
   "return-to-yourself": "physiological-sigh",
   "before-you-respond": "extended-exhale",
   "overthinking-pause": "golden-mandala",
-  "release-the-loop": "rings-figure",
+  "release-the-loop": "golden-mandala",
   "weather-report": "clouds-dreamy",
-  "moment-of-perspective": "constellation-body",
+  "moment-of-perspective": "blue-ribbons",
   "bandwidth-unload": "diaphragmatic",
 };
 
@@ -804,19 +805,16 @@ const holdArt = (i) =>
     `<circle class="pv-hold${i === 1 ? " pv-hold-on" : ""}" cx="60" cy="58" r="44" vector-effect="non-scaling-stroke"/>`
   );
 
-/* The belly practice: a person with the belly as the shape that moves, and the
-   chest moving only a tenth as far. The outline is the same figure the other
-   body practices are drawn on, so it reads as a body and not as a diagram. */
+/* Diaphragmatic breathing: luminous lung lobes above a curved diaphragm,
+   with the lower abdominal field doing most of the visible motion. The
+   anatomy is symbolic and organ-focused; no human outline is used. */
 const bellyArt = () => `
-  <circle class="pv-faint" cx="60" cy="16" r="8"/>
-  ${L("M52 25 q8 6 16 0", "pv-faint")}
-  ${L("M42 38 q18 -8 36 0", "pv-faint")}
-  ${L("M46 40 L52 70 H68 L74 40", "pv-faint")}
-  ${L("M43 41 L29 72 M77 41 L91 72", "pv-faint")}
-  ${L("M55 70 L52 104 M65 70 L68 104", "pv-faint")}
-  ${L("M47 104 H56 M64 104 H73", "pv-faint")}
-  <ellipse class="pv-chest" cx="60" cy="47" rx="13" ry="7" vector-effect="non-scaling-stroke"/>
-  <ellipse class="pv-belly" cx="60" cy="64" rx="15" ry="11" vector-effect="non-scaling-stroke"/>`;
+  ${L("M60 15 V38", "pv-faint")}
+  ${L("M60 37 C48 37 36 47 34 63 C32 78 40 86 49 82 C57 78 57 60 60 43", "pv-chest")}
+  ${L("M60 37 C72 37 84 47 86 63 C88 78 80 86 71 82 C63 78 63 60 60 43", "pv-chest")}
+  ${L("M25 78 Q60 68 95 78", "pv-faint")}
+  <ellipse class="pv-belly" cx="60" cy="88" rx="25" ry="10" vector-effect="non-scaling-stroke"/>
+  ${L("M34 103 Q60 112 86 103", "pv-faint")}`;
 
 /* A breath against a fixed line: the rings widen on the in-breath and settle
    back to the horizon as it leaves. */
@@ -909,9 +907,13 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  const canvasArt = guide.breath || ["five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective", "pre-conversation", "stimulus-response", "triggers", "activation", "before-you-respond", "transitions", "inner-safety", "bandwidth-unload", "tension-space", "ego-unhook", "return-to-yourself", "after-difficult", "body-signals", "ninety-second-reset", "overthinking-pause", "sigh-tone"].includes(id);
+  const breathCanvas = canvasArt
+    ? `<canvas class="pv-breath-canvas" data-pv-breath-art="${esc(id)}" width="540" height="540" aria-hidden="true"></canvas>`
+    : "";
+  return `<button class="pv${canvasArt ? " pv-has-breath-art" : ""}${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      ${skyMarkup(id, stages)}${breathCanvas}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -928,6 +930,7 @@ export function visualMarkup(id) {
    kept at a time: opening another card takes the first one down instead of
    leaving it drawing into a canvas nobody can see. */
 let sky = null;
+let breathPainter = null;
 
 export function mountGuide(orb) {
   /* A filmed card has no drawn sky, so it is started before the sky check:
@@ -936,6 +939,8 @@ export function mountGuide(orb) {
   if (film) keepFilmAlive(film);
   /* A card with a touchable picture starts its canvas instead of a scene. */
   if (orb && orb.querySelector("canvas[data-gv]")) mountInteractive(orb);
+  if (breathPainter) { breathPainter.destroy(); breathPainter = null; }
+  if (orb && orb.querySelector("canvas[data-pv-breath-art]")) breathPainter = mountBreathArt(orb);
   const host = orb && orb.querySelector("[data-pv-sky]");
   if (sky) {
     sky.destroy();
@@ -951,6 +956,7 @@ export function mountGuide(orb) {
    lungs swells the wave or the rings behind them. */
 /* Closing or redrawing a card takes its moving picture down with it. */
 export function releaseGuide() {
+  if (breathPainter) { breathPainter.destroy(); breathPainter = null; }
   if (sky) {
     sky.destroy();
     sky = null;
@@ -968,8 +974,13 @@ export function releaseGuide() {
 }
 
 export function setGuideLevel(orb, fill) {
-  if (!sky || !orb || !orb.contains(sky.el)) return;
-  sky.setLevel(fill);
+  if (!orb) return;
+  const breathCanvas = orb.querySelector("canvas[data-pv-breath-art]");
+  if (breathCanvas && breathPainter) {
+    breathCanvas.style.setProperty("--pv-fill", String(fill));
+    breathPainter.update();
+  }
+  if (sky && orb.contains(sky.el)) sky.setLevel(fill);
 }
 
 /* The studio calls this whenever the practice's own clock moves to a new step,
@@ -1086,6 +1097,7 @@ if (typeof document !== "undefined") {
   new MutationObserver(() => {
     if (document.documentElement.dataset.motion === "reduced") filmsOnPage().forEach((v) => v.pause());
     else filmsOnPage().forEach(playFilm);
+    if (breathPainter) breathPainter.update();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
 }
 
@@ -1097,6 +1109,7 @@ export function markStage(orb, index) {
   const i = index == null ? null : Math.max(-1, Math.min(n - 1, index));
   if (i == null) return;
   orb.setAttribute("data-stage", i < 0 ? "idle" : String(i));
+  if (breathPainter && orb.querySelector("canvas[data-pv-breath-art]")) breathPainter.update();
   if (orb.classList.contains("pv-has-practice-art")) orb.setAttribute("data-art-stage", String(i));
   stages.forEach((el, k) => {
     el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next");
