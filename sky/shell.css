@@ -6406,6 +6406,7 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
   overflow: hidden;
 }
 .pv-frame::after { content: none; animation: none; }
+.pv:focus-visible { border-radius: 1.35rem; }
 .pv-art-layer {
   position: absolute;
   inset: 0;
