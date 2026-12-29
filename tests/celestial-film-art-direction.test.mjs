@@ -24,6 +24,9 @@ test("Five Senses uses a celestial focal light instead of a meditating figure", 
   const page = readFileSync(new URL("../exercises/original/five-senses.html", import.meta.url), "utf8");
   assert.match(page, /function centralLight\(/);
   assert.doesNotMatch(page, /function silhouette\(/);
+  const published = readFileSync(new URL("../public/exercises/original/five-senses.html", import.meta.url), "utf8");
+  assert.match(published, /function centralLight\(/);
+  assert.doesNotMatch(published, /function silhouette\(/);
 });
 
 test("Through a Friend's Eyes uses connected light forms instead of human figures", () => {
