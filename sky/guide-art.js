@@ -233,7 +233,7 @@ function art(id, step, total) {
         ${P("M96 278 H384", "guide-art-active")}`;
     case "bandwidth-unload":
       return `${[0,1,2,3].map(k=>{const y=96+k*46;const h=Math.max(10,34-k*6-t*20);return R(136+k*10,y,208-k*20,h,10,k===step%4?"guide-art-active":"guide-art-outline");}).join("")}
-        ${P("M240 82 V292", "guide-art-faint")}${P("M224 274 L240 292 L256 274","guide-art-gold")}`;
+        ${P("M240 82 V292", "guide-art-faint")}${P("M224 274 L240 292 L256 274","guide-art-gold")}${G(240,180,34)}`;
     case "tension-space":
       return `${E(240,180,42 + t*92,26 + t*24,"guide-art-soft guide-art-teal")}
         ${P(`M100 180 Q160 ${180 - 18*(1-t)} 240 180 T380 180`, "guide-art-active")}
