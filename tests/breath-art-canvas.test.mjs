@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { mountBreathArt } from "../sky/breath-art.js";
 
 const motion = await readFile(new URL("../sky/motion.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
@@ -17,6 +18,7 @@ test("all six breathing practices mount dedicated canvas artwork over the celest
 
 test("breathing canvas artwork respects reduced motion and the existing practice clock", () => {
   const art = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8").catch(() => "");
+  assert.equal(typeof mountBreathArt, "function");
   assert.match(art, /prefers-reduced-motion/);
   assert.match(art, /data-stage/);
   assert.match(art, /--pv-fill/);
