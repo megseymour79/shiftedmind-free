@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Five senses</title>
-<meta name="claude:search" content="Interactive 5-4-3-2-1 grounding exercise. A meditating figure sits inside five colored petals for sight, touch, hearing, smell and taste. Tap through each sense at your own pace while its icon animates and a constellation of light connects them. Soft night ambience and sound cues. From ShiftedMind.">
+<meta name="claude:search" content="Interactive 5-4-3-2-1 grounding exercise. A luminous celestial star sits inside five colored petals for sight, touch, hearing, smell and taste. Tap through each sense at your own pace while its icon animates and a constellation of light connects them. Soft night ambience and sound cues. From ShiftedMind.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
-/* Layout: five petals around a meditating figure fill the upper canvas; sense label, prompt, tally dots and controls sit low. */
+/* Layout: five luminous petals around a central star fill the upper canvas; sense label, prompt, tally dots and controls sit low. */
 :root{
   color-scheme:dark;
   --night:#06081c;
@@ -180,16 +180,34 @@ function senseFx(i,state){
   }
   ctx.restore();
 }
-function silhouette(a){
-  const gl=ctx.createRadialGradient(0,0,0,0,0,0.5+0.35*a);
-  gl.addColorStop(0,`rgba(255,200,90,${0.25+0.5*a})`);gl.addColorStop(1,'rgba(255,170,60,0)');
-  ctx.fillStyle=gl;ctx.fillRect(-1,-1,2,2);
-  ctx.save();ctx.translate(0,0.02);
-  ctx.fillStyle='#2a1708';ctx.strokeStyle=`rgba(255,205,110,${0.5+0.4*a})`;ctx.lineWidth=1.4/S;
-  ctx.shadowColor='rgba(255,190,80,.8)';ctx.shadowBlur=(8+14*a)*dpr;
-  ctx.beginPath();ctx.arc(0,-0.12,0.065,0,6.283);ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-0.1,-0.03);ctx.quadraticCurveTo(-0.14,0.08,-0.11,0.12);ctx.lineTo(0.11,0.12);ctx.quadraticCurveTo(0.14,0.08,0.1,-0.03);ctx.quadraticCurveTo(0,-0.07,-0.1,-0.03);ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.ellipse(0,0.15,0.17,0.05,0,0,6.283);ctx.fill();ctx.stroke();
+function centralLight(a){
+  const glow=ctx.createRadialGradient(0,0,0,0,0,0.62);
+  glow.addColorStop(0,`rgba(255,224,145,${0.28+0.42*a})`);
+  glow.addColorStop(0.42,`rgba(130,115,255,${0.12+0.12*a})`);
+  glow.addColorStop(1,'rgba(90,100,255,0)');
+  ctx.fillStyle=glow;ctx.fillRect(-0.7,-0.7,1.4,1.4);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<5;i++){
+    ctx.save();ctx.rotate(i*Math.PI*2/5-time*0.035);
+    const g=ctx.createLinearGradient(0,-0.42,0,0.02);
+    g.addColorStop(0,`rgba(160,175,255,${0.2+0.2*a})`);
+    g.addColorStop(1,`rgba(255,220,145,${0.48+0.32*a})`);
+    ctx.fillStyle=g;ctx.strokeStyle=`rgba(255,225,165,${0.45+0.35*a})`;
+    ctx.lineWidth=1.1/S;ctx.shadowColor='rgba(255,205,120,.8)';ctx.shadowBlur=(8+10*a)*dpr;
+    ctx.beginPath();ctx.ellipse(0,-0.2,0.105,0.25,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  ctx.shadowBlur=0;
+  const core=ctx.createRadialGradient(0,0,0,0,0,0.14);
+  core.addColorStop(0,'rgba(255,255,245,1)');
+  core.addColorStop(0.35,`rgba(255,220,145,${0.9*a+0.1})`);
+  core.addColorStop(1,'rgba(255,190,90,0)');
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,0.14,0,6.283);ctx.fill();
+  for(let i=0;i<8;i++){
+    const ang=i*Math.PI/4+time*0.08,rr=0.32+0.025*Math.sin(time+i);
+    ctx.fillStyle=`rgba(255,232,180,${0.35+0.3*a})`;
+    ctx.beginPath();ctx.arc(Math.cos(ang)*rr,Math.sin(ang)*rr,1.3/S,0,6.283);ctx.fill();
+  }
   ctx.restore();
 }
 function constellation(){
@@ -217,7 +235,7 @@ function draw(){
   const states=SENSES.map((_,i)=>i===step?'active':done[i]?'done':'dormant');
   for(let i=0;i<5;i++)petal(i,states[i],pulse);
   const dc=done.filter(Boolean).length;
-  silhouette(dc/5);
+  centralLight(dc/5);
   if(step===5){ctx.save();ctx.rotate(time*0.1);ctx.strokeStyle='rgba(244,201,93,.35)';ctx.lineWidth=1/S;ctx.setLineDash([0.02,0.05]);ctx.beginPath();ctx.arc(0,0,0.34,0,6.283);ctx.stroke();ctx.restore()}
   constellation();
   for(let i=0;i<5;i++){icon(i,states[i]);senseFx(i,states[i])}
