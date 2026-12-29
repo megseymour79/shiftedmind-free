@@ -18,7 +18,7 @@ test("guided exercise visuals have a distinct purposeful mode for every interact
 
 test("guided visuals explain the light effect without making unsupported motion-state claims", () => {
   assert.doesNotMatch(motion, /Motion is off in Settings/);
-  assert.match(motion, /The light follows this practice/);
+  assert.match(motion, /The visual follows the spoken step/);
 });
 
 test("interactive visual hints explain that touch is optional and does not control progress", () => {
@@ -53,7 +53,9 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
 });
 
 test("every Calm Studio practice renders vector stage artwork rather than a raster poster", () => {
-  assert.ok(motion.includes("skyMarkup(id, stages)"));
+  assert.ok(motion.includes("renderGuideArtwork(id, guide.stages.length, names)"));
+  assert.ok(motion.includes("pv-art-layer"));
+  assert.doesNotMatch(motion, /data-pv-sky|<video/);
   assert.doesNotMatch(motion, /pv-art-image|data-practice-art|PRACTICE_ART/);
 });
 
