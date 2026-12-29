@@ -206,6 +206,87 @@ function drawGround(ctx, stage, fill, time) {
   }
 }
 
+
+function drawSenses(ctx, stage, fill, time) {
+  const points = [[270,104],[420,220],[365,408],[175,408],[120,220]];
+  const names = ["SEE","TOUCH","HEAR","SMELL","TASTE"];
+  const active = stage < 5 ? stage : 4;
+  halo(ctx,270,270,190,"rgba(112,142,255,ALPHA)",0.2);
+  points.forEach(([x,y],i)=>{
+    const on=i===active;
+    if(i===active || i<stage) line(ctx,[[270,270],[x,y]],on?"#ffe0a0":"rgba(170,190,255,.35)",on?3:1.5,.85);
+    halo(ctx,x,y,on?52:24,on?"rgba(255,211,135,ALPHA)":"rgba(133,158,255,ALPHA)",on?.82:.35);
+    ctx.fillStyle=on?"#fff0c9":"rgba(196,210,255,.72)";
+    ctx.beginPath();ctx.arc(x,y,on?7:4,0,TAU);ctx.fill();
+  });
+  halo(ctx,270,270,64,"rgba(255,213,144,ALPHA)",.48);
+  ctx.fillStyle="#fff0cf";ctx.beginPath();ctx.arc(270,270,5,0,TAU);ctx.fill();
+  const a=time*.18;
+  halo(ctx,270+Math.cos(a)*116,270+Math.sin(a)*116,18,"rgba(255,221,164,ALPHA)",.7);
+}
+function drawThought(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(115,145,255,ALPHA)",.18);
+  const x=stage<2?mix(115,270,fill):stage===2?mix(270,430,fill):mix(430,270,fill);
+  const y=stage<2?mix(290,190,fill):stage===2?mix(190,290,fill):mix(290,360,fill);
+  for(let i=0;i<4;i++){
+    const r=70+i*34;
+    arc(ctx,270,270,r,-1.2+i*.22,1.2+i*.22,"rgba(166,184,255,.28)",2,.7);
+  }
+  halo(ctx,x,y,70,"rgba(255,210,140,ALPHA)",.58);
+  ctx.strokeStyle="rgba(255,225,174,.9)";ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.arc(x,y,18+Math.sin(time)*2,0,TAU);ctx.stroke();
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
+  if(stage>=3) line(ctx,[[270,270],[270,350]],"#aabaff",3,.65);
+}
+function drawAcceptance(ctx, stage, fill, time) {
+  halo(ctx,270,275,205,"rgba(139,145,255,ALPHA)",.2);
+  ctx.save();ctx.shadowColor="#e9b7ff";ctx.shadowBlur=24;
+  ctx.strokeStyle="rgba(224,205,255,.8)";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(120,210);ctx.quadraticCurveTo(130,390,270,410);ctx.quadraticCurveTo(410,390,420,210);ctx.stroke();ctx.restore();
+  for(let k=0;k<4;k++){
+    const pts=[];
+    for(let i=0;i<=36;i++){const p=i/36;pts.push([125+p*290,300+Math.sin(p*TAU*1.5+time*.4+k*.55)*(12+fill*22)+(k-1.5)*17]);}
+    line(ctx,pts,k%2?"#b6baff":"#ffd49a",k===1?3.5:2,.25+(stage===3?.45:.2));
+  }
+  halo(ctx,270,280,54,"rgba(255,209,146,ALPHA)",.3+fill*.2);
+  ctx.fillStyle="#fff0d2";ctx.beginPath();ctx.arc(270,280,5,0,TAU);ctx.fill();
+}
+function drawListening(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(108,151,255,ALPHA)",.2);
+  for(let i=0;i<7;i++){
+    const r=34+i*25;
+    const start=-Math.PI/2+(i%2)*.2;
+    arc(ctx,270,270,r,start,start+Math.PI*(.55+fill*.8),"#aebeff",i===stage?5:2,i===stage?.9:.26);
+  }
+  const wavePts=[];
+  for(let i=0;i<=48;i++){const x=64+i*8.6,p=i/48;wavePts.push([x,270+Math.sin(p*TAU*3+time*.4)*((stage===1?34:18)+fill*10)]);}
+  line(ctx,wavePts,"#ffdaa0",stage===1?4:2,.72);
+  halo(ctx,270,270,35,"rgba(255,216,151,ALPHA)",.55);
+}
+function drawCompassion(ctx, stage, fill, time) {
+  const left=[170,270],right=[370,270];
+  halo(ctx,left[0],left[1],90,"rgba(140,163,255,ALPHA)",.42);
+  halo(ctx,right[0],right[1],90,"rgba(255,203,137,ALPHA)",.48);
+  arc(ctx,270,270,108,Math.PI*.18,Math.PI*.82,"#b5bfff",3,.55);
+  arc(ctx,270,270,108,-Math.PI*.82,-Math.PI*.18,"#ffd99e",3,.55);
+  const t=stage<2?fill:stage<4?1-fill*.25:fill;
+  const bx=mix(left[0],right[0],t);
+  const by=270-Math.sin(t*Math.PI)*58;
+  line(ctx,[left,[bx,by],right],"#ffe1a6",stage===3?5:2,.8);
+  halo(ctx,bx,by,stage===3?60:34,"rgba(255,220,157,ALPHA)",.72);
+  ctx.fillStyle="#fff1d3";ctx.beginPath();ctx.arc(bx,by,6,0,TAU);ctx.fill();
+}
+function drawRelease(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(124,144,255,ALPHA)",.2);
+  const turns=mix(3.8,.35,stage>=4?fill:stage/5);
+  const pts=[];
+  for(let i=0;i<=220;i++){const p=i/220,a=p*turns*TAU+time*.05,r=12+p*(stage>=4?185:132);pts.push([270+Math.cos(a)*r,270+Math.sin(a)*r]);}
+  line(ctx,pts,"#c0c4ff",4,.8);
+  const [x,y]=pts[pts.length-1];
+  halo(ctx,x,y,48,"rgba(255,211,145,ALPHA)",.8);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
+}
+
 function paint(ctx, id, stage, fill, time, reduced) {
   ctx.clearRect(0, 0, 540, 540);
   stars(ctx, time, reduced);
@@ -216,6 +297,12 @@ function paint(ctx, id, stage, fill, time, reduced) {
     "four-seven-eight": draw478,
     diaphragmatic: drawDiaphragm,
     "grounding-breath": drawGround,
+    "five-senses": drawSenses,
+    "thought-observation": drawThought,
+    "emotional-acceptance": drawAcceptance,
+    "mindful-listening": drawListening,
+    "self-compassion": drawCompassion,
+    "release-the-loop": drawRelease,
   }[id];
   if (!art) return;
   if (id === "physiological-sigh") art(ctx, stage, fill, time, true);
