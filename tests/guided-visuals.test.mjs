@@ -52,8 +52,10 @@ test("Release and Shift use full, purpose-built animated compositions", () => {
   assert.match(motionlib, /drawBreathChamber\(ctx, w, h, s\)/);
 });
 
-test("every Calm Studio practice renders vector stage artwork rather than a raster poster", () => {
+test("Calm Studio uses dedicated canvas artwork for breathing and stage artwork for other practices", () => {
   assert.ok(motion.includes("skyMarkup(id, stages)"));
+  assert.match(motion, /data-pv-breath-art/);
+  assert.match(motion, /mountBreathArt/);
   assert.doesNotMatch(motion, /pv-art-image|data-practice-art|PRACTICE_ART/);
 });
 
