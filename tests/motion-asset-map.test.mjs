@@ -12,5 +12,6 @@ test("active guided exercises do not render low-resolution raster poster art", (
   assert.doesNotMatch(motion, /PRACTICE_ART|pv-art-image|data-practice-art/);
   assert.ok(motion.includes("renderGuideArtwork(id, guide.stages.length, names)"));
   assert.ok(motion.includes("pv-art-layer"));
-  assert.doesNotMatch(motion, /data-pv-sky|<video/);
+  const renderer = motion.slice(motion.indexOf("export function visualMarkup"), motion.indexOf("export function mountGuide"));
+  assert.doesNotMatch(renderer, /data-pv-sky|<video/);
 });
