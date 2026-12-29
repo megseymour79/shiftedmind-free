@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.sm-return{position:relative;z-index:5;display:inline-flex;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:8px 13px;border:1px solid rgba(214,214,244,.28);border-radius:999px;background:rgba(255,255,255,.07);color:#e8e8fb;text-decoration:none;font:400 .78rem/1.3 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}.sm-return:focus-visible{outline:2px solid #f4c95d;outline-offset:3px}</style></head><body>
 <title>Through a friend's eyes</title>
-<meta name="claude:search" content="Self-compassion perspective exercise. Write what you are hard on yourself about, watch the words travel as a glowing orb to a friend figure, write what you would tell them, then watch the words return to you as the two figures merge into one glowing figure while you breathe with a pulsing heart light. Animated silhouettes, rising chords, optional voice guide.">
+<meta name="claude:search" content="Self-compassion perspective exercise. Write what you are hard on yourself about, watch the words travel as a glowing orb to a second light, write what you would tell them, then watch the words return to you as the two lights draw together into one glowing center while you breathe with a pulsing heart light. Animated silhouettes, rising chords, optional voice guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -277,12 +277,31 @@ go.addEventListener('click',()=>{
 ui();
 
 function launch(dir,text,col,done){trav={dir,text,col,t:0,done};trail=[]}
-function fig(ctx,x,y,s,col,glow){
+function orb(ctx,x,y,s,col,glow){
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);
-  const g=ctx.createRadialGradient(0,-10,0,0,-10,120);g.addColorStop(0,rgba(col,.12+.3*Math.min(1,glow)));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.fillRect(-140,-140,280,280);
-  ctx.fillStyle='rgba(12,10,36,.9)';ctx.strokeStyle=rgba(col,.95);ctx.lineWidth=2;ctx.shadowColor=rgba(col,.9);ctx.shadowBlur=(8+16*Math.min(1.5,glow))*SM.dpr/s;
-  ctx.beginPath();ctx.arc(0,-34,21,0,6.283);ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.moveTo(-46,52);ctx.quadraticCurveTo(-48,0,-16,-6);ctx.quadraticCurveTo(0,0,16,-6);ctx.quadraticCurveTo(48,0,46,52);ctx.closePath();ctx.fill();ctx.stroke();
+  const intensity=Math.min(1.5,glow);
+  const halo=ctx.createRadialGradient(0,0,2,0,0,118);
+  halo.addColorStop(0,rgba(col,.22+.22*intensity));
+  halo.addColorStop(.42,rgba(col,.09+.08*intensity));
+  halo.addColorStop(1,rgba(col,0));
+  ctx.fillStyle=halo;ctx.fillRect(-130,-130,260,260);
+  ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<3;i++){
+    const radius=34+i*13+Math.sin(time*1.2+i)*2;
+    ctx.strokeStyle=rgba(col,(.38-i*.08)*Math.min(1,intensity));
+    ctx.lineWidth=1.2-i*.18;ctx.beginPath();ctx.ellipse(0,0,radius,radius*(.76+i*.04),time*.05+i*.35,0,6.283);ctx.stroke();
+  }
+  const core=ctx.createRadialGradient(-8,-10,2,0,0,34);
+  core.addColorStop(0,'rgba(255,255,255,.98)');
+  core.addColorStop(.22,rgba(col,.95));
+  core.addColorStop(.68,rgba(col,.42));
+  core.addColorStop(1,rgba(col,0));
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,34,0,6.283);ctx.fill();
+  ctx.fillStyle='rgba(255,244,210,.9)';
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+time*.18,r=48+4*Math.sin(time+i);
+    ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,1.4,0,6.283);ctx.fill();
+  }
   ctx.restore();
 }
 
@@ -306,9 +325,9 @@ SM.run((ctx,dt,time)=>{
   ripples=ripples.filter(t=>time-t<3);
   for(const t of ripples){const p=(time-t)/3;ctx.strokeStyle=rgba(FRIEND,(1-p)*.5);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,y,40*s+p*110*s,0,6.283);ctx.stroke()}
 
-  // figures
-  fig(ctx,ax,y,s,mix(YOU,GOLD,m),yg);
-  fig(ctx,bx,y,s,mix(FRIEND,GOLD,m),fg);
+  // Two luminous points of care move toward one shared center.
+  orb(ctx,ax,y,s,mix(YOU,GOLD,m),yg);
+  orb(ctx,bx,y,s,mix(FRIEND,GOLD,m),fg);
   const labA=phase>=4?'':'You',labB=phase>=4?'':'Friend';
   ctx.font='400 10px Jost,sans-serif';try{ctx.letterSpacing='3px'}catch(e){}ctx.textAlign='center';ctx.fillStyle='rgba(214,214,244,.6)';
   ctx.fillText(labA.toUpperCase(),ax,y+52*s+18);ctx.fillText(labB.toUpperCase(),bx,y+52*s+18);try{ctx.letterSpacing='0px'}catch(e){}
