@@ -15,6 +15,8 @@ const R = (x, y, w, h, rx = 14, cls = "guide-art-panel") => `<rect class="${cls}
 const G = (x, y, r = 52) => C(x, y, r, "guide-art-glow");
 const L = (x1, y1, x2, y2, cls = "guide-art-line") => P(`M${x1} ${y1} L${x2} ${y2}`, cls);
 
+const BREATH_IDS = new Set(["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]);
+
 const STARS = [
   [54, 54, 1.8], [411, 72, 1.4], [92, 290, 1.2], [378, 300, 1.6],
   [245, 35, 1.1], [326, 326, 1.1], [142, 116, 1.1],
@@ -257,7 +259,7 @@ export function renderGuideArtwork(id, stageCount = 5, labels = []) {
   const count = Math.max(1, Math.min(12, Number(stageCount) || 1));
   const stages = Array.from({ length: count }, (_, index) => {
     const label = labels[index] || `Step ${index + 1}`;
-    return `<g class="guide-art-stage" data-at="${index}" data-label="${esc(label)}" data-state="${index === 0 ? "now" : "next"}">${art(id, index, count)}</g>`;
+    return `<g class="guide-art-stage" data-at="${index}" data-label="${esc(label)}" data-state="${index === 0 ? "now" : "next"}"><g class="${BREATH_IDS.has(id) ? "guide-art-breath" : "guide-art-practice"}">${art(id, index, count)}</g></g>`;
   }).join("");
   const stars = STARS.map(([x,y,r]) => C(x,y,r,"guide-art-star")).join("");
   return `<svg class="guide-artwork" data-guide-id="${esc(id)}" data-motif="${esc(motif || "quiet-path")}" viewBox="0 0 480 360" role="img" aria-label="Abstract visual guide for this practice" focusable="false">
