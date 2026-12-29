@@ -287,6 +287,86 @@ function drawRelease(ctx, stage, fill, time) {
   ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
 }
 
+
+function drawBodyScan(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(111,150,255,ALPHA)",.18);
+  const ys=[92,145,198,250,302,354,407,460], labels=["head","jaw","shoulders","chest","belly","hips","legs","feet"];
+  line(ctx,ys.map(y=>[270,y]),"rgba(172,190,255,.34)",3,.8);
+  ys.forEach((y,i)=>{
+    const on=i===Math.min(stage,7);
+    if(on){halo(ctx,270,y,56,"rgba(255,211,143,ALPHA)",.82);arc(ctx,270,y,24,0,TAU,"#ffe2a9",3,.9);}
+    else halo(ctx,270,y,12,"rgba(139,163,255,ALPHA)",.28);
+    ctx.fillStyle=on?"#fff0d1":"rgba(195,208,255,.58)";
+    ctx.beginPath();ctx.arc(270,y,on?6:3,0,TAU);ctx.fill();
+    if(on) line(ctx,[[310,y],[350,y]],"#ffd99e",2,.8);
+  });
+  const sweep=ys[Math.min(stage,7)];
+  halo(ctx,270,sweep,82,"rgba(255,218,160,ALPHA)",.2+fill*.25);
+}
+function drawSensoryGround(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(116,145,255,ALPHA)",.2);
+  const n=5-stage%5;
+  for(let i=0;i<5;i++){
+    const x=105+i*82,y=270+(i%2?40:-40),on=i<Math.max(1,n);
+    const r=on?17+fill*8:7;
+    halo(ctx,x,y,r*3,on?"rgba(255,210,140,ALPHA)":"rgba(135,160,255,ALPHA)",on?.72:.22);
+    arc(ctx,x,y,r,0,TAU,on?"#ffe0a0":"rgba(168,187,255,.4)",2.5,.8);
+    if(on) ctx.fillStyle="#fff0d0",ctx.beginPath(),ctx.arc(x,y,4,0,TAU),ctx.fill();
+  }
+  line(ctx,[[105,370],[187,340],[269,370],[351,340],[433,370]],"#aebdff",2,.45);
+  halo(ctx,270,270,36,"rgba(255,222,164,ALPHA)",.25);
+}
+function drawThoughtFact(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(120,145,255,ALPHA)",.18);
+  const left=[160,250],right=[380,250];
+  [left,right].forEach(([x,y],i)=>{
+    arc(ctx,x,y,76,0,TAU,i===0?"#c0baff":"#ffd69a",3,.75);
+    arc(ctx,x,y,54,0,TAU,"rgba(190,204,255,.3)",1.5,.8);
+    halo(ctx,x,y,stage===i+1?62:36,i===0?"rgba(159,152,255,ALPHA)":"rgba(255,211,143,ALPHA)",stage===i+1?.7:.35);
+  });
+  if(stage===0||stage===1) line(ctx,[[160,250],[380,250]],"#ffe0a2",2,.6);
+  const split=stage>=2;
+  for(let i=0;i<5;i++){
+    const y=194+i*28;
+    line(ctx,[[115,y],[stage===1?315:215,y]],split?"rgba(163,185,255,.22)":"rgba(255,220,164,.36)",2,.6);
+    line(ctx,[[325,y],[425,y]],split?"#ffd99e":"rgba(163,185,255,.22)",2,split?.8:.3);
+  }
+  halo(ctx,270,250,24,"rgba(255,221,163,ALPHA)",.55);
+}
+function drawRumination(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(111,144,255,ALPHA)",.18);
+  const turns=stage<4?3.4:1.2, pts=[];
+  for(let i=0;i<=240;i++){const p=i/240,a=p*turns*TAU-Math.PI/2,r=stage<4?18+p*115:18+p*185;pts.push([270+Math.cos(a)*r,270+Math.sin(a)*r]);}
+  line(ctx,pts,stage<4?"#b7baff":"#ffd69a",4,.82);
+  const [x,y]=pts[pts.length-1];halo(ctx,x,y,42,"rgba(255,211,143,ALPHA)",.8);
+  ctx.fillStyle="#fff0d1";ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
+  if(stage>=3){line(ctx,[[270,270],[430,95]],"#ffe0a2",3,.72);arc(ctx,430,95,20,0,TAU,"#ffe0a2",2,.8);}
+}
+function drawWeather(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(111,142,255,ALPHA)",.18);
+  for(let k=0;k<6;k++){
+    const pts=[];
+    for(let i=0;i<=50;i++){const p=i/50,x=45+p*450,y=185+k*34+Math.sin(p*TAU*1.4+time*.22+k*.55)*(14+fill*12);pts.push([x,y]);}
+    line(ctx,pts,k%2?"#aebaff":"#ffd49a",k===stage%6?4:2,k===stage%6?.85:.28);
+  }
+  const r=stage===0?68:stage===1?46:stage===2?28:stage===3?80:110;
+  arc(ctx,270,270,r,-Math.PI*.8,Math.PI*.8,"#ffe0a0",3,.7);
+  halo(ctx,270,270,24,"rgba(255,219,159,ALPHA)",.65);
+}
+function drawPerspective(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(115,143,255,ALPHA)",.2);
+  const sizes=stage<2?[270,200,120]:stage===2?[320,230,130]:[360,280,190];
+  sizes.forEach((s,i)=>{
+    const x=270-s/2,y=270-s/2;
+    ctx.save();ctx.translate(270,270);ctx.rotate((i-1)*.035);
+    ctx.strokeStyle=i===2?"rgba(255,216,151,.82)":"rgba(169,188,255,.42)";
+    ctx.lineWidth=i===2?3:2;ctx.strokeRect(-s/2,-s/2,s,s);ctx.restore();
+  });
+  const points=[[130,145],[410,145],[130,395],[410,395]];
+  points.forEach(([x,y],i)=>{halo(ctx,x,y,stage===3?36:18,"rgba(255,212,145,ALPHA)",stage===3?.6:.22);ctx.fillStyle="#ffe4b0";ctx.beginPath();ctx.arc(x,y,stage===3?4:2.5,0,TAU);ctx.fill();});
+  halo(ctx,270,270,stage>=3?64:32,"rgba(255,220,157,ALPHA)",.45);
+}
+
 function paint(ctx, id, stage, fill, time, reduced) {
   ctx.clearRect(0, 0, 540, 540);
   stars(ctx, time, reduced);
@@ -303,6 +383,12 @@ function paint(ctx, id, stage, fill, time, reduced) {
     "mindful-listening": drawListening,
     "self-compassion": drawCompassion,
     "release-the-loop": drawRelease,
+    "body-scan": drawBodyScan,
+    "sensory-grounding": drawSensoryGround,
+    "thought-vs-fact": drawThoughtFact,
+    rumination: drawRumination,
+    "weather-report": drawWeather,
+    "moment-of-perspective": drawPerspective,
   }[id];
   if (!art) return;
   if (id === "physiological-sigh") art(ctx, stage, fill, time, true);
