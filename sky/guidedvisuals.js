@@ -72,7 +72,7 @@ function glowOrb(ctx, x, y, rad, core, mid) {
 
 /* A press shows itself at once: a warm glow under the finger and two rings that
    travel out and fade. Nothing else is painted, so the film stays uncovered. */
-function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate, mode) {
+function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate) {
   ctx.clearRect(0, 0, w, h);
   const R = Math.min(w, h) / 2;
   ctx.globalCompositeOperation = "lighter";
@@ -233,7 +233,7 @@ export function mountInteractive(orb) {
     return Boolean(motionQuery && motionQuery.matches);
   };
 
-  const paintStill = () => paintTouch(ctx, w, h, ripples, ptr, 0, 0, false, orb.querySelector('canvas[data-gv]')?.dataset.gv || 'pattern');
+  const paintStill = () => paintTouch(ctx, w, h, ripples, ptr, 0, 0, false);
   const tick = (now) => {
     raf = 0;
     if (document.hidden || reducedMotion()) {
@@ -242,7 +242,7 @@ export function mountInteractive(orb) {
     }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, true, canvas.dataset.gv || 'pattern');
+    paintTouch(ctx, w, h, ripples, ptr, dt, now / 1000, true);
     raf = requestAnimationFrame(tick);
   };
   const stopFrame = () => {
