@@ -429,6 +429,67 @@ function drawTransition(ctx, stage, fill, time) {
   ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,275,6,0,TAU);ctx.fill();
 }
 
+
+function drawInnerSafety(ctx, stage, fill, time) {
+  halo(ctx,270,270,210,"rgba(105,143,255,ALPHA)",.2);
+  const r=stage<2?130:stage<4?95:155;
+  for(let i=0;i<3;i++){arc(ctx,270,280,r+i*25,Math.PI*1.08,Math.PI*1.92,i===stage%3?"#ffdda0":"rgba(171,190,255,.38)",i===stage%3?4:2,.8);}
+  const g=ctx.createLinearGradient(270,125,270,420);g.addColorStop(0,"rgba(255,215,150,.08)");g.addColorStop(1,"rgba(255,215,150,.38)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(115,390);ctx.quadraticCurveTo(270,70,425,390);ctx.fill();
+  halo(ctx,270,300,stage===5?82:48,"rgba(255,215,151,ALPHA)",.55);
+}
+function drawUnload(ctx, stage, fill, time) {
+  halo(ctx,270,270,195,"rgba(115,146,255,ALPHA)",.2);
+  const count=stage===0?3:stage===1?3:stage===2?2:1;
+  for(let i=0;i<3;i++){
+    const x=170+i*100,y=180+(i%2)*95,active=i<count;
+    const yy=active&&stage>=2?mix(y,390,fill):y;
+    arc(ctx,x,yy,active?28:18,0,TAU,active?"#ffd69a":"rgba(170,190,255,.3)",3,.7);
+    halo(ctx,x,yy,active?54:26,active?"rgba(255,210,140,ALPHA)":"rgba(135,160,255,ALPHA)",active?.65:.2);
+    if(active){ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,yy,5,0,TAU);ctx.fill();}
+  }
+  line(ctx,[[105,420],[435,420]],"rgba(175,193,255,.38)",2,.8);
+}
+function drawTension(ctx, stage, fill, time) {
+  halo(ctx,270,270,195,"rgba(116,145,255,ALPHA)",.2);
+  const gap=stage<2?42:mix(42,190,fill);
+  for(let i=0;i<5;i++){
+    const y=150+i*60;
+    line(ctx,[[270-gap/2,y],[270-gap/2-65,y]],"#aebaff",3,.65);
+    line(ctx,[[270+gap/2,y],[270+gap/2+65,y]],"#ffd79d",3,.65);
+  }
+  arc(ctx,270,270,Math.max(25,gap*.48),0,TAU,"#ffe0a5",3,.7);
+  halo(ctx,270,270,50+fill*40,"rgba(255,215,151,ALPHA)",.5);
+}
+function drawUnhook(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(115,146,255,ALPHA)",.2);
+  const x=stage<2?mix(210,310,fill):mix(310,430,fill),y=250+Math.sin(time*.3)*12;
+  for(let i=0;i<4;i++)arc(ctx,210,250,28+i*22,-1.1,1.1,"rgba(166,185,255,.3)",2,.8);
+  line(ctx,[[110,250],[x-28,y]],"#aebaff",2,.5);
+  halo(ctx,x,y,stage>=2?66:42,"rgba(255,212,145,ALPHA)",.7);
+  arc(ctx,x,y,stage>=3?40:24,0,TAU,"#ffe0a5",3,.8);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
+}
+function drawReturn(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(112,146,255,ALPHA)",.2);
+  const radii=[160,120,80,42];
+  radii.forEach((r,i)=>arc(ctx,270,270,r,0,TAU,i===Math.min(stage,3)?"#ffdda0":"rgba(169,189,255,.3)",i===Math.min(stage,3)?4:2,.8));
+  const a=-Math.PI/2+stage*.7,r=stage>=4?30:120,x=270+Math.cos(a)*r,y=270+Math.sin(a)*r;
+  halo(ctx,x,y,42,"rgba(255,215,151,ALPHA)",.75);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();
+}
+function drawRepair(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(110,144,255,ALPHA)",.2);
+  const left=[135,270],right=[405,270],mid=[270,270];
+  arc(ctx,left[0],left[1],46,0,TAU,"#aebaff",3,.8);
+  arc(ctx,right[0],right[1],46,0,TAU,"#ffd89e",3,.8);
+  const bridge=stage<4?fill:1-fill;
+  const bx=mix(left[0],right[0],bridge),by=270-Math.sin(bridge*Math.PI)*82;
+  line(ctx,[left,mid,[bx,by],right],"#ffe0a4",stage>=5?5:3,.8);
+  halo(ctx,bx,by,stage>=5?56:34,"rgba(255,216,150,ALPHA)",.75);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(bx,by,5,0,TAU);ctx.fill();
+}
+
 function paint(ctx, id, stage, fill, time, reduced) {
   ctx.clearRect(0, 0, 540, 540);
   stars(ctx, time, reduced);
