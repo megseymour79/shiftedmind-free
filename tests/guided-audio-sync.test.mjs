@@ -21,16 +21,9 @@ test("guided step timers wait for narration before beginning or advancing", () =
   assert.match(studio, /stopVoice\(\)/);
 });
 
-test("all six breathing practices use their dedicated supplied artwork and guided stage labels", () => {
-  const expected = [
-    "01-box-breathing.png",
-    "02-physiological-sigh.png",
-    "03-extended-exhalation.png",
-    "04-4-7-8-breathing.png",
-    "05-diaphragmatic-breathing.png",
-    "08-breath-of-calm.png",
-  ];
-  for (const asset of expected) assert.ok(motion.includes(asset), asset + " is mapped");
+test("all six breathing practices use dedicated vector guides and guided stage labels", () => {
+  const expected = ['"physiological-sigh": sighArt', '"box-breath": boxArt', '"extended-exhale": exhaleArt', '"four-seven-eight": holdArt', "diaphragmatic: bellyArt", '"grounding-breath": groundArt'];
+  for (const mapping of expected) assert.ok(motion.includes(mapping), mapping + " is mapped");
   assert.match(motion, /data-breath-phase/);
   assert.match(motion, /data-breath-phase-index/);
   assert.match(studio, /markStage\(orb, breath\.index\)/);

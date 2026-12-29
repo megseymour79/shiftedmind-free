@@ -23,9 +23,9 @@ test("guided timer waits for speech completion before counting down", () => {
   assert.match(studio, /onComplete: \(\) =>/);
 });
 
-test("breathing art is purpose-mapped and stage-labelled", () => {
-  for (const name of ["01-box-breathing.png", "02-physiological-sigh.png", "03-extended-exhalation.png", "04-4-7-8-breathing.png", "05-diaphragmatic-breathing.png", "08-breath-of-calm.png"]) {
-    assert.ok(motion.includes(name), name);
+test("breathing art is purpose-mapped vector artwork and stage-labelled", () => {
+  for (const mapping of ['"physiological-sigh": sighArt', '"box-breath": boxArt', '"extended-exhale": exhaleArt', '"four-seven-eight": holdArt', "diaphragmatic: bellyArt", '"grounding-breath": groundArt']) {
+    assert.ok(motion.includes(mapping), mapping);
   }
   assert.match(motion, /data-breath-phase/);
   assert.match(motion, /data-breath-phase-index/);
