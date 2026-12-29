@@ -277,7 +277,7 @@ go.addEventListener('click',()=>{
 ui();
 
 function launch(dir,text,col,done){trav={dir,text,col,t:0,done};trail=[]}
-function orb(ctx,x,y,s,col,glow){
+function orb(ctx,x,y,s,col,glow,time){
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);
   const intensity=Math.min(1.5,glow);
   const halo=ctx.createRadialGradient(0,0,2,0,0,118);
@@ -326,8 +326,8 @@ SM.run((ctx,dt,time)=>{
   for(const t of ripples){const p=(time-t)/3;ctx.strokeStyle=rgba(FRIEND,(1-p)*.5);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,y,40*s+p*110*s,0,6.283);ctx.stroke()}
 
   // Two luminous points of care move toward one shared center.
-  orb(ctx,ax,y,s,mix(YOU,GOLD,m),yg);
-  orb(ctx,bx,y,s,mix(FRIEND,GOLD,m),fg);
+  orb(ctx,ax,y,s,mix(YOU,GOLD,m),yg,time);
+  orb(ctx,bx,y,s,mix(FRIEND,GOLD,m),fg,time);
   const labA=phase>=4?'':'You',labB=phase>=4?'':'Friend';
   ctx.font='400 10px Jost,sans-serif';try{ctx.letterSpacing='3px'}catch(e){}ctx.textAlign='center';ctx.fillStyle='rgba(214,214,244,.6)';
   ctx.fillText(labA.toUpperCase(),ax,y+52*s+18);ctx.fillText(labB.toUpperCase(),bx,y+52*s+18);try{ctx.letterSpacing='0px'}catch(e){}
