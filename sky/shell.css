@@ -6504,3 +6504,11 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
 }
 html[data-motion="reduced"] .guide-art-stage { transition: none; }
 html[data-motion="reduced"] .pv-frame::after { display: none; }
+
+/* The six breath visuals use the exact fill value from the spoken breath clock. */
+.pv[data-breath-phase-index] .guide-art-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.94 + var(--pv-fill, 0) * 0.12));
+  transition: none;
+}
