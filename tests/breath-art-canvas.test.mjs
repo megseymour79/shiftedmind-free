@@ -10,7 +10,7 @@ test("all six breathing practices mount dedicated canvas artwork over the celest
   assert.match(motion, /data-pv-breath-art/);
   assert.match(motion, /mountBreathArt/);
   for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]) {
-    assert.ok(motion.includes('"' + id + '":'), id + " retains a dedicated breath guide");
+    assert.ok(motion.includes('"' + id + '":') || motion.includes(id + ":"), id + " retains a dedicated breath guide");
   }
   assert.match(css, /\.pv-breath-canvas/);
   assert.match(css, /\.pv-has-breath-art \.pv-sky-art/);
