@@ -367,6 +367,68 @@ function drawPerspective(ctx, stage, fill, time) {
   halo(ctx,270,270,stage>=3?64:32,"rgba(255,220,157,ALPHA)",.45);
 }
 
+
+function drawIntention(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(112,145,255,ALPHA)",.2);
+  const a=-Math.PI/2+stage*.72, r=125+fill*28, x=270+Math.cos(a)*r,y=270+Math.sin(a)*r;
+  for(let i=0;i<8;i++){const q=i*Math.PI/4;arc(ctx,270,270,80+i*16,q,q+.42,"rgba(170,188,255,.35)",2,.8);}
+  line(ctx,[[270,270],[x,y]],"#ffdda0",3,.75);
+  halo(ctx,x,y,52,"rgba(255,211,143,ALPHA)",.8);
+  ctx.fillStyle="#fff1d1";ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();
+}
+function drawPauseGap(ctx, stage, fill, time) {
+  halo(ctx,270,270,180,"rgba(116,143,255,ALPHA)",.2);
+  const gap=stage===0?24:stage===1?60:stage===2?120:stage===3?170:210;
+  const left=270-gap/2,right=270+gap/2;
+  arc(ctx,left,270,34,0,TAU,"#b4bcff",3,.7);
+  arc(ctx,right,270,34,0,TAU,"#ffd99f",3,.7);
+  halo(ctx,left,270,42,"rgba(150,165,255,ALPHA)",.48);
+  halo(ctx,right,270,42,"rgba(255,211,145,ALPHA)",.5);
+  line(ctx,[[left+34,270],[right-34,270]],"#ffe0a2",3,.65);
+  if(stage>=3){halo(ctx,270,270,54,"rgba(255,221,163,ALPHA)",.35);ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(270,270,5,0,TAU);ctx.fill();}
+}
+function drawTrigger(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(111,140,255,ALPHA)",.2);
+  const count=7;
+  for(let i=0;i<count;i++){
+    const a=i/count*TAU-Math.PI/2,x=270+Math.cos(a)*150,y=270+Math.sin(a)*150,on=i===stage%count;
+    if(on){for(let k=0;k<3;k++)arc(ctx,x,y,22+k*20,0,TAU,"#ffd69a",2,.6-k*.12);halo(ctx,x,y,55,"rgba(255,205,130,ALPHA)",.75);}
+    else halo(ctx,x,y,22,"rgba(140,163,255,ALPHA)",.25);
+    ctx.fillStyle=on?"#fff0d0":"rgba(185,202,255,.7)";ctx.beginPath();ctx.arc(x,y,on?6:3,0,TAU);ctx.fill();
+  }
+  line(ctx,[[270,270],[270+Math.cos(stage/count*TAU)*150,270+Math.sin(stage/count*TAU)*150]],"#ffe1a4",2,.7);
+}
+function drawActivation(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(122,135,255,ALPHA)",.2);
+  const levels=[.18,.32,.5,.72,.9,.62], energy=levels[Math.min(stage,5)]*(.65+fill*.35);
+  for(let i=0;i<8;i++){
+    const a=i/8*TAU+time*.08,r=45+energy*145;
+    const x=270+Math.cos(a)*r,y=270+Math.sin(a)*r;
+    line(ctx,[[270,270],[x,y]],i%2?"#b8bdff":"#ffd59a",2+i%3,.25+energy*.55);
+    halo(ctx,x,y,16+energy*18,"rgba(255,207,133,ALPHA)",.4+energy*.3);
+  }
+  halo(ctx,270,270,75+energy*65,"rgba(255,208,133,ALPHA)",.3+energy*.25);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(270,270,7+energy*5,0,TAU);ctx.fill();
+}
+function drawRewrite(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(116,143,255,ALPHA)",.2);
+  const y1=stage<2?210:180,y2=stage<2?330:360;
+  const width1=stage<2?260:mix(260,145,fill),width2=stage<2?150:mix(150,270,fill);
+  line(ctx,[[270-width1/2,y1],[270+width1/2,y1]],"#aebaff",4,.6);
+  line(ctx,[[270-width2/2,y2],[270+width2/2,y2]],"#ffdda1",5,.82);
+  for(let i=0;i<12;i++){const x=90+i*30;halo(ctx,x,y1,7,"rgba(150,170,255,ALPHA)",.45);halo(ctx,x,y2,8,"rgba(255,211,143,ALPHA)",.5);}
+  if(stage>=3){line(ctx,[[270,245],[270,295]],"#ffe0a0",3,.8);halo(ctx,270,270,35,"rgba(255,220,155,ALPHA)",.5);}
+}
+function drawTransition(ctx, stage, fill, time) {
+  halo(ctx,270,270,205,"rgba(111,145,255,ALPHA)",.2);
+  const w=stage<2?150:mix(150,310,fill),h=stage<2?230:mix(230,310,fill);
+  ctx.save();ctx.strokeStyle="rgba(183,196,255,.65)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(270-w/2,400);ctx.lineTo(270-w/2,160);ctx.quadraticCurveTo(270,95,270+w/2,160);ctx.lineTo(270+w/2,400);ctx.stroke();ctx.restore();
+  const x=270+(stage===3?Math.sin(time*.3)*24:0);
+  halo(ctx,x,275,stage===4?110:55,"rgba(255,211,143,ALPHA)",.65);
+  line(ctx,[[270,390],[270,310],[x,275]],"#ffe0a0",3,.75);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(x,275,6,0,TAU);ctx.fill();
+}
+
 function paint(ctx, id, stage, fill, time, reduced) {
   ctx.clearRect(0, 0, 540, 540);
   stars(ctx, time, reduced);
@@ -389,6 +451,12 @@ function paint(ctx, id, stage, fill, time, reduced) {
     rumination: drawRumination,
     "weather-report": drawWeather,
     "moment-of-perspective": drawPerspective,
+    "pre-conversation": drawIntention,
+    "stimulus-response": drawPauseGap,
+    triggers: drawTrigger,
+    activation: drawActivation,
+    "before-you-respond": drawRewrite,
+    transitions: drawTransition,
   }[id];
   if (!art) return;
   if (id === "physiological-sigh") art(ctx, stage, fill, time, true);
