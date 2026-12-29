@@ -22,7 +22,7 @@
 import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
 import { mountScene } from "./motionlib.js?v=20261212T185707";
 import { skyArt } from "./sky.js?v=20261212T185707";
-import { mountBreathArt } from "./breath-art.js?v=20261229Tpracticeart3";
+import { mountBreathArt } from "./breath-art.js?v=20261229Tpracticeart4";
 import {
   INTERACTIVE,
   interactiveMarkup,
@@ -907,7 +907,7 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  const canvasArt = guide.breath || ["five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective", "pre-conversation", "stimulus-response", "triggers", "activation", "before-you-respond", "transitions"].includes(id);
+  const canvasArt = guide.breath || ["five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective", "pre-conversation", "stimulus-response", "triggers", "activation", "before-you-respond", "transitions", "inner-safety", "bandwidth-unload", "tension-space", "ego-unhook", "return-to-yourself", "after-difficult"].includes(id);
   const breathCanvas = canvasArt
     ? `<canvas class="pv-breath-canvas" data-pv-breath-art="${esc(id)}" width="540" height="540" aria-hidden="true"></canvas>`
     : "";
