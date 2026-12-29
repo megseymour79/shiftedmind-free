@@ -6390,3 +6390,117 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
 @keyframes pv-art-glow { from{filter:saturate(.96) brightness(.96) drop-shadow(0 0 8px rgba(190,130,255,.12))} to{filter:saturate(1.12) brightness(1.1) drop-shadow(0 0 18px rgba(255,190,130,.28))} }
 @keyframes pv-art-rise { from{transform:translateY(.4%) scale(.99)} to{transform:translateY(-.4%) scale(1.02)} }
 @media (prefers-reduced-motion:reduce) { html:not([data-motion="full"]) .pv-art-image { animation:none !important; transform:none !important; } }
+
+
+/* ---------------- guided artwork: cohesive celestial visual system ----------------
+   The guided practice window is a quiet, cinematic canvas rather than a planet
+   illustration. Exercise-specific vector scenes carry the meaning; the night
+   atmosphere remains a restrained supporting layer. */
+.pv-frame {
+  width: min(100%, 24rem);
+  aspect-ratio: 4 / 3;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(173, 188, 235, 0.28);
+  background: #10142d;
+  box-shadow: 0 18px 42px -28px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(116, 137, 204, 0.08);
+  overflow: hidden;
+}
+.pv-frame::after { content: none; animation: none; }
+.pv-art-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pv-artwork {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.guide-art-field { fill: #10142d; }
+.guide-art-star { fill: rgba(223, 232, 255, 0.28); }
+.guide-art-stage {
+  opacity: 0.13;
+  transition: opacity 460ms ease;
+}
+.guide-art-stage[data-state="past"] { opacity: 0.3; }
+.guide-art-stage[data-state="now"] { opacity: 1; }
+.guide-art-stage[data-state="next"] { opacity: 0.12; }
+.guide-art-line,
+.guide-art-faint,
+.guide-art-outline,
+.guide-art-active,
+.guide-art-teal,
+.guide-art-violet,
+.guide-art-gold {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.guide-art-line { stroke: rgba(189, 204, 242, 0.68); stroke-width: 2.2; }
+.guide-art-faint { stroke: rgba(159, 177, 222, 0.24); stroke-width: 1.5; fill: none; }
+.guide-art-outline { stroke: rgba(180, 196, 235, 0.42); stroke-width: 1.6; fill: rgba(112, 133, 191, 0.025); }
+.guide-art-active { stroke: #f5d69d; stroke-width: 3.2; filter: drop-shadow(0 0 7px rgba(245, 214, 157, 0.28)); }
+.guide-art-teal { stroke: #75d7d1; stroke-width: 2.4; fill: none; }
+.guide-art-violet { stroke: #a99be9; stroke-width: 2.2; fill: none; }
+.guide-art-gold { stroke: #f5d69d; stroke-width: 2.2; fill: none; }
+.guide-art-dot { fill: rgba(188, 203, 240, 0.58); }
+.guide-art-core { fill: #f5d69d; stroke: rgba(255, 245, 220, 0.74); stroke-width: 1.2; filter: drop-shadow(0 0 8px rgba(245, 214, 157, 0.56)); }
+.guide-art-glow { fill: rgba(123, 159, 235, 0.08); filter: blur(13px); }
+.guide-art-soft { fill: rgba(105, 177, 201, 0.08); stroke: rgba(126, 196, 218, 0.38); stroke-width: 1.6; }
+.guide-art-panel { fill: rgba(130, 151, 209, 0.08); stroke: rgba(188, 203, 240, 0.34); stroke-width: 1.5; }
+.pv-has-practice-art .pv-wash {
+  background: linear-gradient(180deg, rgba(9, 12, 29, 0.02), transparent 68%, rgba(9, 12, 29, 0.1));
+}
+.pv[data-run="true"] .guide-art-stage[data-state="now"] .guide-art-active {
+  filter: drop-shadow(0 0 10px rgba(245, 214, 157, 0.48));
+}
+.pv[data-run="true"] .guide-art-stage[data-state="now"] .guide-art-core {
+  filter: drop-shadow(0 0 12px rgba(245, 214, 157, 0.72));
+}
+.pv[data-run="true"] .pv-tap { opacity: 0; }
+.pv-has-practice-art .pv-tap {
+  border: 1px solid rgba(184, 199, 237, 0.28);
+  background: rgba(8, 12, 31, 0.68);
+  color: rgba(239, 239, 248, 0.78);
+  box-shadow: none;
+}
+.pv-name {
+  margin-top: 0.72rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.075em;
+  color: rgba(245, 221, 181, 0.88);
+}
+.pv-steps { margin-top: 0.55rem; gap: 6px; }
+.pv-step { width: 5px; height: 5px; background: rgba(210, 218, 241, 0.22); }
+.pv-step[data-state="now"] { width: 15px; background: #f5d69d; transform: none; }
+.pv-step[data-state="past"] { background: rgba(117, 215, 209, 0.65); }
+.pv-has-practice-art .gv-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.pv-has-practice-art .gv-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+@media (max-width: 420px) {
+  .pv-frame { width: 100%; max-width: 24rem; aspect-ratio: 4 / 3; border-radius: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-art-stage { transition: none; }
+  .pv[data-run="true"] .guide-art-stage[data-state="now"] .guide-art-active,
+  .pv[data-run="true"] .guide-art-stage[data-state="now"] .guide-art-core { filter: none; }
+}
+html[data-motion="reduced"] .guide-art-stage { transition: none; }
+html[data-motion="reduced"] .pv-frame::after { display: none; }
