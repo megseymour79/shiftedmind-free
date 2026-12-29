@@ -46,7 +46,7 @@ test("fixed navigation reserves safe-area space and footer groups stay readable"
 test("guided exercise screens use the new exercise-specific artwork system", () => {
   assert.match(motion, /renderGuideArtwork\(id, guide\.stages\.length, names\)/);
   assert.match(motion, /pv-has-practice-art/);
-  assert.doesNotMatch(motion.slice(motion.indexOf("export function visualMarkup"), motion.indexOf("let sky")), /skyMarkup|skyArt\(|filmMarkup|<video/);
+  assert.doesNotMatch(motion.slice(motion.indexOf("export function visualMarkup"), motion.indexOf("export function mountGuide")), /skyMarkup|skyArt\(|filmMarkup|<video/);
 });
 
 test("touch feedback does not paint a competing second illustration", () => {
