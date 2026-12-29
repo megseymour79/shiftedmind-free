@@ -1096,6 +1096,7 @@ if (typeof document !== "undefined") {
   new MutationObserver(() => {
     if (document.documentElement.dataset.motion === "reduced") filmsOnPage().forEach((v) => v.pause());
     else filmsOnPage().forEach(playFilm);
+    if (breathPainter) breathPainter.update();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
 }
 
