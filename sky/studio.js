@@ -4,7 +4,7 @@ import { EXERCISES, CATEGORIES, BREATHS, byExercise } from "./content.js?v=20261
 import * as sky from "./app.js?v=20261213Tpagetransition";
 import { reflectMarkup } from "./visuals.js?v=20261212T185707";
 import { bodyMapMarkup, mountBodyMap } from "./bodymap.js?v=20261212T185707";
-import { visualMarkup, markStage, mountGuide, setGuideLevel, setFilm, releaseGuide } from "./motion.js?v=20261229Tpracticeart4";
+import { visualMarkup, markStage, mountGuide, setGuideLevel, setFilm, releaseGuide } from "./motion.js?v=20261229Tpracticeart5";
 import {
   playScene,
   stop as stopSound,
