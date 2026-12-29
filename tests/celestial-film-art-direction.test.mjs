@@ -19,3 +19,15 @@ test("diaphragmatic breathing uses an organ-focused illustration, not a human si
   assert.match(belly[1], /pv-belly/, "the belly movement remains visible");
   assert.doesNotMatch(belly[1], /M52 25|M43 41|M55 70/, "the drawing must not outline a head, arms, or legs");
 });
+
+test("Five Senses uses a celestial focal light instead of a meditating figure", () => {
+  const page = readFileSync(new URL("../exercises/original/five-senses.html", import.meta.url), "utf8");
+  assert.match(page, /function centralLight\(/);
+  assert.doesNotMatch(page, /function silhouette\(/);
+});
+
+test("Through a Friend's Eyes uses connected light forms instead of human figures", () => {
+  const page = readFileSync(new URL("../exercises/original/through-a-friends-eyes.html", import.meta.url), "utf8");
+  assert.match(page, /function orb\(/);
+  assert.doesNotMatch(page, /function fig\(/);
+});
