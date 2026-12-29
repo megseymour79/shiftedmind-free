@@ -20,7 +20,7 @@ test("breathing canvas artwork respects reduced motion and the existing practice
   const art = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8").catch(() => "");
   assert.equal(typeof mountBreathArt, "function");
   assert.match(art, /prefers-reduced-motion/);
-  assert.match(art, /data-stage/);
+  assert.match(art, /dataset\\.stage/);
   assert.match(art, /--pv-fill/);
   assert.match(motion, /breathPainter\.update/);
 });
