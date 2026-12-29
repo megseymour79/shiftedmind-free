@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { mountBreathArt } from "../sky/breath-art.js";
 
 const motion = await readFile(new URL("../sky/motion.js", import.meta.url), "utf8");
-const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");\nconst artSource = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8");
+const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
+const artSource = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8");
 
 test("breathing and six non-breath practices mount dedicated canvas artwork over the celestial sky", () => {
   assert.match(motion, /data-pv-breath-art/);
