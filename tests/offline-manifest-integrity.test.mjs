@@ -25,5 +25,5 @@ test("offline build identifier is refreshed for the current release", () => {
 test("settings display the same release date as the offline build identifier", async () => {
   const ui = readFileSync(new URL("../sky/ui.js", import.meta.url), "utf8");
   assert.match(ui, /const BUILD = "29 December 2026 at 01:46 UTC"/);
-  assert.match(manifest, /20261229T0126security/);
+  assert.match(manifest, /20261229T0146guidedart/);
 });
