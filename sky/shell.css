@@ -6432,6 +6432,7 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
 .guide-art-stage[data-state="now"] { opacity: 1; }
 .guide-art-stage[data-state="next"] { opacity: 0.12; }
 .guide-art-line,
+.guide-art-flow,
 .guide-art-faint,
 .guide-art-outline,
 .guide-art-active,
@@ -6443,6 +6444,7 @@ html[data-motion="reduced"] .pv-has-breath-art .pv-breath-art img {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.guide-art-flow { stroke: rgba(117, 215, 209, 0.72); stroke-width: 2.4; fill: none; }
 .guide-art-line { stroke: rgba(189, 204, 242, 0.68); stroke-width: 2.2; }
 .guide-art-faint { stroke: rgba(159, 177, 222, 0.24); stroke-width: 1.5; fill: none; }
 .guide-art-outline { stroke: rgba(180, 196, 235, 0.42); stroke-width: 1.6; fill: rgba(112, 133, 191, 0.025); }
