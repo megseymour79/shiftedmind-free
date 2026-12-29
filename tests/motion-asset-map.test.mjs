@@ -10,5 +10,7 @@ test("all 37 supplied image pairs remain catalogued with an explicit archive dis
 });
 test("active guided exercises do not render low-resolution raster poster art", () => {
   assert.doesNotMatch(motion, /PRACTICE_ART|pv-art-image|data-practice-art/);
-  assert.ok(motion.includes("skyMarkup(id, stages)"));
+  assert.ok(motion.includes("renderGuideArtwork(id, guide.stages.length, names)"));
+  assert.ok(motion.includes("pv-art-layer"));
+  assert.doesNotMatch(motion, /data-pv-sky|<video/);
 });
