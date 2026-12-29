@@ -14,7 +14,7 @@ const MKEY = "shiftedmind.motion";
    prepare.sh), so a phone can say which version it is actually running — two
    builds on one day used to look identical. The time is UTC, the clock the
    build runs on. A build made without the stamp leaves this as "dev". */
-const BUILD = "29 December 2026 at 21:00 UTC";
+const BUILD = "29 December 2026 at 22:00 UTC";
 
 function stored() {
   try {
