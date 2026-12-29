@@ -22,6 +22,7 @@
 import { BREATHS, EXERCISES } from "./content.js?v=20261213T220000";
 import { mountScene } from "./motionlib.js?v=20261212T185707";
 import { skyArt } from "./sky.js?v=20261212T185707";
+import { mountBreathArt } from "./breath-art.js?v=20261229Tbreathcanvas";
 import {
   INTERACTIVE,
   interactiveMarkup,
@@ -906,9 +907,12 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  return `<button class="pv${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
+  const breathCanvas = guide.breath
+    ? `<canvas class="pv-breath-canvas" data-pv-breath-art="${esc(id)}" width="540" height="540" aria-hidden="true"></canvas>`
+    : "";
+  return `<button class="pv${guide.breath ? " pv-has-breath-art" : ""}${gv ? " pv-has-gv" : ""}" type="button" data-orb data-run="false" data-stage="idle" data-steps="${guide.stages.length}"${guide.breath ? ' data-breath-phase-index="0"' : ""} data-name="${esc(guide.name)}" aria-label="Start this practice and follow the drawing">
     <span class="pv-frame">
-      ${skyMarkup(id, stages)}${gv ? interactiveMarkup(id) + filmTrack : ""}
+      ${skyMarkup(id, stages)}${breathCanvas}${gv ? interactiveMarkup(id) + filmTrack : ""}
       <span class="pv-wash"></span>
       <span class="pv-tap" aria-hidden="true"><span class="pv-tap-ring"></span><span class="pv-tap-txt">Tap to begin</span></span>
       ${guide.breath ? `<span class="pv-count" data-pv-count aria-hidden="true"></span>` : ""}
@@ -925,6 +929,7 @@ export function visualMarkup(id) {
    kept at a time: opening another card takes the first one down instead of
    leaving it drawing into a canvas nobody can see. */
 let sky = null;
+let breathPainter = null;
 
 export function mountGuide(orb) {
   /* A filmed card has no drawn sky, so it is started before the sky check:
@@ -933,6 +938,8 @@ export function mountGuide(orb) {
   if (film) keepFilmAlive(film);
   /* A card with a touchable picture starts its canvas instead of a scene. */
   if (orb && orb.querySelector("canvas[data-gv]")) mountInteractive(orb);
+  if (breathPainter) { breathPainter.destroy(); breathPainter = null; }
+  if (orb && orb.querySelector("canvas[data-pv-breath-art]")) breathPainter = mountBreathArt(orb);
   const host = orb && orb.querySelector("[data-pv-sky]");
   if (sky) {
     sky.destroy();
@@ -948,6 +955,7 @@ export function mountGuide(orb) {
    lungs swells the wave or the rings behind them. */
 /* Closing or redrawing a card takes its moving picture down with it. */
 export function releaseGuide() {
+  if (breathPainter) { breathPainter.destroy(); breathPainter = null; }
   if (sky) {
     sky.destroy();
     sky = null;
@@ -965,8 +973,13 @@ export function releaseGuide() {
 }
 
 export function setGuideLevel(orb, fill) {
-  if (!sky || !orb || !orb.contains(sky.el)) return;
-  sky.setLevel(fill);
+  if (!orb) return;
+  const breathCanvas = orb.querySelector("canvas[data-pv-breath-art]");
+  if (breathCanvas && breathPainter) {
+    breathCanvas.style.setProperty("--pv-fill", String(fill));
+    breathPainter.update();
+  }
+  if (sky && orb.contains(sky.el)) sky.setLevel(fill);
 }
 
 /* The studio calls this whenever the practice's own clock moves to a new step,
@@ -1094,6 +1107,7 @@ export function markStage(orb, index) {
   const i = index == null ? null : Math.max(-1, Math.min(n - 1, index));
   if (i == null) return;
   orb.setAttribute("data-stage", i < 0 ? "idle" : String(i));
+  if (breathPainter && orb.querySelector("canvas[data-pv-breath-art]")) breathPainter.update();
   if (orb.classList.contains("pv-has-practice-art")) orb.setAttribute("data-art-stage", String(i));
   stages.forEach((el, k) => {
     el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next");
