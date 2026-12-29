@@ -907,7 +907,7 @@ export function visualMarkup(id) {
     ? `<circle class="pv-track-base" cx="60" cy="60" r="51" fill="none" stroke="rgba(10, 6, 26, 0.34)" stroke-width="9"/>`
     : "";
   const filmTrack = `<span class="pv-sky-art pv-film-track${gv ? " pv-gv-track" : ""}" aria-hidden="true"><svg class="pv-sky-svg pv-track-svg" viewBox="0 0 120 120" role="presentation" focusable="false">${trackBase}${ticks}</svg></span>`;
-  const canvasArt = guide.breath || ["five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop"].includes(id);
+  const canvasArt = guide.breath || ["five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective"].includes(id);
   const breathCanvas = canvasArt
     ? `<canvas class="pv-breath-canvas" data-pv-breath-art="${esc(id)}" width="540" height="540" aria-hidden="true"></canvas>`
     : "";
