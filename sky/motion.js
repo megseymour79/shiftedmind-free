@@ -804,19 +804,16 @@ const holdArt = (i) =>
     `<circle class="pv-hold${i === 1 ? " pv-hold-on" : ""}" cx="60" cy="58" r="44" vector-effect="non-scaling-stroke"/>`
   );
 
-/* The belly practice: a person with the belly as the shape that moves, and the
-   chest moving only a tenth as far. The outline is the same figure the other
-   body practices are drawn on, so it reads as a body and not as a diagram. */
+/* Diaphragmatic breathing: luminous lung lobes above a curved diaphragm,
+   with the lower abdominal field doing most of the visible motion. The
+   anatomy is symbolic and organ-focused; no human outline is used. */
 const bellyArt = () => `
-  <circle class="pv-faint" cx="60" cy="16" r="8"/>
-  ${L("M52 25 q8 6 16 0", "pv-faint")}
-  ${L("M42 38 q18 -8 36 0", "pv-faint")}
-  ${L("M46 40 L52 70 H68 L74 40", "pv-faint")}
-  ${L("M43 41 L29 72 M77 41 L91 72", "pv-faint")}
-  ${L("M55 70 L52 104 M65 70 L68 104", "pv-faint")}
-  ${L("M47 104 H56 M64 104 H73", "pv-faint")}
-  <ellipse class="pv-chest" cx="60" cy="47" rx="13" ry="7" vector-effect="non-scaling-stroke"/>
-  <ellipse class="pv-belly" cx="60" cy="64" rx="15" ry="11" vector-effect="non-scaling-stroke"/>`;
+  ${L("M60 15 V38", "pv-faint")}
+  ${L("M60 37 C48 37 36 47 34 63 C32 78 40 86 49 82 C57 78 57 60 60 43", "pv-chest")}
+  ${L("M60 37 C72 37 84 47 86 63 C88 78 80 86 71 82 C63 78 63 60 60 43", "pv-chest")}
+  ${L("M25 78 Q60 68 95 78", "pv-faint")}
+  <ellipse class="pv-belly" cx="60" cy="88" rx="25" ry="10" vector-effect="non-scaling-stroke"/>
+  ${L("M34 103 Q60 112 86 103", "pv-faint")}`;
 
 /* A breath against a fixed line: the rings widen on the in-breath and settle
    back to the horizon as it leaves. */
