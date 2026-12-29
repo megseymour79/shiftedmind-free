@@ -898,39 +898,17 @@ export function visualMarkup(id) {
    size to draw into. Only one practice card is open at a time, so one scene is
    kept at a time: opening another card takes the first one down instead of
    leaving it drawing into a canvas nobody can see. */
-let sky = null;
-
 export function mountGuide(orb) {
-  /* A filmed card has no drawn sky, so it is started before the sky check:
-     the round window must move the moment the card opens. */
-  const film = orb && orb.querySelector("video[data-film]");
-  if (film) keepFilmAlive(film);
-  /* A card with a touchable picture starts its canvas instead of a scene. */
+  /* The artwork is inline vector markup: no remote film, scene canvas, or
+     autoplay dependency is needed. Only the optional touch ripple is mounted. */
   if (orb && orb.querySelector("canvas[data-gv]")) mountInteractive(orb);
-  const host = orb && orb.querySelector("[data-pv-sky]");
-  if (sky) {
-    sky.destroy();
-    sky = null;
-  }
-  if (!host) return null;
-  sky = mountScene(host, host.getAttribute("data-pv-sky"), { controls: false, intensity: 0.95 });
-  if (sky) sky.setProgress(0.22);
-  return sky;
+  return null;
 }
 
-/* The breath is shared with the sky: the same number that fills the drawn
-   lungs swells the wave or the rings behind them. */
-/* Closing or redrawing a card takes its moving picture down with it. */
+/* Closing or redrawing a card stops its optional touch layer. */
 export function releaseGuide() {
-  if (sky) {
-    sky.destroy();
-    sky = null;
-  }
-  /* A released practice no longer owns its film. Pause it before its card is
-     removed or the room is disposed; ambient sound belongs to the room and
-     deliberately continues. */
-  filmsOnPage().forEach((video) => video.pause());
   stopInteractive();
+  filmsOnPage().forEach((video) => video.pause());
   stopFilmWatchdog();
   if (filmObserver) {
     filmObserver.disconnect();
@@ -938,9 +916,9 @@ export function releaseGuide() {
   }
 }
 
-export function setGuideLevel(orb, fill) {
-  if (!sky || !orb || !orb.contains(sky.el)) return;
-  sky.setLevel(fill);
+export function setGuideLevel() {
+  /* Guided artwork is driven by its active stage and, for breath practices,
+     the same --pv-fill value written by the spoken breath clock. */
 }
 
 /* The studio calls this whenever the practice's own clock moves to a new step,
@@ -1076,7 +1054,6 @@ export function markStage(orb, index) {
   dots.forEach((el, k) => el.setAttribute("data-state", k < i ? "past" : k === i ? "now" : "next"));
   /* The sky lights up a step at a time with the words. At rest it keeps a
      little light on, so a closed practice is not an empty circle. */
-  if (sky && orb.contains(sky.el)) sky.setProgress(i < 0 ? 0.22 : (i + 1) / n);
   const breathPhase = orb.querySelector("[data-breath-phase]");
   if (breathPhase && i >= 0) breathPhase.textContent = stages[i].getAttribute("data-label") || "Breathe";
   if (breathPhase && i >= 0) orb.setAttribute("data-breath-phase-index", String(i));
