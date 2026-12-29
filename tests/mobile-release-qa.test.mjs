@@ -41,3 +41,16 @@ test("fixed navigation reserves safe-area space and footer groups stay readable"
   assert.match(shell, /padding-bottom: calc\(var\(--tabbar\) \+ env\(safe-area-inset-bottom, 0px\) \+ 1rem\)/);
   assert.match(shell, /\.foot-group/);
 });
+
+
+test("guided exercise screens use the new exercise-specific artwork system", () => {
+  assert.match(motion, /renderGuideArtwork\(id, guide\.stages\.length, names\)/);
+  assert.match(motion, /pv-has-practice-art/);
+  assert.doesNotMatch(motion.slice(motion.indexOf("export function visualMarkup"), motion.indexOf("let sky")), /skyMarkup|skyArt\(|filmMarkup|<video/);
+});
+
+test("touch feedback does not paint a competing second illustration", () => {
+  const touch = read("../sky/guidedvisuals.js");
+  const paint = touch.slice(touch.indexOf("function paintTouch"), touch.indexOf("/* ---------------- mounting and touch"));
+  assert.doesNotMatch(paint, /paintPurpose\(/);
+});
