@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const motion = await readFile(new URL("../sky/motion.js", import.meta.url), "utf8");
+const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
+
+test("all six breathing practices mount dedicated canvas artwork over the celestial sky", () => {
+  assert.match(motion, /data-pv-breath-art/);
+  assert.match(motion, /mountBreathArt/);
+  for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]) {
+    assert.ok(motion.includes('"' + id + '":'), id + " retains a dedicated breath guide");
+  }
+  assert.match(css, /\.pv-breath-canvas/);
+  assert.match(css, /\.pv-has-breath-art \.pv-sky-art/);
+});
+
+test("breathing canvas artwork respects reduced motion and the existing practice clock", () => {
+  const art = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8").catch(() => "");
+  assert.match(art, /prefers-reduced-motion/);
+  assert.match(art, /data-stage/);
+  assert.match(art, /--pv-fill/);
+  assert.match(motion, /breathPainter\.update/);
+});
