@@ -16,7 +16,7 @@ test("all six breathing practices mount dedicated canvas artwork over the celest
   assert.match(css, /\.pv-has-breath-art \.pv-sky-art/);
 });
 
-test("breathing canvas artwork respects reduced motion and the existing practice clock", () => {
+test("breathing canvas artwork respects reduced motion and the existing practice clock", async () => {
   const art = await readFile(new URL("../sky/breath-art.js", import.meta.url), "utf8").catch(() => "");
   assert.equal(typeof mountBreathArt, "function");
   assert.match(art, /prefers-reduced-motion/);
