@@ -550,6 +550,16 @@ function paint(ctx, id, stage, fill, time, reduced) {
     activation: drawActivation,
     "before-you-respond": drawRewrite,
     transitions: drawTransition,
+    "inner-safety": drawInnerSafety,
+    "bandwidth-unload": drawUnload,
+    "tension-space": drawTension,
+    "ego-unhook": drawUnhook,
+    "return-to-yourself": drawReturn,
+    "after-difficult": drawRepair,
+    "body-signals": drawSignals,
+    "ninety-second-reset": drawReset,
+    "overthinking-pause": drawOverthinking,
+    "sigh-tone": drawSighTone,
   }[id];
   if (!art) return;
   if (id === "physiological-sigh") art(ctx, stage, fill, time, true);
