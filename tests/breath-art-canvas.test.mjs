@@ -6,10 +6,10 @@ import { mountBreathArt } from "../sky/breath-art.js";
 const motion = await readFile(new URL("../sky/motion.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8");
 
-test("all six breathing practices mount dedicated canvas artwork over the celestial sky", () => {
+test("breathing and six non-breath practices mount dedicated canvas artwork over the celestial sky", () => {
   assert.match(motion, /data-pv-breath-art/);
   assert.match(motion, /mountBreathArt/);
-  for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"]) {
+  for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath", "five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop"]) {
     assert.ok(motion.includes('"' + id + '":') || motion.includes(id + ":"), id + " retains a dedicated breath guide");
   }
   assert.match(css, /\.pv-breath-canvas/);
