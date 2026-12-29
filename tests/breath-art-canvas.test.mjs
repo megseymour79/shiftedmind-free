@@ -13,7 +13,7 @@ test("breathing and six non-breath practices mount dedicated canvas artwork over
   for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath", "five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective"]) {
     assert.ok(motion.includes(id), id + " is wired into a guided practice");
     if (!["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"].includes(id)) {
-      assert.match(artSource, new RegExp(`"${id}": draw`), id + " has its own canvas composition");
+      assert.match(artSource, new RegExp(`["\\x27]?${id}["\\x27]?\\s*:\\s*draw`), id + " has its own canvas composition");
     }
   }
   assert.match(css, /\.pv-breath-canvas/);
