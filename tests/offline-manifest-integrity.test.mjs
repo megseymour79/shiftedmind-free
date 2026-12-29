@@ -19,11 +19,11 @@ test("offline precache entries resolve to real app files or route index document
 });
 
 test("offline build identifier is refreshed for the current release", () => {
-  assert.match(manifest, /self\.__BUILD\s*=\s*"20261229T2300practiceart"/);
+  assert.match(manifest, /self\.__BUILD\s*=\s*"20261229T2330practiceart"/);
 });
 
 test("settings display the same release date as the offline build identifier", async () => {
   const ui = readFileSync(new URL("../sky/ui.js", import.meta.url), "utf8");
-  assert.match(ui, /const BUILD = "29 December 2026 at 23:00 UTC"/);
-  assert.match(manifest, /20261229T2300practiceart/);
+  assert.match(ui, /const BUILD = "29 December 2026 at 23:30 UTC"/);
+  assert.match(manifest, /20261229T2330practiceart/);
 });
