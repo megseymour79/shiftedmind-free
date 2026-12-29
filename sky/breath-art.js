@@ -490,6 +490,38 @@ function drawRepair(ctx, stage, fill, time) {
   ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(bx,by,5,0,TAU);ctx.fill();
 }
 
+
+function drawSignals(ctx, stage, fill, time) {
+  halo(ctx,270,270,190,"rgba(111,145,255,ALPHA)",.2);
+  const values=[0.35,0.7,0.48,0.8,0.3,0.55],v=values[Math.min(stage,5)];
+  for(let i=0;i<5;i++){const a=i/5*TAU-Math.PI/2,x=270+Math.cos(a)*145,y=270+Math.sin(a)*145;arc(ctx,x,y,22,0,TAU,i===stage%5?"#ffd99e":"rgba(168,188,255,.35)",3,.75);halo(ctx,x,y,28,"rgba(255,211,143,ALPHA)",i===stage%5?.55:.18);}
+  const pts=[];for(let i=0;i<=64;i++){const x=55+i*6.7,p=i/64;pts.push([x,270+Math.sin(p*TAU*3+time*.3)*v*85]);}
+  line(ctx,pts,"#ffdda0",4,.82);halo(ctx,270,270,35+v*45,"rgba(255,211,143,ALPHA)",.35);
+}
+function drawReset(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(111,145,255,ALPHA)",.2);
+  const progress=stage<3?stage/3:1-fill*.25;
+  for(let i=0;i<5;i++){const r=40+i*32;arc(ctx,270,270,r,-Math.PI/2,-Math.PI/2+TAU*progress,"#aebaff",i===stage?5:2,i===stage?.88:.32);}
+  const r=160-progress*80;halo(ctx,270,270,r,"rgba(255,211,143,ALPHA)",.2+progress*.2);
+  ctx.fillStyle="#fff0d0";ctx.beginPath();ctx.arc(270,270,6,0,TAU);ctx.fill();
+}
+function drawOverthinking(ctx, stage, fill, time) {
+  halo(ctx,270,270,200,"rgba(111,145,255,ALPHA)",.2);
+  for(let i=0;i<6;i++){const a=i/6*TAU-Math.PI/2,r=stage<2?130:stage===2?95:stage===3?155:190,x=270+Math.cos(a)*r,y=270+Math.sin(a)*r;arc(ctx,x,y,24,0,TAU,i===stage%6?"#ffdda0":"rgba(170,188,255,.35)",3,.75);halo(ctx,x,y,32,"rgba(255,210,140,ALPHA)",i===stage%6?.7:.18);}
+  const r=stage<4?mix(32,110,fill):mix(110,22,fill);
+  arc(ctx,270,270,r,-Math.PI*.8,Math.PI*.8,"#ffe0a0",4,.8);
+  halo(ctx,270,270,36,"rgba(255,220,158,ALPHA)",.45);
+}
+function drawSighTone(ctx, stage, fill, time) {
+  halo(ctx,270,270,195,"rgba(115,145,255,ALPHA)",.2);
+  const levels=stage===0?[.35,.75]:stage===1?[.95,.2]:stage===2?[.55,.55]:stage===3?[.25,.7]:[.5,.8];
+  for(let k=0;k<2;k++){
+    const pts=[];for(let i=0;i<=60;i++){const p=i/60,x=45+p*450,y=270+(k?55:-55)+Math.sin(p*TAU*2+time*.2+k)*levels[k]*55;pts.push([x,y]);}
+    line(ctx,pts,k?"#ffd89d":"#aebaff",k===stage%2?4:2,k===stage%2?.8:.32);
+  }
+  const r=stage===3?90:40+fill*60;arc(ctx,270,270,r,0,TAU,"#ffe0a0",3,.7);halo(ctx,270,270,r,"rgba(255,213,145,ALPHA)",.25);
+}
+
 function paint(ctx, id, stage, fill, time, reduced) {
   ctx.clearRect(0, 0, 540, 540);
   stars(ctx, time, reduced);
