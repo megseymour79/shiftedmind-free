@@ -75,7 +75,6 @@ function glowOrb(ctx, x, y, rad, core, mid) {
 function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate, mode) {
   ctx.clearRect(0, 0, w, h);
   const R = Math.min(w, h) / 2;
-  paintPurpose(ctx, w, h, mode, clock, animate);
   ctx.globalCompositeOperation = "lighter";
 
   if (ptr.down) {
@@ -114,9 +113,9 @@ function paintTouch(ctx, w, h, ripples, ptr, dt, clock, animate, mode) {
   ctx.globalAlpha = 1;
 }
 
-/* A self-contained animated illustration is always painted over the film.
-   This is the reliable visual layer on iPhone: even when Safari declines to
-   autoplay an MP4, the exercise still has motion that explains its purpose. */
+/* The artwork itself is now a purpose-built vector scene in guide-art.js.
+   This canvas is reserved for brief touch feedback and never paints a second
+   illustration over the practice. */
 function paintPurpose(ctx, w, h, mode, time, animate) {
   const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.34;
   const t = animate ? time : 0;
