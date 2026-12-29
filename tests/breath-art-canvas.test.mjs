@@ -9,7 +9,7 @@ const css = await readFile(new URL("../sky/shell.css", import.meta.url), "utf8")
 test("breathing and six non-breath practices mount dedicated canvas artwork over the celestial sky", () => {
   assert.match(motion, /data-pv-breath-art/);
   assert.match(motion, /mountBreathArt/);
-  for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath", "five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop"]) {
+  for (const id of ["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath", "five-senses", "thought-observation", "emotional-acceptance", "mindful-listening", "self-compassion", "release-the-loop", "body-scan", "sensory-grounding", "thought-vs-fact", "rumination", "weather-report", "moment-of-perspective"]) {
     assert.ok(motion.includes(id), id + " is wired into a guided practice");
     if (!["physiological-sigh", "box-breath", "extended-exhale", "four-seven-eight", "diaphragmatic", "grounding-breath"].includes(id)) {
       assert.match(artSource, new RegExp(`"${id}": draw`), id + " has its own canvas composition");
