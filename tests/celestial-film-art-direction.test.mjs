@@ -12,3 +12,10 @@ test("Calm Studio film backdrops do not depict people or body silhouettes", () =
   const disallowed = assignments.filter((name) => /figure|body|person|human|silhouette/i.test(name));
   assert.deepEqual(disallowed, [], `Remove person/body imagery from active motion backdrops: ${disallowed.join(", ")}`);
 });
+
+test("diaphragmatic breathing uses an organ-focused illustration, not a human silhouette", () => {
+  const belly = source.match(/const bellyArt = \(\) => \x60([\s\S]*?)\x60;/);
+  assert.ok(belly, "diaphragmatic breathing artwork exists");
+  assert.match(belly[1], /pv-belly/, "the belly movement remains visible");
+  assert.doesNotMatch(belly[1], /M52 25|M43 41|M55 70/, "the drawing must not outline a head, arms, or legs");
+});
